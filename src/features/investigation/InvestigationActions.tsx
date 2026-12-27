@@ -44,7 +44,7 @@ export function InvestigationActions({
           size="lg"
           onClick={onClear}
           disabled={submitting}
-          className="!text-label-lg max-lg:min-h-11"
+          className="!text-label-lg !font-semibold max-lg:min-h-11"
         >
           {actions.clearLabel}
         </Button>
@@ -56,7 +56,7 @@ export function InvestigationActions({
           loadingText={loadingLabel}
           leftIcon={<Search className="h-4 w-4" aria-hidden="true" />}
           disabled={disabled}
-          className="!text-label-lg disabled:!opacity-80 sm:!px-gutter-xl max-lg:min-h-11"
+          className="!text-label-lg !font-semibold disabled:!opacity-80 sm:!px-gutter-xl max-lg:min-h-11"
         >
           {submitLabel}
         </Button>

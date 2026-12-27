@@ -120,7 +120,7 @@ export function EvidenceAttachments({
           size="md"
           leftIcon={<FolderOpen className="h-4 w-4 text-on-surface-variant" aria-hidden="true" />}
           onClick={() => fileInputRef.current?.click()}
-          className="shrink-0 !text-label-md"
+          className="shrink-0 !text-label-md !font-semibold"
         >
           {investigationCopy.attachments.browseLabel}
         </Button>

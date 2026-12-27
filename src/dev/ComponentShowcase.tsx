@@ -208,7 +208,7 @@ function OverlayDemo() {
               ref={triggerRef}
               type="button"
               data-ref-attached={refAttached ? 'true' : 'false'}
-              className="inline-flex h-9 items-center justify-center gap-gutter-sm whitespace-nowrap rounded border border-outline bg-surface px-4 font-label text-label-sm font-medium text-on-surface transition-colors duration-state-change hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary max-sm:min-h-11"
+              className="inline-flex h-9 items-center justify-center gap-gutter-sm whitespace-nowrap rounded border border-outline bg-surface px-4 font-label text-label-sm font-semibold text-on-surface transition-colors duration-state-change hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary max-sm:min-h-11"
             >
               Ref merge menu
             </button>
