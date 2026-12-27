@@ -179,8 +179,10 @@ export function computeStatusDistribution(records: AnalyticsRecord[]): Distribut
  * are included with zero values so the line chart is continuous.
  */
 export function computeTimeSeries(records: AnalyticsRecord[]): TimeSeriesPoint[] {
-  const filtered = filterRecords(records, DEFAULT_FILTERS);
-  const start = rangeStart('all', filtered);
+  // `records` arrive already filtered by the page, so plot exactly their span.
+  const filtered = records;
+  if (filtered.length === 0) return [];
+  const start = filtered.map((r) => toDate(r.date)).reduce((min, d) => (d < min ? d : min));
   const latest = filtered.reduce<Date | null>((max, record) => {
     const d = toDate(record.date);
     return max === null || d > max ? d : max;
@@ -190,7 +192,10 @@ export function computeTimeSeries(records: AnalyticsRecord[]): TimeSeriesPoint[]
   const days: TimeSeriesPoint[] = [];
   const cursor = new Date(start);
   while (cursor <= latest) {
-    const dateKey = cursor.toISOString().slice(0, 10);
+    // Local calendar date: toISOString() would shift the day east of UTC (e.g. IST).
+    const dateKey = [cursor.getFullYear(), cursor.getMonth() + 1, cursor.getDate()]
+      .map((part) => String(part).padStart(2, '0'))
+      .join('-');
     const dayRecords = filtered.filter((r) => r.date === dateKey);
     days.push({
       date: dateKey,

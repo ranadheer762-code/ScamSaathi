@@ -92,32 +92,32 @@ export function CommunityReportList({
                 <tr className="border-b border-outline bg-surface-elevated">
                   <th
                     scope="col"
-                    className="whitespace-nowrap px-3 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                    className="whitespace-nowrap px-3 py-3 font-label text-label-sm text-on-surface-variant"
                   >
                     {records.columns.id}
                   </th>
                   <th
                     scope="col"
-                    className="px-3 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                    className="px-3 py-3 font-label text-label-sm text-on-surface-variant"
                   >
                     {records.columns.title}
                   </th>
                   <th
                     scope="col"
-                    className="whitespace-nowrap px-3 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                    className="whitespace-nowrap px-3 py-3 font-label text-label-sm text-on-surface-variant"
                   >
                     {records.columns.category}
                   </th>
                   <th
                     scope="col"
-                    className="whitespace-nowrap px-3 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                    className="whitespace-nowrap px-3 py-3 font-label text-label-sm text-on-surface-variant"
                   >
                     {records.columns.type}
                   </th>
                   <th
                     scope="col"
                     aria-sort={dateAriaSort}
-                    className="whitespace-nowrap px-3 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                    className="whitespace-nowrap px-3 py-3 font-label text-label-sm text-on-surface-variant"
                   >
                     <button
                       type="button"
@@ -126,7 +126,7 @@ export function CommunityReportList({
                       aria-label={
                         sort === 'oldest' ? records.sortDateDesc : records.sortDateAsc
                       }
-                      className="inline-flex items-center gap-1 rounded font-label text-label-sm uppercase tracking-wider text-on-surface-variant transition-colors duration-state-change hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                      className="inline-flex items-center gap-1 rounded font-label text-label-sm text-on-surface-variant transition-colors duration-state-change hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                     >
                       <span>{records.columns.date}</span>
                       {sort === 'oldest' ? (
@@ -140,19 +140,19 @@ export function CommunityReportList({
                   </th>
                   <th
                     scope="col"
-                    className="whitespace-nowrap px-3 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                    className="whitespace-nowrap px-3 py-3 font-label text-label-sm text-on-surface-variant"
                   >
                     {records.columns.status}
                   </th>
                   <th
                     scope="col"
-                    className="whitespace-nowrap px-3 py-3 text-right font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                    className="whitespace-nowrap px-3 py-3 text-right font-label text-label-sm text-on-surface-variant"
                   >
                     {records.columns.similar}
                   </th>
                   <th
                     scope="col"
-                    className="whitespace-nowrap px-3 py-3 text-right font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                    className="whitespace-nowrap px-3 py-3 text-right font-label text-label-sm text-on-surface-variant"
                   >
                     {records.columns.action}
                   </th>

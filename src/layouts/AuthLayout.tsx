@@ -9,7 +9,7 @@ export interface AuthBrandBullet {
 }
 
 export interface AuthLayoutProps {
-  /** Small uppercase line above the brand headline. */
+  /** Small line above the brand headline. */
   eyebrow?: string;
   /** Brand panel headline (the page's h1). */
   title: string;
@@ -44,7 +44,7 @@ export function AuthLayout({
     <div className="flex min-h-screen flex-col bg-surface text-on-surface lg:flex-row">
       <aside
         aria-label="ScamSaathi platform overview"
-        className="flex w-full flex-col justify-between gap-8 border-b border-outline bg-surface-elevated p-8 lg:w-[44%] lg:border-b-0 lg:border-r lg:p-12"
+        className="theme-inverse auth-grid flex w-full flex-col justify-between gap-8 border-b border-outline bg-surface p-8 lg:w-[44%] lg:border-b-0 lg:border-r lg:p-12"
       >
         <div className="flex items-center gap-3">
           <BrandMark />
@@ -55,10 +55,10 @@ export function AuthLayout({
 
         <div className="flex max-w-md flex-col gap-5">
           <div className="flex flex-col gap-2">
-            <span className="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">
+            <span className="font-label text-label-sm text-on-surface-variant">
               {eyebrow}
             </span>
-            <h1 className="font-display text-display-sm text-balance text-on-surface">{title}</h1>
+            <h1 className="font-display text-display-sm text-balance text-on-surface lg:text-[40px] lg:leading-[46px]">{title}</h1>
             <p className="font-body text-body-md text-pretty text-on-surface-variant">{description}</p>
           </div>
 

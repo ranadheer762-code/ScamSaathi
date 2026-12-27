@@ -486,7 +486,7 @@ export default function ComponentShowcase() {
         >
           <div className="flex flex-col gap-gutter-lg">
             <div className="flex flex-col gap-gutter-sm">
-              <span className="font-label text-label-sm uppercase text-on-surface-variant">Risk classifications</span>
+              <span className="font-label text-label-sm text-on-surface-variant">Risk classifications</span>
               <div className="flex flex-wrap items-center gap-gutter-sm">
                 {riskVariants.map((variant) => (
                   <Badge key={variant} variant={variant} size="lg" />
@@ -499,7 +499,7 @@ export default function ComponentShowcase() {
               </div>
             </div>
             <div className="flex flex-col gap-gutter-sm">
-              <span className="font-label text-label-sm uppercase text-on-surface-variant">Status labels</span>
+              <span className="font-label text-label-sm text-on-surface-variant">Status labels</span>
               <div className="flex flex-wrap items-center gap-gutter-sm">
                 {statusVariants.map((variant) => (
                   <Badge key={variant} variant={variant} />

@@ -49,7 +49,7 @@ export function InvestigationHistoryNoMatches({ onClearFilters }: { onClearFilte
       <button
         type="button"
         onClick={onClearFilters}
-        className="mt-gutter-xs inline-flex items-center gap-gutter-xs h-9 px-gutter-md bg-surface text-on-surface border border-outline rounded font-label text-label-md hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change"
+        className="mt-gutter-xs inline-flex items-center gap-gutter-xs h-9 px-gutter-md bg-surface text-on-surface border border-primary rounded font-label text-label-md hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change"
       >
         <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
         <span>{empty.noMatchesClear}</span>

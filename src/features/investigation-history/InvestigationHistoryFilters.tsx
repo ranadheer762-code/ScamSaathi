@@ -77,7 +77,7 @@ export function InvestigationHistoryFilters({
           placeholder={filterCopy.searchPlaceholder}
           value={filters.q ?? ''}
           onChange={(event) => onChange({ q: event.target.value })}
-          className="w-full h-9 pl-8 pr-8 bg-surface text-on-surface placeholder-on-surface-variant border border-outline rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change"
+          className="w-full h-9 pl-8 pr-8 bg-surface text-on-surface placeholder-on-surface-variant border border-outline-strong rounded font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change"
         />
         {(filters.q ?? '') !== '' && (
           <button
@@ -173,7 +173,7 @@ function FilterTrigger({
         id={id}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="dropdown-trigger inline-flex items-center gap-gutter-sm h-9 px-gutter-md bg-surface text-on-surface border border-outline rounded font-label text-label-md hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change whitespace-nowrap"
+        className="dropdown-trigger inline-flex items-center gap-gutter-sm h-9 px-gutter-md bg-surface text-on-surface border border-primary rounded font-label text-label-md hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change whitespace-nowrap"
         onClick={() => setOpen((prev) => !prev)}
       >
         <span className="text-on-surface-variant">{label}</span>

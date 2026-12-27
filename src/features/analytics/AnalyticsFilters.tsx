@@ -38,7 +38,7 @@ export function AnalyticsFilters({
           <Select
             id="filter-inv-type"
             label="Investigation type"
-            options={INVESTIGATION_TYPES.map((t) => ({ label: t, value: t }))}
+            options={[{ label: 'All types', value: 'all' }, ...INVESTIGATION_TYPES.map((t) => ({ label: t, value: t }))]}
             value={type}
             onChange={(event) => onChange({ type: event.target.value as AnalyticsFilters['type'] })}
             inputSize="sm"
@@ -46,7 +46,7 @@ export function AnalyticsFilters({
           <Select
             id="filter-risk-class"
             label="Risk classification"
-            options={RISK_CLASSIFICATIONS.map((r) => ({ label: r, value: r }))}
+            options={[{ label: 'All risk levels', value: 'all' }, ...RISK_CLASSIFICATIONS.map((r) => ({ label: r, value: r }))]}
             value={risk}
             onChange={(event) => onChange({ risk: event.target.value as AnalyticsFilters['risk'] })}
             inputSize="sm"
@@ -54,7 +54,7 @@ export function AnalyticsFilters({
           <Select
             id="filter-scam-cat"
             label="Scam category"
-            options={SCAM_CATEGORIES.map((c) => ({ label: c, value: c }))}
+            options={[{ label: 'All categories', value: 'all' }, ...SCAM_CATEGORIES.map((c) => ({ label: c, value: c }))]}
             value={category}
             onChange={(event) => onChange({ category: event.target.value as AnalyticsFilters['category'] })}
             inputSize="sm"
@@ -62,7 +62,7 @@ export function AnalyticsFilters({
           <Select
             id="filter-inv-status"
             label="Investigation status"
-            options={INVESTIGATION_STATUSES.map((s) => ({ label: s, value: s }))}
+            options={[{ label: 'All statuses', value: 'all' }, ...INVESTIGATION_STATUSES.map((s) => ({ label: s, value: s }))]}
             value={status}
             onChange={(event) => onChange({ status: event.target.value as AnalyticsFilters['status'] })}
             inputSize="sm"

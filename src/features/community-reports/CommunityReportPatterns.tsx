@@ -66,7 +66,7 @@ export function CommunityReportPatterns({ onViewCluster }: CommunityReportPatter
                 data-cluster-filter={cluster.category}
                 aria-label={`${patterns.viewAriaPrefix}${cluster.category}`}
                 onClick={() => onViewCluster(cluster.category)}
-                className="inline-flex h-8 items-center justify-center whitespace-nowrap rounded border border-outline bg-surface px-3 font-label text-label-sm font-medium text-on-surface transition-colors duration-state-change hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary max-sm:min-h-11"
+                className="inline-flex h-8 items-center justify-center whitespace-nowrap rounded border border-primary bg-surface px-3 font-label text-label-sm font-medium text-on-surface transition-colors duration-state-change hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary max-sm:min-h-11"
               >
                 {patterns.viewLabel}
               </button>

@@ -67,31 +67,31 @@ export function InvestigationFindings({ record }: InvestigationFindingsProps) {
             <tr className="border-b border-outline bg-surface-elevated">
               <th
                 scope="col"
-                className="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                className="px-4 py-3 font-label text-label-sm text-on-surface-variant"
               >
                 {findings.columns.indicator}
               </th>
               <th
                 scope="col"
-                className="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                className="px-4 py-3 font-label text-label-sm text-on-surface-variant"
               >
                 {findings.columns.evidence}
               </th>
               <th
                 scope="col"
-                className="whitespace-nowrap px-4 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                className="whitespace-nowrap px-4 py-3 font-label text-label-sm text-on-surface-variant"
               >
                 {findings.columns.severity}
               </th>
               <th
                 scope="col"
-                className="whitespace-nowrap px-4 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                className="whitespace-nowrap px-4 py-3 font-label text-label-sm text-on-surface-variant"
               >
                 {findings.columns.confidence}
               </th>
               <th
                 scope="col"
-                className="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                className="px-4 py-3 font-label text-label-sm text-on-surface-variant"
               >
                 {findings.columns.explanation}
               </th>
@@ -142,7 +142,7 @@ export function InvestigationFindings({ record }: InvestigationFindingsProps) {
               {finding.confidence}
             </p>
             <div>
-              <span className="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">
+              <span className="font-label text-label-sm text-on-surface-variant">
                 {findings.mobileLabels.evidence}
               </span>
               <p className="mt-1 break-words font-mono text-mono-sm leading-relaxed text-on-surface [overflow-wrap:anywhere]">
@@ -150,7 +150,7 @@ export function InvestigationFindings({ record }: InvestigationFindingsProps) {
               </p>
             </div>
             <div>
-              <span className="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">
+              <span className="font-label text-label-sm text-on-surface-variant">
                 {findings.mobileLabels.explanation}
               </span>
               <p className="mt-1 font-body text-body-sm leading-relaxed text-on-surface-variant">

@@ -49,25 +49,25 @@ export function CommunityReportRelated({ items }: CommunityReportRelatedProps) {
                 <tr className="border-b border-outline bg-surface-elevated">
                   <th
                     scope="col"
-                    className="whitespace-nowrap px-4 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                    className="whitespace-nowrap px-4 py-3 font-label text-label-sm text-on-surface-variant"
                   >
                     {copy.columns.id}
                   </th>
                   <th
                     scope="col"
-                    className="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                    className="px-4 py-3 font-label text-label-sm text-on-surface-variant"
                   >
                     {copy.columns.relation}
                   </th>
                   <th
                     scope="col"
-                    className="whitespace-nowrap px-4 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                    className="whitespace-nowrap px-4 py-3 font-label text-label-sm text-on-surface-variant"
                   >
                     {copy.columns.status}
                   </th>
                   <th
                     scope="col"
-                    className="whitespace-nowrap px-4 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                    className="whitespace-nowrap px-4 py-3 font-label text-label-sm text-on-surface-variant"
                   >
                     {copy.columns.submitted}
                   </th>

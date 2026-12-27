@@ -35,15 +35,15 @@ export function AnalyticsOverview({ records }: { records: AnalyticsRecord[] }) {
 
   return (
     <section aria-label="Key analytics metrics">
-      <Card variant="default" padding="none" className="border border-outline rounded-md divide-y sm:divide-y-0 sm:divide-x divide-outline bg-surface">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+      <Card variant="default" padding="none" className="theme-inverse border border-outline rounded-md divide-y sm:divide-y-0 sm:divide-x divide-outline bg-surface">
+        <div className="grid grid-cols-2 lg:grid-cols-4">
           {METRICS.map((metric) => (
             <div
               key={metric.valueKey}
-              className="p-5 flex flex-col gap-1.5 min-w-0"
+              className="p-4 sm:p-5 flex flex-col gap-1.5 min-w-0"
               aria-label={metric.label}
             >
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-label text-label-sm text-on-surface-variant">
                   {metric.label}
                 </span>

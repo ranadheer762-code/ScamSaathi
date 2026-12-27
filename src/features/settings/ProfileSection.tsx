@@ -12,7 +12,7 @@ import {
 import { SETTINGS_MESSAGES } from '@/data/demoSettings';
 import { useSettingsStore } from '@/store/useSettingsStore';
 
-/** Derives up to two uppercase initials from the synthetic profile's full name. */
+/** Derives up to two initials from the synthetic profile's full name. */
 function getInitials(fullName: string): string {
   const parts = fullName
     .trim()

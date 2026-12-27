@@ -110,7 +110,7 @@ export function InvestigationTrendChart({ records }: InvestigationTrendChartProp
               {SERIES.map((s) => (
                 <Line
                   key={s.key}
-                  type="natural"
+                  type="monotone"
                   dataKey={s.key}
                   stroke={s.stroke}
                   strokeWidth={s.key === 'total' ? 2 : 1.75}

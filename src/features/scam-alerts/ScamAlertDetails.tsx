@@ -22,7 +22,7 @@ export interface ScamAlertDetailsProps {
 }
 
 const managementButtonClass =
-  'inline-flex h-8 items-center justify-center whitespace-nowrap rounded border border-outline bg-surface px-2.5 font-label text-label-sm text-on-surface transition-colors duration-state-change hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary max-sm:min-h-11';
+  'inline-flex h-8 items-center justify-center whitespace-nowrap rounded border border-primary bg-surface px-2.5 font-label text-label-sm text-on-surface transition-colors duration-state-change hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary max-sm:min-h-11';
 
 /**
  * Expandable alert detail panel from the approved Stitch reference (opened by View Details).

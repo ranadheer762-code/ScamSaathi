@@ -48,7 +48,7 @@ export function InvestigatedArtifact({ result }: InvestigatedArtifactProps) {
       <div className="flex flex-col gap-4 rounded-md border border-outline bg-surface-elevated p-5">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-            <span className="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">
+            <span className="font-label text-label-sm text-on-surface-variant">
               {eyebrow}
             </span>
             <code

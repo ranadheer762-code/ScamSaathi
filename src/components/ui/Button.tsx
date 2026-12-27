@@ -27,14 +27,14 @@ const base =
 
 const variants: Record<ButtonVariant, string> = {
   primary: 'border border-primary bg-primary text-on-primary hover:border-primary-hover hover:bg-primary-hover',
-  secondary: 'border border-outline bg-surface text-on-surface hover:bg-surface-elevated',
+  secondary: 'border border-primary bg-surface text-on-surface hover:bg-surface-elevated',
   outline:
     'border border-outline bg-transparent text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface',
 };
 
 const sizes: Record<ButtonSize, string> = {
   sm: 'h-8 px-3 text-label-sm font-medium',
-  md: 'h-9 px-4 text-label-sm font-medium',
+  md: 'h-9 px-4 text-label-lg font-semibold',
   lg: 'h-10 px-4 text-label-md',
   xl: 'px-gutter-xl py-3 text-label-lg',
 };

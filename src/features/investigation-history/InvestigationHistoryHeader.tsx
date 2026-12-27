@@ -50,7 +50,7 @@ export function InvestigationHistoryHeader({
             id="header-date-btn"
             aria-haspopup="listbox"
             aria-expanded="false"
-            className="dropdown-trigger inline-flex items-center gap-gutter-sm h-9 px-gutter-md bg-surface text-on-surface border border-outline rounded font-label text-label-md hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change whitespace-nowrap"
+            className="dropdown-trigger inline-flex items-center gap-gutter-sm h-9 px-gutter-md bg-surface text-on-surface border border-primary rounded font-label text-label-md hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change whitespace-nowrap"
           >
             <Calendar className="w-4 h-4 text-on-surface-variant" aria-hidden="true" />
             <span className="date-label-display">

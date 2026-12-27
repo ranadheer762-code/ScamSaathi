@@ -63,25 +63,25 @@ export function CommunityReportIndicators({ rows }: CommunityReportIndicatorsPro
                 <tr className="border-b border-outline bg-surface-elevated">
                   <th
                     scope="col"
-                    className="whitespace-nowrap px-3 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant lg:px-4"
+                    className="whitespace-nowrap px-3 py-3 font-label text-label-sm text-on-surface-variant lg:px-4"
                   >
                     {copy.columns.type}
                   </th>
                   <th
                     scope="col"
-                    className="px-3 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant lg:px-4"
+                    className="px-3 py-3 font-label text-label-sm text-on-surface-variant lg:px-4"
                   >
                     {copy.columns.value}
                   </th>
                   <th
                     scope="col"
-                    className="whitespace-nowrap px-3 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant lg:px-4"
+                    className="whitespace-nowrap px-3 py-3 font-label text-label-sm text-on-surface-variant lg:px-4"
                   >
                     {copy.columns.status}
                   </th>
                   <th
                     scope="col"
-                    className="px-3 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant lg:px-4"
+                    className="px-3 py-3 font-label text-label-sm text-on-surface-variant lg:px-4"
                   >
                     {copy.columns.redaction}
                   </th>

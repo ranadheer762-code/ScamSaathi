@@ -99,37 +99,37 @@ export function AdminModerationQueue({
             <tr className="border-b border-outline bg-surface-elevated">
               <th
                 scope="col"
-                className="whitespace-nowrap px-1.5 py-3 font-label text-label-sm uppercase tracking-normal text-on-surface-variant lg:px-4 lg:tracking-wider"
+                className="whitespace-nowrap px-1.5 py-3 font-label text-label-sm text-on-surface-variant lg:px-4 lg:tracking-wider"
               >
                 {queue.columns.id}
               </th>
               <th
                 scope="col"
-                className="whitespace-nowrap px-1.5 py-3 font-label text-label-sm uppercase tracking-normal text-on-surface-variant lg:px-4 lg:tracking-wider"
+                className="whitespace-nowrap px-1.5 py-3 font-label text-label-sm text-on-surface-variant lg:px-4 lg:tracking-wider"
               >
                 {queue.columns.category}
               </th>
               <th
                 scope="col"
-                className="whitespace-nowrap px-1.5 py-3 font-label text-label-sm uppercase tracking-normal text-on-surface-variant lg:px-4 lg:tracking-wider"
+                className="whitespace-nowrap px-1.5 py-3 font-label text-label-sm text-on-surface-variant lg:px-4 lg:tracking-wider"
               >
                 {queue.columns.date}
               </th>
               <th
                 scope="col"
-                className="whitespace-nowrap px-1.5 py-3 font-label text-label-sm uppercase tracking-normal text-on-surface-variant lg:px-4 lg:tracking-wider"
+                className="whitespace-nowrap px-1.5 py-3 font-label text-label-sm text-on-surface-variant lg:px-4 lg:tracking-wider"
               >
                 {queue.columns.evidence}
               </th>
               <th
                 scope="col"
-                className="whitespace-nowrap px-1.5 py-3 font-label text-label-sm uppercase tracking-normal text-on-surface-variant lg:px-4 lg:tracking-wider"
+                className="whitespace-nowrap px-1.5 py-3 font-label text-label-sm text-on-surface-variant lg:px-4 lg:tracking-wider"
               >
                 {queue.columns.status}
               </th>
               <th
                 scope="col"
-                className="whitespace-nowrap px-1.5 py-3 text-right font-label text-label-sm uppercase tracking-normal text-on-surface-variant lg:px-4 lg:tracking-wider"
+                className="whitespace-nowrap px-1.5 py-3 text-right font-label text-label-sm text-on-surface-variant lg:px-4 lg:tracking-wider"
               >
                 {queue.columns.action}
               </th>

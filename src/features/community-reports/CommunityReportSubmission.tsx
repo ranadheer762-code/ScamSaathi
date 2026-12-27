@@ -113,7 +113,7 @@ export function CommunityReportSubmission({ open, onClose }: CommunityReportSubm
           </div>
 
           <div className="rounded border border-outline p-gutter-md">
-            <h4 className="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">
+            <h4 className="font-label text-label-sm text-on-surface-variant">
               {copy.successPreviewTitle}
             </h4>
             <dl className="mt-3 grid grid-cols-1 gap-3 font-body text-body-sm sm:grid-cols-2">

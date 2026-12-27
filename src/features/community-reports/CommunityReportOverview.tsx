@@ -38,7 +38,7 @@ export function CommunityReportOverview({ stats }: CommunityReportOverviewProps)
 
   return (
     <section aria-label={overview.ariaLabel}>
-      <div className="grid grid-cols-2 overflow-hidden rounded-md border border-outline bg-surface lg:grid-cols-4">
+      <div className="theme-inverse grid grid-cols-2 overflow-hidden rounded-md border border-outline bg-surface lg:grid-cols-4">
         {cells.map((cell) => (
           <div
             key={cell.id}

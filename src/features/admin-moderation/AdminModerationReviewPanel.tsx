@@ -317,7 +317,7 @@ export function AdminModerationReviewPanel({
                 onClick={() => onDecision('Request Further Review')}
                 className={cn(
                   decisionBase,
-                  'border border-outline bg-surface text-on-surface hover:bg-surface-elevated',
+                  'border border-primary bg-surface text-on-surface hover:bg-surface-elevated',
                 )}
               >
                 <span>{copy.decisions.review}</span>
@@ -330,7 +330,7 @@ export function AdminModerationReviewPanel({
                 onClick={() => onDecision('Reject Submission')}
                 className={cn(
                   decisionBase,
-                  'border border-outline bg-surface text-on-surface hover:bg-surface-elevated',
+                  'border border-primary bg-surface text-on-surface hover:bg-surface-elevated',
                 )}
               >
                 <span>{copy.decisions.reject}</span>

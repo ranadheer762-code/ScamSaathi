@@ -70,7 +70,7 @@ export function TranslationResultPanel({
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
         <div className="flex min-w-0 flex-col gap-1.5 rounded border border-outline-subtle bg-surface-elevated p-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h4 className="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">
+            <h4 className="font-label text-label-sm text-on-surface-variant">
               {copy.originalLabel}
             </h4>
             <span className="font-body text-body-sm text-on-surface-variant">
@@ -86,7 +86,7 @@ export function TranslationResultPanel({
         </div>
 
         <div className="flex min-w-0 flex-col gap-1.5 rounded border border-outline-subtle bg-surface-elevated p-3">
-          <h4 className="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">
+          <h4 className="font-label text-label-sm text-on-surface-variant">
             {copy.translatedLabel}
           </h4>
           <p

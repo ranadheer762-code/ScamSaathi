@@ -124,7 +124,7 @@ export function InvestigationCaseManagement({
         </div>
 
         <div className="flex flex-col gap-3 border-t border-outline-subtle pt-3">
-          <span className="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">
+          <span className="font-label text-label-sm text-on-surface-variant">
             {copy.existingNotesLabel}
           </span>
           {notes.length === 0 ? (

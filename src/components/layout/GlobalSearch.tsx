@@ -289,7 +289,7 @@ export function GlobalSearch() {
               className="animate-popover fixed z-50 flex flex-col overflow-hidden rounded-md border border-outline bg-surface shadow-sm"
             >
               <div className="flex shrink-0 items-center justify-between gap-gutter-sm border-b border-outline px-gutter-md py-gutter-sm">
-                <span className="font-label text-label-sm uppercase text-on-surface-variant">
+                <span className="font-label text-label-sm text-on-surface-variant">
                   Search
                 </span>
                 <span className="font-label text-label-sm text-on-surface-variant">
@@ -304,7 +304,7 @@ export function GlobalSearch() {
                       const GroupIcon = categoryIcons[group.category];
                       return (
                         <div key={group.category} role="group" aria-label={group.category}>
-                          <div className="flex items-center gap-gutter-xs px-gutter-md pb-1 pt-gutter-sm font-label text-label-sm uppercase text-on-surface-variant">
+                          <div className="flex items-center gap-gutter-xs px-gutter-md pb-1 pt-gutter-sm font-label text-label-sm text-on-surface-variant">
                             <GroupIcon className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>{group.category}</span>
                           </div>

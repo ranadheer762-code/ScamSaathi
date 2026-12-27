@@ -38,7 +38,7 @@ export function PageHeader({
       <div className="flex flex-col justify-between gap-gutter-md sm:flex-row sm:items-end">
         <div className="flex min-w-0 flex-col gap-gutter-xs">
           {eyebrow ? (
-            <span className="font-label text-label-sm uppercase text-on-surface-variant">
+            <span className="font-label text-label-sm text-on-surface-variant">
               {eyebrow}
             </span>
           ) : null}

@@ -223,7 +223,7 @@ export function NotificationsPopover() {
                             <button
                               type="button"
                               onClick={() => handleMarkRead(notification.id)}
-                              className="inline-flex items-center gap-1 rounded border border-outline bg-surface px-2.5 py-1.5 font-label text-label-sm text-on-surface transition-colors duration-state-change hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary max-lg:min-h-11"
+                              className="inline-flex items-center gap-1 rounded border border-primary bg-surface px-2.5 py-1.5 font-label text-label-sm text-on-surface transition-colors duration-state-change hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary max-lg:min-h-11"
                             >
                               <Check className="h-3.5 w-3.5" aria-hidden="true" />
                               Mark as read

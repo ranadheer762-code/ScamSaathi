@@ -60,37 +60,37 @@ export function InvestigationRelated({ related }: InvestigationRelatedProps) {
                 <tr className="border-b border-outline bg-surface-elevated">
                   <th
                     scope="col"
-                    className="whitespace-nowrap px-4 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                    className="whitespace-nowrap px-4 py-3 font-label text-label-sm text-on-surface-variant"
                   >
                     {copy.columns.caseId}
                   </th>
                   <th
                     scope="col"
-                    className="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                    className="px-4 py-3 font-label text-label-sm text-on-surface-variant"
                   >
                     {copy.columns.sharedIndicator}
                   </th>
                   <th
                     scope="col"
-                    className="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                    className="px-4 py-3 font-label text-label-sm text-on-surface-variant"
                   >
                     {copy.columns.whyRelated}
                   </th>
                   <th
                     scope="col"
-                    className="whitespace-nowrap px-4 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                    className="whitespace-nowrap px-4 py-3 font-label text-label-sm text-on-surface-variant"
                   >
                     {copy.columns.risk}
                   </th>
                   <th
                     scope="col"
-                    className="whitespace-nowrap px-4 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                    className="whitespace-nowrap px-4 py-3 font-label text-label-sm text-on-surface-variant"
                   >
                     {copy.columns.date}
                   </th>
                   <th
                     scope="col"
-                    className="whitespace-nowrap px-4 py-3 text-right font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                    className="whitespace-nowrap px-4 py-3 text-right font-label text-label-sm text-on-surface-variant"
                   >
                     {copy.columns.action}
                   </th>
@@ -158,7 +158,7 @@ export function InvestigationRelated({ related }: InvestigationRelatedProps) {
                   </Badge>
                 </div>
                 <div className="min-w-0">
-                  <span className="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">
+                  <span className="font-label text-label-sm text-on-surface-variant">
                     {copy.mobileLabels.sharedIndicator}
                   </span>
                   <p className="mt-0.5 break-words font-mono text-mono-sm text-on-surface [overflow-wrap:anywhere]">
@@ -166,7 +166,7 @@ export function InvestigationRelated({ related }: InvestigationRelatedProps) {
                   </p>
                 </div>
                 <div className="min-w-0">
-                  <span className="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">
+                  <span className="font-label text-label-sm text-on-surface-variant">
                     {copy.mobileLabels.whyRelated}
                   </span>
                   <p className="mt-0.5 font-body text-body-sm leading-relaxed text-on-surface-variant">
@@ -175,7 +175,7 @@ export function InvestigationRelated({ related }: InvestigationRelatedProps) {
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <span className="font-body text-body-sm tabular-nums text-on-surface-variant">
-                    <span className="font-label text-label-sm uppercase tracking-wider">
+                    <span className="font-label text-label-sm">
                       {copy.mobileLabels.date}:{' '}
                     </span>
                     {item.date}

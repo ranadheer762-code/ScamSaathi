@@ -102,7 +102,7 @@ export function Sidebar({ mobileOpen, onClose, returnFocusRef }: SidebarProps) {
       aria-hidden={drawerHidden || undefined}
       inert={drawerHidden}
       className={cn(
-        'fixed inset-y-0 left-0 z-40 flex w-[264px] max-w-[calc(100vw-3rem)] flex-col justify-between overflow-y-auto border-r border-outline bg-surface-sidebar text-on-surface-sidebar transition-transform duration-surface-enter ease-surface-enter lg:sticky lg:bottom-auto lg:left-auto lg:top-0 lg:z-30 lg:h-screen lg:w-[68px] lg:max-w-none lg:shrink-0 lg:translate-x-0 lg:overflow-visible',
+        'theme-inverse fixed inset-y-0 left-0 z-40 flex w-[264px] max-w-[calc(100vw-3rem)] flex-col justify-between overflow-y-auto border-r border-outline bg-surface-sidebar text-on-surface-sidebar transition-transform duration-surface-enter ease-surface-enter lg:sticky lg:bottom-auto lg:left-auto lg:top-0 lg:z-30 lg:h-screen lg:w-[68px] lg:max-w-none lg:shrink-0 lg:translate-x-0 lg:overflow-visible',
         mobileOpen ? 'visible translate-x-0' : 'invisible -translate-x-full lg:visible',
       )}
     >
@@ -170,7 +170,7 @@ export function Sidebar({ mobileOpen, onClose, returnFocusRef }: SidebarProps) {
           onClick={() => toast('Synthetic demo: anonymized sharing is active.')}
           className="group relative flex min-h-11 w-full items-center gap-gutter-md rounded border border-transparent px-gutter-md text-on-surface-variant transition-colors duration-state-change hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:h-10 lg:w-10 lg:min-h-0 lg:justify-center lg:gap-0 lg:px-0"
         >
-          <Lock className="h-5 w-5 shrink-0" aria-hidden="true" />
+          <Lock className="h-5 w-5 shrink-0 text-on-surface" aria-hidden="true" />
           <span className="min-w-0 flex-1 truncate text-left font-label text-label-lg lg:hidden">
             Anonymized sharing
           </span>

@@ -80,14 +80,17 @@ export function InvestigationHistoryOverview({ records }: InvestigationHistoryOv
         <div
           key={stat.id}
           data-alert-stat={stat.id}
-          className="rounded-md border border-outline bg-surface p-gutter-lg flex flex-col gap-gutter-xs"
+          className={cn(
+            'flex flex-col gap-gutter-xs rounded-md border border-outline bg-surface p-gutter-lg',
+            stat.id === 'total' && 'theme-inverse',
+          )}
         >
           <div className="flex items-center justify-between gap-gutter-sm">
             <div className="flex flex-col gap-0.5">
-              <p className="font-label text-label-sm text-on-surface-variant uppercase tracking-wider">
+              <p className="font-label text-label-sm text-on-surface-variant">
                 {stat.label}
               </p>
-              <span className="font-mono text-mono-sm font-medium text-on-surface">
+              <span className="font-display text-display-sm text-on-surface">
                 {stat.value}
               </span>
             </div>

@@ -61,7 +61,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select
           aria-invalid={error ? true : undefined}
           aria-describedby={ariaDescribedBy ?? describedBy(selectId, error, hint)}
           className={cn(
-            'w-full appearance-none rounded border border-outline bg-surface pl-3 pr-8 font-body text-body-sm text-on-surface transition-colors duration-state-change focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:bg-surface-elevated disabled:opacity-60 aria-[invalid=true]:border-primary',
+            'w-full appearance-none rounded border border-outline-strong bg-surface pl-3 pr-8 font-body text-body-sm text-on-surface transition-colors duration-state-change focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:bg-surface-elevated disabled:opacity-60 aria-[invalid=true]:border-primary',
             inputSize === 'sm' ? 'h-9' : 'h-10',
             className,
           )}

@@ -10,7 +10,7 @@ export function RecentActivity() {
   return (
     <section
       aria-labelledby="recent-notifications-heading"
-      className="flex min-w-0 flex-col gap-gutter-md"
+      className="flex min-w-0 flex-col gap-gutter-md rounded-md border border-outline bg-surface p-4 sm:p-5"
     >
       <div className="flex items-end justify-between gap-gutter-md">
         <div className="flex min-w-0 flex-col gap-gutter-xs">
@@ -32,7 +32,7 @@ export function RecentActivity() {
         </Link>
       </div>
 
-      <ul className="divide-y divide-outline-subtle border-y border-outline">
+      <ul className="divide-y divide-outline-subtle border-t border-edge">
         {demoRecentActivity.map((item) => (
           <li
             key={item.id}

@@ -136,7 +136,7 @@ export function IntelligenceRecords({
                         scope="col"
                         aria-sort={ariaSort}
                         className={cn(
-                          'px-3 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant',
+                          'px-3 py-3 font-label text-label-sm text-on-surface-variant',
                           column.className,
                         )}
                       >
@@ -146,7 +146,7 @@ export function IntelligenceRecords({
                             onClick={() => onSort(sortKey)}
                             aria-label={records.sortLabels[sortKey]}
                             className={cn(
-                              'inline-flex items-center gap-1 rounded font-label text-label-sm uppercase tracking-wider text-on-surface-variant transition-colors duration-state-change hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
+                              'inline-flex items-center gap-1 rounded font-label text-label-sm text-on-surface-variant transition-colors duration-state-change hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                               column.className === 'whitespace-nowrap text-right' && 'justify-end',
                             )}
                           >

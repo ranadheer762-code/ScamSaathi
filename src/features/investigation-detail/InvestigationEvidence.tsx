@@ -49,7 +49,7 @@ export function SubmittedEvidence({ record }: SubmittedEvidenceProps) {
       <div className="flex flex-col gap-4 rounded-md border border-outline bg-surface-elevated p-5">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
           <div className="flex min-w-0 flex-1 flex-col gap-1">
-            <span className="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">
+            <span className="font-label text-label-sm text-on-surface-variant">
               {evidence.eyebrow}
             </span>
             <code
@@ -155,19 +155,19 @@ export function SubmittedEvidence({ record }: SubmittedEvidenceProps) {
             <tr className="border-b border-outline bg-surface-elevated">
               <th
                 scope="col"
-                className="whitespace-nowrap px-4 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                className="whitespace-nowrap px-4 py-3 font-label text-label-sm text-on-surface-variant"
               >
                 {evidence.extracted.columns.type}
               </th>
               <th
                 scope="col"
-                className="px-4 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                className="px-4 py-3 font-label text-label-sm text-on-surface-variant"
               >
                 {evidence.extracted.columns.value}
               </th>
               <th
                 scope="col"
-                className="whitespace-nowrap px-4 py-3 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                className="whitespace-nowrap px-4 py-3 font-label text-label-sm text-on-surface-variant"
               >
                 {evidence.extracted.columns.redaction}
               </th>
@@ -199,7 +199,7 @@ export function SubmittedEvidence({ record }: SubmittedEvidenceProps) {
       >
         {record.extracted.map((item) => (
           <li key={item.id} className="flex flex-col gap-1.5 p-4">
-            <span className="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">
+            <span className="font-label text-label-sm text-on-surface-variant">
               {item.type}
             </span>
             <code className="break-words font-mono text-mono-sm text-on-surface [overflow-wrap:anywhere]">

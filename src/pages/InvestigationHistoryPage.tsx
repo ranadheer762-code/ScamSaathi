@@ -247,7 +247,7 @@ export default function InvestigationHistoryPage() {
                   onChange={() => {
                     // Page size is fixed at 7 in the Stitch design; handler retained for interface.
                   }}
-                  className="h-8 rounded border border-outline bg-surface pl-2.5 pr-7 font-label text-label-sm text-on-surface transition-colors duration-state-change focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary max-sm:min-h-11"
+                  className="h-8 rounded border border-outline-strong bg-surface pl-2.5 pr-7 font-label text-label-sm text-on-surface transition-colors duration-state-change focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary max-sm:min-h-11"
                 >
                   {PAGE_SIZE_OPTIONS.map((option) => (
                     <option key={option} value={option}>
@@ -284,7 +284,7 @@ export default function InvestigationHistoryPage() {
                       className={`w-8 min-h-[44px] rounded font-label text-label-sm tabular-nums transition-colors duration-state-change ${
                         active
                           ? 'bg-primary text-on-primary border border-primary'
-                          : 'bg-surface text-on-surface border border-outline hover:bg-surface-elevated'
+                          : 'bg-surface text-on-surface border border-primary hover:bg-surface-elevated'
                       }`}
                     >
                       {p}

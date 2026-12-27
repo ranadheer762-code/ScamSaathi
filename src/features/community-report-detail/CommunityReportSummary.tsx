@@ -35,7 +35,7 @@ export function CommunityReportSummary({ report }: CommunityReportSummaryProps) 
 
         <dl className="grid grid-cols-1 gap-3.5 p-4 sm:grid-cols-2 sm:gap-5 sm:p-5 lg:grid-cols-4">
           <div className="min-w-0">
-            <dt className="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">
+            <dt className="font-label text-label-sm text-on-surface-variant">
               {copy.labels.id}
             </dt>
             <dd
@@ -46,7 +46,7 @@ export function CommunityReportSummary({ report }: CommunityReportSummaryProps) 
             </dd>
           </div>
           <div className="min-w-0">
-            <dt className="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">
+            <dt className="font-label text-label-sm text-on-surface-variant">
               {copy.labels.category}
             </dt>
             <dd
@@ -57,7 +57,7 @@ export function CommunityReportSummary({ report }: CommunityReportSummaryProps) 
             </dd>
           </div>
           <div className="min-w-0">
-            <dt className="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">
+            <dt className="font-label text-label-sm text-on-surface-variant">
               {copy.labels.moderation}
             </dt>
             <dd className="mt-1 flex flex-wrap items-center gap-1.5 font-body text-body-sm text-on-surface">
@@ -78,7 +78,7 @@ export function CommunityReportSummary({ report }: CommunityReportSummaryProps) 
             </dd>
           </div>
           <div className="min-w-0">
-            <dt className="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">
+            <dt className="font-label text-label-sm text-on-surface-variant">
               {copy.labels.risk}
             </dt>
             <dd
@@ -111,7 +111,7 @@ export function CommunityReportSummary({ report }: CommunityReportSummaryProps) 
       >
         <div className="flex flex-col gap-3">
           <div className="rounded border border-outline bg-surface-elevated p-4">
-            <span className="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">
+            <span className="font-label text-label-sm text-on-surface-variant">
               {dialogCopy.sourceLabel}
             </span>
             <p

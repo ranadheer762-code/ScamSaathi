@@ -84,7 +84,7 @@ export function RecentInvestigations() {
       header: <span className={headerText}>Artifact</span>,
       cell: (row) => (
         <div className="flex min-w-0 flex-col gap-0.5">
-          <span className="break-all font-mono text-mono-md text-on-surface">
+          <span className="font-mono text-mono-sm text-on-surface [overflow-wrap:anywhere] xl:text-mono-md">
             {row.observedFacts.artifact}
           </span>
           <span className="font-body text-body-sm tabular-nums text-on-surface-variant">
@@ -126,7 +126,7 @@ export function RecentInvestigations() {
   ];
 
   return (
-    <section aria-labelledby="recent-investigations-heading" className="flex min-w-0 flex-col gap-gutter-md">
+    <section aria-labelledby="recent-investigations-heading" className="flex min-w-0 flex-col gap-gutter-md rounded-md border border-outline bg-surface p-4">
       <div className="flex items-end justify-between gap-gutter-md">
         <div className="flex min-w-0 flex-col gap-gutter-xs">
           <h2
@@ -149,6 +149,8 @@ export function RecentInvestigations() {
 
       <DataTable
         variant="standard"
+        // Tighter gutters below desktop so artifacts are not broken mid-word on tablets.
+        className="max-lg:[&_td]:px-1 max-lg:[&_th]:px-1"
         columns={columns}
         rows={demoInvestigations}
         rowKey={(row) => row.id}

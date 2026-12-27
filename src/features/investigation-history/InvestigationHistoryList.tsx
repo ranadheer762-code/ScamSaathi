@@ -40,43 +40,43 @@ export function InvestigationHistoryList({
             <tr className="border-b border-outline bg-surface-elevated">
               <th
                 scope="col"
-                className="py-3 pl-gutter-sm pr-2 xl:pr-gutter-sm font-label text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap"
+                className="py-3 pl-gutter-sm pr-2 xl:pr-gutter-sm font-label text-label-sm text-on-surface-variant whitespace-nowrap"
               >
                 {feed.caseIdHeader}
               </th>
               <th
                 scope="col"
-                className="py-3 px-2 xl:px-gutter-sm font-label text-label-sm text-on-surface-variant uppercase tracking-wider"
+                className="py-3 px-2 xl:px-gutter-sm font-label text-label-sm text-on-surface-variant"
               >
                 {feed.investigatedItemHeader}
               </th>
               <th
                 scope="col"
-                className="py-3 px-2 xl:px-gutter-sm font-label text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap"
+                className="py-3 px-2 xl:px-gutter-sm font-label text-label-sm text-on-surface-variant whitespace-nowrap"
               >
                 {feed.typeHeader}
               </th>
               <th
                 scope="col"
-                className="py-3 px-2 xl:px-gutter-sm font-label text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap"
+                className="py-3 px-2 xl:px-gutter-sm font-label text-label-sm text-on-surface-variant whitespace-nowrap"
               >
                 {feed.riskHeader}
               </th>
               <th
                 scope="col"
-                className="py-3 px-2 xl:px-gutter-sm font-label text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap"
+                className="py-3 px-2 xl:px-gutter-sm font-label text-label-sm text-on-surface-variant whitespace-nowrap"
               >
                 {feed.statusHeader}
               </th>
               <th
                 scope="col"
-                className="py-3 px-2 xl:px-gutter-sm font-label text-label-sm text-on-surface-variant uppercase tracking-wider whitespace-nowrap"
+                className="py-3 px-2 xl:px-gutter-sm font-label text-label-sm text-on-surface-variant whitespace-nowrap"
               >
                 {feed.dateHeader}
               </th>
               <th
                 scope="col"
-                className="py-3 pl-2 xl:pl-gutter-sm pr-gutter-sm font-label text-label-sm text-on-surface-variant uppercase tracking-wider text-right whitespace-nowrap"
+                className="py-3 pl-2 xl:pl-gutter-sm pr-gutter-sm font-label text-label-sm text-on-surface-variant text-right whitespace-nowrap"
               >
                 {feed.actionHeader}
               </th>
@@ -306,26 +306,26 @@ function MobileRecordCard({
         </button>
       </div>
       <div className="grid grid-cols-2 gap-gutter-md gap-y-gutter-sm text-sm">
-        <div className="flex flex-col gap-0.5">
-          <p className="font-label text-label-xs text-on-surface-variant uppercase tracking-wider">
+        <div className="flex flex-col items-start gap-1">
+          <p className="font-label text-label-xs text-on-surface-variant">
             {feed.typeHeader}
           </p>
           <InvestigationHistoryTypePill type={record.type} />
         </div>
-        <div className="flex flex-col gap-0.5">
-          <p className="font-label text-label-xs text-on-surface-variant uppercase tracking-wider">
+        <div className="flex flex-col items-start gap-1">
+          <p className="font-label text-label-xs text-on-surface-variant">
             {feed.riskHeader}
           </p>
           <InvestigationHistoryRiskBadge risk={record.risk} />
         </div>
-        <div className="flex flex-col gap-0.5">
-          <p className="font-label text-label-xs text-on-surface-variant uppercase tracking-wider">
+        <div className="flex flex-col items-start gap-1">
+          <p className="font-label text-label-xs text-on-surface-variant">
             {feed.statusHeader}
           </p>
           <InvestigationHistoryStatusBadge status={record.status} />
         </div>
-        <div className="flex flex-col gap-0.5">
-          <p className="font-label text-label-xs text-on-surface-variant uppercase tracking-wider">
+        <div className="flex flex-col items-start gap-1">
+          <p className="font-label text-label-xs text-on-surface-variant">
             {feed.dateHeader}
           </p>
           <span className="font-body text-body-sm text-on-surface-variant tabular-nums">

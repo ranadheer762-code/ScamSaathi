@@ -62,10 +62,10 @@ export function DataTable<T>({
     ? 'overflow-x-auto rounded-md border border-outline bg-surface'
     : 'w-full overflow-x-auto border-y border-outline';
   const headRowClass = isBordered
-    ? 'border-b border-outline bg-surface-elevated'
-    : 'border-b border-outline';
+    ? 'border-b border-edge bg-surface-elevated'
+    : 'border-b border-edge';
   const thBase =
-    'whitespace-nowrap font-label text-label-sm uppercase tracking-wider text-on-surface-variant';
+    'whitespace-nowrap font-label text-label-md font-semibold text-on-surface';
   const thPad = isBordered ? 'px-4 py-3' : 'px-gutter-md py-3';
   const tdPad = isBordered ? 'px-4 py-3' : 'px-gutter-md py-gutter-md';
 

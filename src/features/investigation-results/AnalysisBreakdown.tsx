@@ -80,25 +80,25 @@ export function DetectedWarningIndicators({ profile }: DetectedWarningIndicators
                 <tr className="border-b border-outline bg-surface-elevated">
                   <th
                     scope="col"
-                    className="whitespace-nowrap px-4 py-3.5 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                    className="whitespace-nowrap px-4 py-3.5 font-label text-label-sm text-on-surface-variant"
                   >
                     {indicators.columns.indicator}
                   </th>
                   <th
                     scope="col"
-                    className="px-4 py-3.5 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                    className="px-4 py-3.5 font-label text-label-sm text-on-surface-variant"
                   >
                     {indicators.columns.evidence}
                   </th>
                   <th
                     scope="col"
-                    className="whitespace-nowrap px-4 py-3.5 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                    className="whitespace-nowrap px-4 py-3.5 font-label text-label-sm text-on-surface-variant"
                   >
                     {indicators.columns.severity}
                   </th>
                   <th
                     scope="col"
-                    className="px-4 py-3.5 font-label text-label-sm uppercase tracking-wider text-on-surface-variant"
+                    className="px-4 py-3.5 font-label text-label-sm text-on-surface-variant"
                   >
                     {indicators.columns.explanation}
                   </th>
@@ -143,7 +143,7 @@ export function DetectedWarningIndicators({ profile }: DetectedWarningIndicators
                   <SeverityBadge severity={row.severity} />
                 </div>
                 <div>
-                  <span className="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">
+                  <span className="font-label text-label-sm text-on-surface-variant">
                     {indicators.columns.evidence}
                   </span>
                   <p className="mt-1 break-words font-mono text-mono-sm leading-relaxed text-on-surface [overflow-wrap:anywhere]">
@@ -151,7 +151,7 @@ export function DetectedWarningIndicators({ profile }: DetectedWarningIndicators
                   </p>
                 </div>
                 <div>
-                  <span className="font-label text-label-sm uppercase tracking-wider text-on-surface-variant">
+                  <span className="font-label text-label-sm text-on-surface-variant">
                     {indicators.columns.explanation}
                   </span>
                   <p className="mt-1 font-body text-body-sm leading-relaxed text-on-surface-variant">

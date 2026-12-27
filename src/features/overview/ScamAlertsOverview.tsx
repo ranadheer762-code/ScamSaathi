@@ -1,3 +1,4 @@
+import { cn } from '@/lib/cn';
 import { Link } from 'react-router-dom';
 import { Badge, type BadgeVariant } from '@/components/ui';
 import {
@@ -27,7 +28,12 @@ function AlertSummaryCard({ entry }: AlertSummaryCardProps) {
   const badge = laneBadgeVariant[entry.lane];
 
   return (
-    <article className="flex flex-col justify-between gap-gutter-md rounded-md border border-outline bg-surface p-gutter-lg text-on-surface-card transition-colors duration-state-change hover:border-primary/30">
+    <article
+      className={cn(
+        badge.badge === 'verified-intel' && 'theme-inverse',
+        "flex flex-col justify-between gap-gutter-md rounded-md border border-outline bg-surface p-gutter-lg text-on-surface-card transition-colors duration-state-change hover:border-primary/30",
+      )}
+    >
       <div className="flex flex-col gap-gutter-sm">
         <header className="flex items-center justify-between gap-gutter-sm">
           <div className="flex flex-wrap items-center gap-gutter-sm">

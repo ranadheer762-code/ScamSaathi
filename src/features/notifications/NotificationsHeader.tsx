@@ -27,7 +27,7 @@ export function NotificationsHeader({ onMarkAllRead }: { onMarkAllRead: () => vo
           id="mark-all-read-btn"
           variant="secondary"
           size="md"
-          className="mark-all-read-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-1.5 bg-surface text-on-surface border border-outline rounded font-label text-label-lg hover:bg-surface-elevated active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors,transform duration-state-change whitespace-nowrap"
+          className="mark-all-read-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-1.5 bg-surface text-on-surface border border-primary rounded font-label text-label-lg hover:bg-surface-elevated active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors,transform duration-state-change whitespace-nowrap"
           onClick={onMarkAllRead}
         >
           <span className="w-4 h-4" aria-hidden="true" />
