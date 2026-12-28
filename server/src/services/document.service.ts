@@ -1,4 +1,4 @@
-import type { SarvamService } from './sarvam.service.js';
+import type { SarvamService, UploadFile } from './sarvam.service.js';
 
 export interface SubmitDocumentResult {
   jobId: string;
@@ -67,12 +67,12 @@ export class DocumentService {
   }
 
   async submitDocument(
-    filePath: string,
+    file: UploadFile,
     contentType: string,
     language: string | null,
     requestId: string,
   ): Promise<SubmitDocumentResult> {
-    const result = await this.sarvam.parseDocument(filePath, contentType, language, requestId);
+    const result = await this.sarvam.parseDocument(file, contentType, language, requestId);
 
     return {
       jobId: result.jobId,

@@ -1,4 +1,4 @@
-import type { SarvamService } from './sarvam.service.js';
+import type { SarvamService, UploadFile } from './sarvam.service.js';
 import { SAARAS_MODEL } from '../schemas/transcription.schema.js';
 
 export interface TranscribeAudioResult {
@@ -17,10 +17,10 @@ export class TranscriptionService {
   }
 
   async transcribeAudio(
-    filePath: string,
+    file: UploadFile,
     requestId: string,
   ): Promise<TranscribeAudioResult> {
-    const result = await this.sarvam.transcribeAudio(filePath, requestId);
+    const result = await this.sarvam.transcribeAudio(file, requestId);
 
     return {
       transcript: result.transcript,

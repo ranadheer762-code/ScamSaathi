@@ -138,6 +138,7 @@ export interface CapturedSarvamRequest {
   method: string;
   url: string;
   headers: IncomingHttpHeaders;
+  body: Buffer;
   bodyText: string;
   bodyJson: unknown;
 }
@@ -159,7 +160,8 @@ export async function startMockSarvam(handler: SarvamMockHandler): Promise<MockS
     const chunks: Buffer[] = [];
     req.on('data', (chunk: Buffer) => chunks.push(chunk));
     req.on('end', () => {
-      const bodyText = Buffer.concat(chunks).toString('utf8');
+      const body = Buffer.concat(chunks);
+      const bodyText = body.toString('utf8');
       let bodyJson: unknown = undefined;
       try {
         bodyJson = JSON.parse(bodyText);
@@ -170,6 +172,7 @@ export async function startMockSarvam(handler: SarvamMockHandler): Promise<MockS
         method: req.method ?? '',
         url: req.url ?? '',
         headers: req.headers,
+        body,
         bodyText,
         bodyJson,
       };

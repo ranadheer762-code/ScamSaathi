@@ -1,5 +1,5 @@
 import type { Logger } from '../utils/logger.js';
-import { createReadStream } from 'node:fs';
+import { openAsBlob } from 'node:fs';
 import { AppError } from '../utils/safe-errors.js';
 import {
   aiAnalysisJsonSchema,
@@ -108,7 +108,14 @@ export interface SarvamServiceOptions {
   logger: Logger;
   fetchImpl?: typeof fetch;
   sleep?: (ms: number) => Promise<void>;
-  createReadStreamImpl?: (path: string) => ReturnType<typeof createReadStream>;
+}
+
+/** A validated temporary upload and the metadata to send with it. */
+export interface UploadFile {
+  path: string;
+  mimeType: string;
+  /** Neutral server-chosen name with a validated extension, never the user's filename. */
+  filename: string;
 }
 
 export interface SarvamAnalysisResult {
@@ -195,13 +202,11 @@ export class SarvamService {
   private readonly options: SarvamServiceOptions;
   private readonly fetchImpl: typeof fetch;
   private readonly sleep: (ms: number) => Promise<void>;
-  private readonly createReadStream: (path: string) => ReturnType<typeof createReadStream>;
 
   constructor(options: SarvamServiceOptions) {
     this.options = options;
     this.fetchImpl = options.fetchImpl ?? fetch;
     this.sleep = options.sleep ?? defaultSleep;
-    this.createReadStream = options.createReadStreamImpl ?? createReadStream;
   }
 
   async analyzeMessage(
@@ -436,7 +441,7 @@ export class SarvamService {
    * and the mode to transcribe; the browser cannot select a model or mode.
    */
   async transcribeAudio(
-    filePath: string,
+    file: UploadFile,
     requestId: string,
   ): Promise<SarvamTranscriptionResult> {
     if (!this.options.apiKey) {
@@ -454,6 +459,9 @@ export class SarvamService {
       'api-subscription-key': this.options.apiKey,
     };
 
+    // Node's FormData only sends file contents for Blob values. openAsBlob reads lazily from disk.
+    const blob = await openAsBlob(file.path, { type: file.mimeType });
+
     let lastStatus: number | null = null;
     for (let attempt = 0; attempt <= this.options.maxRetries; attempt += 1) {
       if (attempt > 0) {
@@ -468,10 +476,8 @@ export class SarvamService {
         if (delayMs > 0) await this.sleep(delayMs);
       }
 
-      // Recreate FormData on every attempt so retries get a fresh file stream.
       const formData = new FormData();
-      // Append the audio file as a stream so the full file is not buffered in memory.
-      formData.append('file', this.createReadStream(filePath) as unknown as Blob);
+      formData.append('file', blob, file.filename);
       formData.append('model', SAARAS_MODEL);
       formData.append('mode', SAARAS_MODE);
 
@@ -546,7 +552,7 @@ export class SarvamService {
    * Returns the job id, status, and run id for polling.
    */
   async parseDocument(
-    filePath: string,
+    file: UploadFile,
     contentType: string,
     language: string | null,
     requestId: string,
@@ -566,6 +572,8 @@ export class SarvamService {
       'api-subscription-key': this.options.apiKey,
     };
 
+    const blob = await openAsBlob(file.path, { type: file.mimeType });
+
     let lastStatus: number | null = null;
     for (let attempt = 0; attempt <= this.options.maxRetries; attempt += 1) {
       if (attempt > 0) {
@@ -580,9 +588,8 @@ export class SarvamService {
         if (delayMs > 0) await this.sleep(delayMs);
       }
 
-      // Recreate FormData on every attempt so retries get a fresh file stream.
       const formData = new FormData();
-      formData.append('file', this.createReadStream(filePath) as unknown as Blob);
+      formData.append('file', blob, file.filename);
       formData.append('model', DOCUMENT_MODEL);
       formData.append('output_format', DOCUMENT_OUTPUT_FORMAT);
       formData.append('content_type', contentType);

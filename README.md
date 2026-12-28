@@ -8,8 +8,8 @@ ScamSaathi is a demonstration investigation application for analyzing suspicious
 
 - **Suspicious message analysis** — Sarvam 105B AI analysis of text messages for scam indicators (live verified).
 - **Multilingual translation** — Sarvam Mayura translation between English and 10 Indian languages (live verified).
-- **Voice transcription** — Sarvam Saaras v4 speech-to-text transcription of audio recordings (live provider response received; service temporarily unavailable).
-- **Document parsing** — Sarvam Vision Document AI extraction of text and structure from PDFs and images (live provider response received; service temporarily unavailable).
+- **Voice transcription** — Sarvam Saaras v4 speech-to-text transcription of audio recordings (upload path tested locally; not yet verified against the live API).
+- **Document parsing** — Sarvam Vision Document AI extraction of text and structure from PDFs and images (upload path tested locally; not yet verified against the live API).
 - **Four-evidence-lane results** — Observed Facts, Analytical Observations, External Verified Intelligence, Unverified Community Claims.
 - **Consent-driven workflows** — Every AI integration requires separate explicit user consent before any data is sent.
 - **Privacy-first design** — No raw message, transcript, or document text in URLs, browser storage, or application logs.
@@ -39,10 +39,10 @@ Browser → ScamSaathi Backend → Sarvam AI
 |-------------|-------|----------|---------------|--------|
 | Sarvam 105B Message Analysis | `sarvam-105b` | `POST /api/ai/analyze-message` | Yes | PASS |
 | Mayura Translation | `mayura:v1` | `POST /api/ai/translate-message` | Yes | PASS |
-| Saaras v4 Transcription | `saaras:v4` | `POST /api/ai/transcribe-audio` | Yes | Provider returned `PROVIDER_UNAVAILABLE` |
-| Vision Document AI | `sarvam-vision-v1` | `POST /api/ai/parse-document` | Yes | Provider returned `PROVIDER_UNAVAILABLE` |
+| Saaras v4 Transcription | `saaras:v4` | `POST /api/ai/transcribe-audio` | Not since the upload fix | Passes local tests; live result unknown |
+| Vision Document AI | `sarvam-vision-v1` | `POST /api/ai/parse-document` | Not since the upload fix | Passes local tests; live result unknown |
 
-Live calls to Saaras v4 and Sarvam Vision reached Sarvam's servers but returned `PROVIDER_UNAVAILABLE`. These are provider-side responses, not backend bugs. The backend maps them to safe error messages without exposing provider details.
+Earlier live calls to Saaras v4 and Sarvam Vision returned `PROVIDER_UNAVAILABLE`. A backend bug was sending the text `[object Object]` in place of the file. This is fixed, and regression tests check that the outgoing bytes match the uploaded file, using a local mock of Sarvam. Neither integration has been re-tested against the live API.
 
 ## Installation
 
@@ -141,7 +141,8 @@ npm run build
 
 ## Limitations
 
-- Live Sarvam API testing confirmed for 105B and Mayura. Saaras v4 and Vision Document AI reached Sarvam's servers but returned `PROVIDER_UNAVAILABLE`.
+- Live Sarvam API testing reported for 105B and Mayura only. Saaras v4 and Vision Document AI have not been verified live.
+- Known upload validation gaps: OGG/Opus, M4A/MP4, AMR and WMA audio, MP3 files with an ID3 tag, and some PDFs over 64 KB are rejected.
 - No real authentication or RBAC.
 - In-memory per-IP rate limiter (single-instance, resets on restart).
 - No persistent storage; all data lives in browser tab memory only.

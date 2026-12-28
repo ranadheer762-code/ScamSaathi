@@ -19,6 +19,11 @@ const TEMP_DIR = join(tmpdir(), 'scamsaathi-transcription');
 // Reading the entire audio into memory is intentionally avoided.
 const HEADER_READ_BYTES = 64 * 1024;
 
+/** Keeps only the extension, which the upload filter has already checked against an allowlist. */
+function neutralFilename(base: string, originalName: string): string {
+  return `${base}.${(originalName.split('.').pop() ?? '').toLowerCase()}`;
+}
+
 function hasOwn(record: Record<string, unknown>, key: string): boolean {
   return Object.prototype.hasOwnProperty.call(record, key);
 }
@@ -134,7 +139,10 @@ export function createTranscriptionController(
         }
       }
 
-      const result = await transcriptionService.transcribeAudio(filePath, req.requestId);
+      const result = await transcriptionService.transcribeAudio(
+        { path: filePath, mimeType: mime, filename: neutralFilename('audio', file.originalname) },
+        req.requestId,
+      );
 
       res.status(200).json({
         success: true,
