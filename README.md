@@ -142,7 +142,7 @@ npm run build
 ## Limitations
 
 - Live Sarvam API testing reported for 105B and Mayura only. Saaras v4 and Vision Document AI have not been verified live.
-- Known upload validation gaps: OGG/Opus, M4A/MP4, AMR and WMA audio, MP3 files with an ID3 tag, and some PDFs over 64 KB are rejected.
+- Accepted audio: WAV, MP3, AAC, AIFF, OGG/Opus, FLAC, M4A/MP4, AMR, WMA and WebM, up to 30 seconds (checked locally for WAV only). Raw PCM is not supported. Password-protected PDFs may be rejected.
 - No real authentication or RBAC.
 - In-memory per-IP rate limiter (single-instance, resets on restart).
 - No persistent storage; all data lives in browser tab memory only.

@@ -2,16 +2,16 @@ import type { RequestHandler } from 'express';
 import { open as openFile, unlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { randomBytes } from 'node:crypto';
-import multer from 'multer';
 import { AppError } from '../utils/safe-errors.js';
 import type { TranscriptionService } from '../services/transcription.service.js';
 import {
-  extensionToMime,
+  PROVIDER_AUDIO_MIME,
+  detectAudioFormat,
+  isCompatibleDeclaredMime,
   isSupportedExtension,
   parseWavDurationSeconds,
-  validateFileSignature,
 } from '../schemas/transcription.schema.js';
+import { createTempUpload } from '../middleware/temp-upload.js';
 
 const TEMP_DIR = join(tmpdir(), 'scamsaathi-transcription');
 
@@ -19,60 +19,25 @@ const TEMP_DIR = join(tmpdir(), 'scamsaathi-transcription');
 // Reading the entire audio into memory is intentionally avoided.
 const HEADER_READ_BYTES = 64 * 1024;
 
-/** Keeps only the extension, which the upload filter has already checked against an allowlist. */
-function neutralFilename(base: string, originalName: string): string {
-  return `${base}.${(originalName.split('.').pop() ?? '').toLowerCase()}`;
-}
+const UNSUPPORTED_AUDIO =
+  'Unsupported audio format. Use WAV, MP3, AAC, AIFF, OGG/Opus, FLAC, M4A/MP4, AMR, WMA or WebM.';
 
 function hasOwn(record: Record<string, unknown>, key: string): boolean {
   return Object.prototype.hasOwnProperty.call(record, key);
 }
 
 /**
- * Creates a multer middleware for a single audio file field named `audio`.
- * Files are streamed to a controlled temp directory (never buffered in memory),
- * user-provided filenames are never used as filesystem paths, MIME + extension
- * + magic-byte validation is applied, and a configurable file-size cap rejects
- * oversized uploads during streaming.
+ * Accepts a single `audio` file. Only the extension is screened here; the controller checks the
+ * file's actual bytes and that the extension and declared type agree with them.
  */
-export function createUploadMiddleware(maxFileSizeBytes: number): multer.Multer {
-  const storage = multer.diskStorage({
-    destination: async (_req, _file, cb) => {
-      try {
-        await import('node:fs/promises').then((fs) => fs.mkdir(TEMP_DIR, { recursive: true }));
-        cb(null, TEMP_DIR);
-      } catch (error) {
-        cb(error as Error, TEMP_DIR);
-      }
-    },
-    filename: (_req, _file, cb) => {
-      cb(null, `${randomBytes(16).toString('hex')}`);
-    },
-  });
-
-  const fileFilter = (_req: Express.Request, file: Express.Multer.File, cb: multer.FileFilterCallback) => {
-    const ext = '.' + (file.originalname.split('.').pop() ?? '').toLowerCase();
-    if (!isSupportedExtension(ext)) {
-      cb(new AppError('TRANSCRIPTION_UNSUPPORTED_FORMAT', 400, 'Unsupported audio format.'));
-      return;
-    }
-    // MIME type is client-supplied and unreliable; validate it only as a consistency hint.
-    // The real content check happens via file signature in the controller.
-    const mime = file.mimetype ?? '';
-    const expectedMime = extensionToMime(ext);
-    if (mime && expectedMime && mime !== expectedMime) {
-      cb(new AppError('TRANSCRIPTION_UNSUPPORTED_FORMAT', 400, 'File type does not match the file extension.'));
-      return;
-    }
-    cb(null, true);
-  };
-
-  return multer({
-    storage,
-    fileFilter,
-    limits: {
-      fileSize: maxFileSizeBytes,
-    },
+export function createUploadMiddleware(maxFileSizeBytes: number): RequestHandler {
+  return createTempUpload({
+    tempDir: TEMP_DIR,
+    field: 'audio',
+    maxFileSizeBytes,
+    unsupportedCode: 'TRANSCRIPTION_UNSUPPORTED_FORMAT',
+    invalidCode: 'TRANSCRIPTION_INVALID_INPUT',
+    rejectionFor: (extension) => (isSupportedExtension(extension) ? null : UNSUPPORTED_AUDIO),
   });
 }
 
@@ -81,7 +46,8 @@ export function createTranscriptionController(
 ): RequestHandler {
   return async (req, res, next) => {
     const file = (req as Express.Request & { file?: Express.Multer.File }).file;
-    let filePath: string | undefined;
+    // Recorded before any check, so every exit below removes the file.
+    const filePath: string | undefined = file?.path;
     try {
       const raw = req.body;
       if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
@@ -106,22 +72,28 @@ export function createTranscriptionController(
       if (file.size === 0) {
         throw new AppError('TRANSCRIPTION_INVALID_INPUT', 400, 'Empty audio file.');
       }
-      filePath = file.path;
-
       // Read only the leading bytes for signature and WAV-header validation.
-      const headerBuffer = await readFileHeader(filePath);
-
-      const mime = file.mimetype ?? '';
-      if (!validateFileSignature(headerBuffer, mime)) {
+      const headerBuffer = await readFileBytes(file.path, 0, HEADER_READ_BYTES);
+      const format = await detectAudioFormat(headerBuffer, (offset, length) =>
+        readFileBytes(file.path, offset, length),
+      );
+      const extension = '.' + (file.originalname.split('.').pop() ?? '').toLowerCase();
+      if (!format) {
+        throw new AppError('TRANSCRIPTION_UNSUPPORTED_FORMAT', 400, UNSUPPORTED_AUDIO);
+      }
+      if (
+        !format.extensions.includes(extension) ||
+        !isCompatibleDeclaredMime(file.mimetype ?? '', format)
+      ) {
         throw new AppError(
           'TRANSCRIPTION_UNSUPPORTED_FORMAT',
           400,
-          'File signature is inconsistent with the declared audio format.',
+          'The file contents do not match its file type.',
         );
       }
 
       // WAV duration validation (RIFF header parsing, no audio decoder dependency).
-      if (mime === 'audio/wav') {
+      if (format.id === 'wav') {
         const duration = parseWavDurationSeconds(headerBuffer);
         if (duration === null) {
           throw new AppError(
@@ -139,8 +111,11 @@ export function createTranscriptionController(
         }
       }
 
+      // Do not send audio onward for a client that has already gone away.
+      if (res.destroyed) return;
+
       const result = await transcriptionService.transcribeAudio(
-        { path: filePath, mimeType: mime, filename: neutralFilename('audio', file.originalname) },
+        { path: file.path, mimeType: PROVIDER_AUDIO_MIME[extension]!, filename: `audio${extension}` },
         req.requestId,
       );
 
@@ -172,16 +147,13 @@ export function createTranscriptionController(
   };
 }
 
-/**
- * Reads only the leading bytes of a file (bounded by HEADER_READ_BYTES) for
- * signature and WAV-header validation. Never buffers the whole audio into memory.
- */
-async function readFileHeader(filePath: string): Promise<Buffer> {
+/** Reads a bounded slice of the file. Never buffers the whole audio into memory. */
+async function readFileBytes(filePath: string, offset: number, length: number): Promise<Buffer> {
   const fileHandle = await openFile(filePath, 'r');
   try {
-    const buffer = Buffer.alloc(HEADER_READ_BYTES);
-    const { bytesRead } = await fileHandle.read(buffer, 0, HEADER_READ_BYTES, 0);
-    return buffer.slice(0, bytesRead);
+    const buffer = Buffer.alloc(length);
+    const { bytesRead } = await fileHandle.read(buffer, 0, length, offset);
+    return buffer.subarray(0, bytesRead);
   } finally {
     await fileHandle.close().catch(() => {
       /* best-effort close; ignore errors */

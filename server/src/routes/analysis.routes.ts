@@ -46,7 +46,7 @@ export function createAnalysisRouter(
   router.post(
     '/transcribe-audio',
     rateLimit,
-    createUploadMiddleware(config.maxAudioSizeBytes).single('audio'),
+    createUploadMiddleware(config.maxAudioSizeBytes),
     createTranscriptionController(transcriptionService),
   );
 

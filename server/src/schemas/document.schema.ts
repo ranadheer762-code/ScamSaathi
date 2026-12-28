@@ -1,3 +1,4 @@
+import { inflateSync } from 'node:zlib';
 import { z } from 'zod';
 
 /**
@@ -19,8 +20,8 @@ import { z } from 'zod';
  * - Max 20 pages per request (PDF page count parsed from structure; images = 1 page).
  *
  * Duration/validation note: Node.js built-ins do not include a PDF decoder, and no PDF
- * decoding dependency was added. PDF page count is validated by parsing the PDF structure
- * for /Type /Page entries (no external dependency). For other formats the strongest
+ * decoding dependency was added. PDF page count is validated by parsing the whole file's
+ * object structure, including compressed object streams (no external dependency). For other formats the strongest
  * reliable upload controls are enforced (file size cap, MIME type, extension, magic bytes)
  * and Sarvam itself rejects invalid/oversized documents, which this backend maps to safe
  * document errors.
@@ -129,36 +130,82 @@ export function validateFileSignature(buffer: Buffer, mime: string): boolean {
   });
 }
 
+const MAX_INFLATED_BYTES = 32 * 1024 * 1024;
+
 /**
- * Parses a PDF structure to count pages.
- * Returns null when the header is malformed or not a PDF file.
- * Strategy: locate /Count N in the page tree or count /Type /Page objects.
- * This is a best-effort structural check, not a full PDF decoder.
+ * Reads indirect objects, including those packed in compressed object streams (PDF 1.5+).
+ * Later definitions replace earlier ones, matching incremental updates. Returns null when an
+ * object stream cannot be read (for example when encrypted), so that the caller fails closed.
+ */
+function readPdfDictionaries(buffer: Buffer): Map<number, string> | null {
+  const text = buffer.toString('latin1');
+  const objects = new Map<number, string>();
+  const header = /(\d{1,10})\s{1,32}\d{1,5}\s{1,32}obj\b/g;
+  let budget = MAX_INFLATED_BYTES;
+  let match: RegExpExecArray | null;
+
+  while ((match = header.exec(text)) !== null) {
+    const boundary = /\bstream\r?\n|\bendobj\b/g;
+    boundary.lastIndex = header.lastIndex;
+    const stop = boundary.exec(text);
+    if (!stop) break;
+    const dictionary = text.slice(header.lastIndex, stop.index);
+    objects.set(Number(match[1]), dictionary);
+    header.lastIndex = boundary.lastIndex;
+    if (stop[0] === 'endobj') continue;
+
+    const streamStart = boundary.lastIndex;
+    const streamEnd = text.indexOf('endstream', streamStart);
+    if (streamEnd < 0) break;
+    header.lastIndex = streamEnd + 'endstream'.length;
+    if (!/\/Type\s*\/ObjStm\b/.test(dictionary)) continue;
+
+    let data = buffer.subarray(streamStart, streamEnd);
+    try {
+      if (/\/FlateDecode\b/.test(dictionary)) {
+        data = inflateSync(data, { maxOutputLength: Math.max(1, budget) });
+      } else if (/\/Filter\b/.test(dictionary)) {
+        return null;
+      }
+    } catch {
+      return null;
+    }
+    budget -= data.length;
+    const count = Number(/\/N\s+(\d+)/.exec(dictionary)?.[1]);
+    const first = Number(/\/First\s+(\d+)/.exec(dictionary)?.[1]);
+    if (budget < 0 || !Number.isSafeInteger(count) || !Number.isSafeInteger(first)) return null;
+    const content = data.toString('latin1');
+    const index = content.slice(0, first).trim().split(/\s+/).map(Number);
+    if (index.length < count * 2 || index.some((n) => !Number.isSafeInteger(n))) return null;
+    for (let i = 0; i < count; i += 1) {
+      const end = i + 1 < count ? first + index[i * 2 + 3]! : content.length;
+      objects.set(index[i * 2]!, content.slice(first + index[i * 2 + 1]!, end));
+    }
+  }
+  return objects;
+}
+
+/**
+ * Counts the pages of a complete PDF file without a PDF library. Takes the larger of the page
+ * tree's /Count and the number of page objects, so the page limit errs on the strict side.
+ * Returns null when the structure cannot be read.
  */
 export function parsePdfPageCount(buffer: Buffer): number | null {
-  if (buffer.length < 5) return null;
-  const header = buffer.slice(0, 5).toString('latin1');
-  if (header !== '%PDF-') return null;
+  if (buffer.subarray(0, 5).toString('latin1') !== '%PDF-') return null;
+  const objects = readPdfDictionaries(buffer);
+  if (!objects) return null;
 
-  const text = buffer.toString('latin1');
-
-  // Try to find the page tree /Count first (most reliable for linearized PDFs).
-  // Pattern: /Type /Pages ... /Count N
-  const pagesMatch = text.match(/\/Type\s*\/Pages[\s\S]{0,2000}?\/Count\s*(\d+)/);
-  if (pagesMatch) {
-    const count = Number.parseInt(pagesMatch[1], 10);
-    if (Number.isFinite(count) && count > 0) return count;
+  let treeCount = 0;
+  let pageObjects = 0;
+  for (const dictionary of objects.values()) {
+    if (/\/Type\s*\/Pages\b/.test(dictionary)) {
+      const count = Number(/\/Count\s+(\d+)/.exec(dictionary)?.[1] ?? 0);
+      treeCount = Math.max(treeCount, count);
+    } else if (/\/Type\s*\/Page\b/.test(dictionary)) {
+      pageObjects += 1;
+    }
   }
-
-  // Fallback: count /Type /Page object declarations.
-  let pageCount = 0;
-  const pageRegex = /\/Type\s*\/Page\b/g;
-  while (pageRegex.exec(text) !== null) {
-    pageCount += 1;
-  }
-  if (pageCount > 0) return pageCount;
-
-  return null;
+  return Math.max(treeCount, pageObjects) || null;
 }
 
 /** Strict validation of the multipart document submission fields. */

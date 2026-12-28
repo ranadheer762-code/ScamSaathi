@@ -29,114 +29,131 @@ export const SAARAS_MAX_DURATION_SECONDS = 30;
  */
 export const TRANSCRIPTION_MAX_FILE_SIZE_BYTES = 25 * 1024 * 1024;
 
-/** MIME types accepted for upload, mapped to their file extensions and magic bytes. */
+/** Container families Saaras accepts that can be identified from their bytes. */
 export interface AudioFormat {
-  mime: string;
+  id: 'wav' | 'mp3' | 'aac' | 'aiff' | 'ogg' | 'flac' | 'mp4' | 'amr' | 'wma' | 'webm';
   extensions: string[];
-  /** Magic-byte prefixes (hex, lowercase) used to validate file signature. */
-  magicBytes: string[][];
+  /** MIME types browsers and operating systems declare for this format. */
+  mimes: string[];
 }
 
 export const SUPPORTED_AUDIO_FORMATS: AudioFormat[] = [
+  { id: 'wav', extensions: ['.wav'], mimes: ['audio/wav', 'audio/x-wav', 'audio/wave', 'audio/vnd.wave'] },
   {
-    mime: 'audio/wav',
-    extensions: ['.wav'],
-    magicBytes: [['52', '49', '46', '46']], // RIFF
-  },
-  {
-    mime: 'audio/mpeg',
+    id: 'mp3',
     extensions: ['.mp3'],
-    magicBytes: [['ff', 'fb'], ['ff', 'f3'], ['ff', 'f2']], // MPEG audio frame sync
+    mimes: ['audio/mpeg', 'audio/mp3', 'audio/mpeg3', 'audio/x-mpeg-3', 'audio/x-mp3', 'audio/x-mpeg'],
   },
+  { id: 'aac', extensions: ['.aac'], mimes: ['audio/aac', 'audio/x-aac', 'audio/aacp', 'audio/vnd.dlna.adts'] },
+  { id: 'aiff', extensions: ['.aiff', '.aif'], mimes: ['audio/aiff', 'audio/x-aiff'] },
+  { id: 'ogg', extensions: ['.ogg', '.opus'], mimes: ['audio/ogg', 'audio/opus', 'audio/x-ogg', 'application/ogg'] },
+  { id: 'flac', extensions: ['.flac'], mimes: ['audio/flac', 'audio/x-flac'] },
   {
-    mime: 'audio/aac',
-    extensions: ['.aac'],
-    magicBytes: [['ff', 'f1'], ['ff', 'f9']], // ADTS sync word
+    id: 'mp4',
+    extensions: ['.m4a', '.mp4'],
+    mimes: ['audio/mp4', 'audio/m4a', 'audio/x-m4a', 'audio/mp4a-latm', 'video/mp4'],
   },
-  {
-    mime: 'audio/aiff',
-    extensions: ['.aiff', '.aif'],
-    magicBytes: [['46', '4f', '52', '4d']], // FORM
-  },
-  {
-    mime: 'audio/ogg',
-    extensions: ['.ogg'],
-    magicBytes: [['4f', 'gg', '53', '00']], // OggS
-  },
-  {
-    mime: 'audio/opus',
-    extensions: ['.opus'],
-    magicBytes: [['4f', 'gg', '53', '00']], // OggS (Opus in Ogg container)
-  },
-  {
-    mime: 'audio/flac',
-    extensions: ['.flac'],
-    magicBytes: [['66', '4c', '61', '43']], // fLaC
-  },
-  {
-    mime: 'audio/mp4',
-    extensions: ['.mp4'],
-    magicBytes: [['00', '00', '00', '18', '66', '74', '79', '70']], // ftyp box
-  },
-  {
-    mime: 'audio/m4a',
-    extensions: ['.m4a'],
-    magicBytes: [['00', '00', '00', '18', '66', '74', '79', '70']], // ftyp box
-  },
-  {
-    mime: 'audio/amr',
-    extensions: ['.amr'],
-    magicBytes: [['23', '21', '41,', '4d', '52']], // #AMR
-  },
-  {
-    mime: 'audio/wma',
-    extensions: ['.wma'],
-    magicBytes: [['30', '26', 'b2', '75', '8e', '66', 'cf', '11']], // ASF GUID
-  },
-  {
-    mime: 'audio/webm',
-    extensions: ['.webm'],
-    magicBytes: [['1a', '45', 'df', 'a3']], // EBML
-  },
-] as const;
+  { id: 'amr', extensions: ['.amr'], mimes: ['audio/amr', 'audio/amr-wb'] },
+  { id: 'wma', extensions: ['.wma'], mimes: ['audio/wma', 'audio/x-ms-wma', 'video/x-ms-wma', 'video/x-ms-asf'] },
+  { id: 'webm', extensions: ['.webm'], mimes: ['audio/webm', 'video/webm'] },
+];
 
-export type SupportedAudioMime = (typeof SUPPORTED_AUDIO_FORMATS)[number]['mime'];
-
-export function mimeToExtensions(mime: string): string[] | undefined {
-  const format = SUPPORTED_AUDIO_FORMATS.find((f) => f.mime === mime);
-  return format ? format.extensions : undefined;
-}
-
-export function extensionToMime(extension: string): SupportedAudioMime | undefined {
-  const lower = extension.toLowerCase();
-  const format = SUPPORTED_AUDIO_FORMATS.find((f) => f.extensions.includes(lower));
-  return format ? format.mime : undefined;
-}
+/** The type sent to Sarvam, chosen from its documented list by the validated extension. */
+export const PROVIDER_AUDIO_MIME: Record<string, string> = {
+  '.wav': 'audio/wav',
+  '.mp3': 'audio/mpeg',
+  '.aac': 'audio/aac',
+  '.aiff': 'audio/aiff',
+  '.aif': 'audio/aiff',
+  '.ogg': 'audio/ogg',
+  '.opus': 'audio/opus',
+  '.flac': 'audio/flac',
+  '.m4a': 'audio/x-m4a',
+  '.mp4': 'audio/mp4',
+  '.amr': 'audio/amr',
+  '.wma': 'audio/x-ms-wma',
+  '.webm': 'audio/webm',
+};
 
 export function isSupportedMime(mime: string): boolean {
-  return SUPPORTED_AUDIO_FORMATS.some((f) => f.mime === mime);
+  return SUPPORTED_AUDIO_FORMATS.some((f) => f.mimes.includes(mime));
 }
 
 export function isSupportedExtension(extension: string): boolean {
   return SUPPORTED_AUDIO_FORMATS.some((f) => f.extensions.includes(extension.toLowerCase()));
 }
 
+/** A declared type is only a consistency hint; "unknown" values are left to the byte check. */
+export function isCompatibleDeclaredMime(mime: string, format: AudioFormat): boolean {
+  const base = mime.split(';')[0]!.trim().toLowerCase();
+  return base === '' || base === 'application/octet-stream' || format.mimes.includes(base);
+}
+
+const MP4_AUDIO_BRANDS = new Set([
+  'M4A ', 'M4B ', 'mp41', 'mp42', 'isom', 'iso2', 'iso4', 'iso5', 'iso6', 'dash', '3gp4', '3gp5', '3gp6',
+]);
+const WMA_GUID = Buffer.from('3026b2758e66cf11a6d900aa0062ce6c', 'hex');
+
+/** MPEG audio layer III frame header. */
+function isMp3Frame(b: Buffer): boolean {
+  return (
+    b.length >= 4 &&
+    b[0] === 0xff &&
+    (b[1]! & 0xe0) === 0xe0 &&
+    ((b[1]! >> 3) & 3) !== 1 &&
+    ((b[1]! >> 1) & 3) === 1 &&
+    b[2]! >> 4 !== 0x0f &&
+    ((b[2]! >> 2) & 3) !== 3
+  );
+}
+
+/** AAC ADTS frame header. */
+function isAacFrame(b: Buffer): boolean {
+  return b.length >= 4 && b[0] === 0xff && (b[1]! & 0xf6) === 0xf0;
+}
+
 /**
- * Validates the file signature (magic bytes) against the declared MIME type.
- * Returns true when the file's leading bytes match one of the format's magic-byte prefixes.
+ * Identifies the audio format from file content. `readAt` is needed because ID3 tags (for
+ * example with cover art) can push the first audio frame far beyond the file header.
  */
-export function validateFileSignature(buffer: Buffer, mime: string): boolean {
-  const format = SUPPORTED_AUDIO_FORMATS.find((f) => f.mime === mime);
-  if (!format) return false;
-  if (buffer.length < 4) return false;
-  const header = buffer.slice(0, 4);
-  const hex = Array.from(header)
-    .map((byte) => byte.toString(16).padStart(2, '0'))
-    .join('');
-  return format.magicBytes.some((pattern) => {
-    const patternHex = pattern.join('');
-    return hex.startsWith(patternHex);
-  });
+export async function detectAudioFormat(
+  head: Buffer,
+  readAt: (offset: number, length: number) => Promise<Buffer>,
+): Promise<AudioFormat | null> {
+  const format = (id: AudioFormat['id']) => SUPPORTED_AUDIO_FORMATS.find((f) => f.id === id)!;
+  const ascii = (start: number, end: number) => head.subarray(start, end).toString('latin1');
+
+  if (ascii(0, 4) === 'RIFF' && ascii(8, 12) === 'WAVE') return format('wav');
+  if (ascii(0, 4) === 'FORM' && (ascii(8, 12) === 'AIFF' || ascii(8, 12) === 'AIFC')) return format('aiff');
+  if (ascii(0, 4) === 'OggS') {
+    const first = ascii(0, 256);
+    return first.includes('OpusHead') || first.includes('\x01vorbis') ? format('ogg') : null;
+  }
+  if (ascii(0, 4) === 'fLaC') return format('flac');
+  if (ascii(4, 8) === 'ftyp') {
+    const boxEnd = Math.min(head.length >= 4 ? head.readUInt32BE(0) : 0, head.length, 256);
+    const brands = [ascii(8, 12)];
+    for (let i = 16; i + 4 <= boxEnd; i += 4) brands.push(ascii(i, i + 4));
+    return brands.some((brand) => MP4_AUDIO_BRANDS.has(brand)) ? format('mp4') : null;
+  }
+  if (ascii(0, 6) === '#!AMR\n' || ascii(0, 9) === '#!AMR-WB\n') return format('amr');
+  if (head.subarray(0, 16).equals(WMA_GUID)) return format('wma');
+  if (head.subarray(0, 4).toString('hex') === '1a45dfa3') {
+    return ascii(0, 64).includes('webm') ? format('webm') : null;
+  }
+  if (ascii(0, 3) === 'ID3' && head.length >= 10) {
+    const size = head.subarray(6, 10);
+    if (head[3]! < 2 || head[3]! > 4 || size.some((byte) => byte > 0x7f)) return null;
+    const tagEnd = 10 + size.reduce((total, byte) => total * 128 + byte, 0) + (head[5]! & 0x10 ? 10 : 0);
+    const after = await readAt(tagEnd, 4096);
+    // Some writers leave zero padding after the declared tag.
+    const start = after.findIndex((byte) => byte !== 0);
+    const frame = start < 0 ? Buffer.alloc(0) : after.subarray(start);
+    if (isMp3Frame(frame)) return format('mp3');
+    return isAacFrame(frame) ? format('aac') : null;
+  }
+  if (isAacFrame(head)) return format('aac');
+  return isMp3Frame(head) ? format('mp3') : null;
 }
 
 /**

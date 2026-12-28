@@ -1,9 +1,7 @@
 import type { RequestHandler } from 'express';
-import { open as openFile, unlink } from 'node:fs/promises';
+import { open as openFile, readFile, unlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { randomBytes } from 'node:crypto';
-import multer from 'multer';
 import { AppError } from '../utils/safe-errors.js';
 import type { DocumentService } from '../services/document.service.js';
 import {
@@ -12,6 +10,7 @@ import {
   parsePdfPageCount,
   validateFileSignature,
 } from '../schemas/document.schema.js';
+import { createTempUpload } from '../middleware/temp-upload.js';
 
 const TEMP_DIR = join(tmpdir(), 'scamsaathi-document');
 
@@ -28,50 +27,21 @@ function hasOwn(record: Record<string, unknown>, key: string): boolean {
   return Object.prototype.hasOwnProperty.call(record, key);
 }
 
-/**
- * Creates a multer middleware for a single document file field named `file`.
- * Files are streamed to a controlled temp directory (never buffered in memory),
- * user-provided filenames are never used as filesystem paths, MIME + extension
- * + magic-byte validation is applied, and a configurable file-size cap rejects
- * oversized uploads during streaming.
- */
-export function createDocumentUploadMiddleware(maxFileSizeBytes: number): multer.Multer {
-  const storage = multer.diskStorage({
-    destination: async (_req, _file, cb) => {
-      try {
-        await import('node:fs/promises').then((fs) => fs.mkdir(TEMP_DIR, { recursive: true }));
-        cb(null, TEMP_DIR);
-      } catch (error) {
-        cb(error as Error, TEMP_DIR);
-      }
-    },
-    filename: (_req, _file, cb) => {
-      cb(null, `${randomBytes(16).toString('hex')}`);
-    },
-  });
-
-  const fileFilter = (_req: Express.Request, file: Express.Multer.File, cb: multer.FileFilterCallback) => {
-    const ext = '.' + (file.originalname.split('.').pop() ?? '').toLowerCase();
-    if (!isSupportedExtension(ext)) {
-      cb(new AppError('DOCUMENT_UNSUPPORTED_FORMAT', 400, 'Unsupported document format.'));
-      return;
-    }
-    // MIME type is client-supplied and unreliable; validate it only as a consistency hint.
-    // The real content check happens via file signature in the controller.
-    const mime = file.mimetype ?? '';
-    const expectedMime = extensionToMime(ext);
-    if (mime && expectedMime && mime !== expectedMime) {
-      cb(new AppError('DOCUMENT_UNSUPPORTED_FORMAT', 400, 'File type does not match the file extension.'));
-      return;
-    }
-    cb(null, true);
-  };
-
-  return multer({
-    storage,
-    fileFilter,
-    limits: {
-      fileSize: maxFileSizeBytes,
+/** Accepts a single `file` document, screened by extension and declared type. */
+export function createDocumentUploadMiddleware(maxFileSizeBytes: number): RequestHandler {
+  return createTempUpload({
+    tempDir: TEMP_DIR,
+    field: 'file',
+    maxFileSizeBytes,
+    unsupportedCode: 'DOCUMENT_UNSUPPORTED_FORMAT',
+    invalidCode: 'DOCUMENT_INVALID_INPUT',
+    rejectionFor: (extension, mimeType) => {
+      if (!isSupportedExtension(extension)) return 'Unsupported document format.';
+      // MIME type is client-supplied; the controller checks the file signature as well.
+      const expected = extensionToMime(extension);
+      return mimeType && expected && mimeType !== expected
+        ? 'File type does not match the file extension.'
+        : null;
     },
   });
 }
@@ -82,10 +52,11 @@ export function createDocumentController(
 ): RequestHandler[] {
   return [
     // Middleware for multipart upload with a single `file` field.
-    createDocumentUploadMiddleware(maxFileSizeBytes).single('file'),
+    createDocumentUploadMiddleware(maxFileSizeBytes),
     async (req, res, next) => {
       const file = (req as Express.Request & { file?: Express.Multer.File }).file;
-      let filePath: string | undefined;
+      // Recorded before any check, so every exit below removes the file.
+      const filePath: string | undefined = file?.path;
       try {
         const raw = req.body;
         if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
@@ -136,10 +107,8 @@ export function createDocumentController(
         if (file.size === 0) {
           throw new AppError('DOCUMENT_INVALID_INPUT', 400, 'Empty document file.');
         }
-        filePath = file.path;
-
         // Read only the leading bytes for signature validation.
-        const headerBuffer = await readFileHeader(filePath);
+        const headerBuffer = await readFileHeader(file.path);
 
         const mime = file.mimetype ?? '';
         if (!validateFileSignature(headerBuffer, mime)) {
@@ -152,12 +121,13 @@ export function createDocumentController(
 
         // PDF page-count validation (structural parsing, no PDF decoder dependency).
         if (mime === 'application/pdf') {
-          const pageCount = parsePdfPageCount(headerBuffer);
+          // The page tree can be anywhere in a PDF, so read the whole (size-capped) file.
+          const pageCount = parsePdfPageCount(await readFile(file.path));
           if (pageCount === null) {
             throw new AppError(
               'DOCUMENT_INVALID_INPUT',
               400,
-              'Unable to parse the PDF document structure.',
+              'Unable to read the PDF structure. It may be damaged or password protected.',
             );
           }
           if (!Number.isFinite(pageCount) || pageCount > 20) {
@@ -169,8 +139,11 @@ export function createDocumentController(
           }
         }
 
+        // Do not send a document onward for a client that has already gone away.
+        if (res.destroyed) return;
+
         const result = await documentService.submitDocument(
-          { path: filePath, mimeType: mime, filename: neutralFilename('document', file.originalname) },
+          { path: file.path, mimeType: mime, filename: neutralFilename('document', file.originalname) },
           contentType,
           language ?? null,
           req.requestId,
