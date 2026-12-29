@@ -891,8 +891,8 @@ export class SarvamService {
             status: p.status,
             imageWidth: p.image_width,
             imageHeight: p.image_height,
-            blocks: (p.blocks ?? []).map((b) => ({
-              blockId: b.block_id,
+            blocks: (p.blocks ?? []).map((b, index) => ({
+              blockId: b.block_id ?? `p${p.page_num ?? 0}-b${index}`,
               text: b.text ?? null,
               layoutTag: b.layout_tag ?? null,
               readingOrder: b.reading_order ?? null,

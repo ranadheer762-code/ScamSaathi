@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   Copy,
   Edit,
@@ -15,13 +15,6 @@ import {
   type DocumentContentType,
 } from '@/data/documentCopy';
 import type { DocumentJobStatus, DocumentResult } from '@/types/document';
-import {
-  pollDocumentStatus,
-  getDocumentResults,
-  DocumentClientError,
-  DOCUMENT_POLL_INTERVAL_MS,
-} from '@/lib/documentClient';
-
 export interface DocumentParsePanelProps {
   /** Selected document file (kept in memory only while the workflow is open). */
   file: File | null;
@@ -113,7 +106,6 @@ export function DocumentParsePanel({
   const { toast } = useToast();
   const [isEditing, setIsEditing] = useState(false);
   const [editText, setEditText] = useState('');
-  const [pollAbort, setPollAbort] = useState<AbortController | null>(null);
   const locked = parsing || analyzing;
 
   const terminalStatuses: DocumentJobStatus[] = [
@@ -129,42 +121,6 @@ export function DocumentParsePanel({
       ?.map((page) => page.blocks.map((b) => b.text ?? '').join('\n'))
       .join('\n\n--- Page Break ---\n\n') ?? '';
 
-  useEffect(() => {
-    // Start polling when a job is submitted and not yet terminal.
-    if (jobId && !terminalStatuses.includes(jobStatus ?? 'pending')) {
-      const controller = new AbortController();
-      setPollAbort(controller);
-
-      void pollDocumentStatus(jobId, {
-        signal: controller.signal,
-        intervalMs: DOCUMENT_POLL_INTERVAL_MS,
-        onStatus: () => {
-          // The page-level status is handled by the parent via the stored jobStatus.
-        },
-      }).then(() => {
-        if (controller.signal.aborted) return;
-        setPollAbort(null);
-        // Fetch results after terminal status.
-        void getDocumentResults(jobId, { signal: controller.signal }).then(() => {
-          if (controller.signal.aborted) return;
-          setPollAbort(null);
-        }).catch((err) => {
-          if (controller.signal.aborted) return;
-          setPollAbort(null);
-          if (err instanceof DocumentClientError && err.code === 'REQUEST_CANCELLED') return;
-        });
-      }).catch((err) => {
-        if (controller.signal.aborted) return;
-        setPollAbort(null);
-        if (err instanceof DocumentClientError && err.code === 'REQUEST_CANCELLED') return;
-      });
-    }
-
-    return () => {
-      pollAbort?.abort();
-    };
-  }, [jobId, jobStatus]);
-
   const isTerminal = terminalStatuses.includes(jobStatus ?? 'pending');
 
   function handleFileChange(event: React.ChangeEvent<HTMLInputElement>) {
@@ -178,14 +134,14 @@ export function DocumentParsePanel({
       toast('Unsupported document format.', { variant: 'error' });
       return;
     }
+    setIsEditing(false);
+    setEditText('');
     onFileChange(selectedFile);
   }
 
   function handleRemoveDocument() {
     setIsEditing(false);
     setEditText('');
-    pollAbort?.abort();
-    setPollAbort(null);
     onRemoveDocument();
   }
 
@@ -273,7 +229,7 @@ export function DocumentParsePanel({
                 variant="outline"
                 size="sm"
                 onClick={handleRemoveDocument}
-                disabled={locked}
+                disabled={analyzing}
                 className="max-lg:min-h-11"
               >
                 <Trash2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -372,12 +328,21 @@ export function DocumentParsePanel({
           disabled={!file || !consent || analyzing}
           className="max-lg:min-h-11"
         >
-          {copy.parsingLabel}
+          {copy.parseLabel}
         </Button>
       </div>
 
-      <div role="status" aria-live="polite" className="sr-only">
-        {parsing ? copy.parsingAnnouncement : ''}
+      <div
+        id="document-job-status"
+        role="status"
+        aria-live="polite"
+        className="font-body text-body-sm text-on-surface-variant"
+      >
+        {parsing
+          ? jobStatus
+            ? `${copy.jobStatusPrefix}${jobStatus}. ${copy.parsingAnnouncement}`
+            : copy.uploadingAnnouncement
+          : ''}
       </div>
 
       {error ? (
@@ -428,8 +393,9 @@ export function DocumentParsePanel({
 
       {isTerminal && parsed ? (
         <DocumentResultDisplay
+          key={jobId}
           result={parsed}
-          editedText={editedText ?? ''}
+          editedText={isEditing ? editText : (editedText ?? '')}
           isEditing={isEditing}
           onEditTextChange={handleEditTextChange}
           onConfirmText={handleConfirmText}
@@ -520,6 +486,12 @@ function DocumentResultDisplay(props: {
         </Button>
       </div>
 
+      {result.partial || result.status === 'partially_completed' ? (
+        <p id="document-parse-partial" className="font-body text-body-sm font-medium text-on-surface">
+          {resultCopy.partialNote}
+        </p>
+      ) : null}
+
       <p
         id="document-parse-disclaimer"
         className="font-body text-body-sm leading-relaxed text-on-surface"
@@ -563,7 +535,7 @@ function DocumentResultDisplay(props: {
                       key={block.blockId}
                       className="mb-2 whitespace-pre-wrap break-words"
                     >
-                      {escapeHtml(block.text ?? '')}
+                      {block.text ?? ''}
                     </div>
                   ))}
                 </div>
@@ -632,8 +604,20 @@ function DocumentResultDisplay(props: {
             </Button>
           </>
         ) : (
+          <>
           <Button
-            id="remove-document-btn"
+            id="confirm-extracted-text-btn"
+            type="button"
+            variant="primary"
+            size="sm"
+            onClick={() => onConfirmText(editedText)}
+            disabled={!editedText.trim()}
+            className="max-lg:min-h-11"
+          >
+            {resultCopy.confirmLabel}
+          </Button>
+          <Button
+            id="remove-extracted-document-btn"
             type="button"
             variant="outline"
             size="sm"
@@ -642,6 +626,7 @@ function DocumentResultDisplay(props: {
           >
             {resultCopy.removeDocumentLabel}
           </Button>
+          </>
         )}
         <Button
           id="re-parse-document-btn"
@@ -656,16 +641,6 @@ function DocumentResultDisplay(props: {
       </div>
     </section>
   );
-}
-
-/** Escapes HTML so extracted table markup is never rendered as executable HTML. */
-function escapeHtml(text: string): string {
-  return text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
 }
 
 function DocumentAnalysisChoice(props: {
@@ -764,13 +739,13 @@ function DocumentAnalysisChoice(props: {
           <div className="flex flex-col gap-2 font-body text-body-sm leading-relaxed text-on-surface-variant">
             <div id="document-analysis-consent-explanation" className="flex flex-col gap-2">
               <p>
-                'Your confirmed document text will be sent to Sarvam 105B through the ScamSaathi backend for AI analysis.'
+                Your confirmed document text will be sent to Sarvam 105B through the ScamSaathi backend for AI analysis.
               </p>
               <p>
-                'Sarvam 105B is an external service and processes the text under its own terms and data-retention settings. The result is AI-generated analytical assistance. It may be wrong or incomplete, is not verified intelligence or proof of fraud, and does not assign a final risk classification.'
+                Sarvam 105B is an external service and processes the text under its own terms and data-retention settings. The result is AI-generated analytical assistance. It may be wrong or incomplete, is not verified intelligence or proof of fraud, and does not assign a final risk classification.
               </p>
               <p>
-                'ScamSaathi does not store your document text or AI result. They stay in this browser tab memory only and are cleared when you leave the results or reload.'
+                ScamSaathi does not store your document text or AI result. They stay in this browser tab memory only and are cleared when you leave the results or reload.
               </p>
             </div>
             <Checkbox

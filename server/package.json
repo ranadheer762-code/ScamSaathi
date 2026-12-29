@@ -8,7 +8,7 @@
     "start": "node dist/src/server.js",
     "dev": "npm run build && node dist/src/server.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "npm run build && node --test --test-concurrency=1 dist/tests/validation.test.js dist/tests/sarvam-integration.test.js dist/tests/security.test.js dist/tests/translation-validation.test.js dist/tests/translation-integration.test.js dist/tests/translation-security.test.js dist/tests/transcription-validation.test.js dist/tests/transcription-integration.test.js dist/tests/transcription-security.test.js dist/tests/document-validation.test.js dist/tests/document-integration.test.js dist/tests/document-security.test.js dist/tests/upload-multipart.test.js dist/tests/upload-compat.test.js"
+    "test": "npm run build && node --test --test-concurrency=1 dist/tests/validation.test.js dist/tests/sarvam-integration.test.js dist/tests/security.test.js dist/tests/translation-validation.test.js dist/tests/translation-integration.test.js dist/tests/translation-security.test.js dist/tests/transcription-validation.test.js dist/tests/transcription-integration.test.js dist/tests/transcription-security.test.js dist/tests/document-validation.test.js dist/tests/document-integration.test.js dist/tests/document-security.test.js dist/tests/upload-multipart.test.js dist/tests/upload-compat.test.js dist/tests/document-provider-response.test.js"
   },
   "dependencies": {
     "express": "^5.1.0",

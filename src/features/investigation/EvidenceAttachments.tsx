@@ -22,8 +22,8 @@ const kindIcons: Record<AttachmentKind, typeof ImageIcon> = {
 };
 
 /**
- * Optional evidence attachment list. Files are listed locally by metadata only — nothing is
- * read, uploaded, stored, or analyzed, and the note beneath the list says so explicitly.
+ * Optional evidence attachment list. Listed files are metadata only. The page routes a PDF or
+ * image to Document Parsing, which uploads it only after consent; the note below says so.
  * The Stitch reference pre-populates a fixture file; here the list starts empty so no
  * fabricated evidence is attached to a real user's form.
  */

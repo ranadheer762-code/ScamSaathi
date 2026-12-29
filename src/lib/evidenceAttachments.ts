@@ -1,6 +1,6 @@
 /**
- * Metadata-only helpers for the Evidence Attachments demonstration.
- * Files are inspected for name, extension, and size only; contents are never read or uploaded.
+ * Metadata-only helpers for the locally listed evidence attachments. These files are inspected
+ * for name, extension, and size only. Parsable documents are handled by Document Parsing instead.
  */
 
 import {
@@ -9,7 +9,7 @@ import {
   type AttachmentKind,
 } from '@/data/demoInvestigation';
 
-const SCREENSHOT_EXTENSIONS = ['png', 'jpg', 'jpeg', 'webp'];
+const SCREENSHOT_EXTENSIONS = ['png', 'jpg', 'jpeg', 'webp', 'tif', 'tiff'];
 const AUDIO_EXTENSIONS = ['mp3', 'wav', 'm4a'];
 const DOCUMENT_EXTENSIONS = ['pdf', 'txt', 'eml'];
 

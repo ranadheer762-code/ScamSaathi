@@ -240,21 +240,22 @@ export const parseDocumentRequestSchema = z
 export type ParseDocumentRequest = z.infer<typeof parseDocumentRequestSchema>;
 
 /**
- * Strict validation of the Sarvam Document AI Parse submission response.
- * Only documented response fields are accepted; raw provider body is never returned.
+ * Validation of the Sarvam Document AI Parse submission response.
+ *
+ * The provider response schemas below check the type of every field that is used and drop
+ * unknown fields (Sarvam adds some, such as `$schema`), so nothing unlisted reaches the client.
  */
 export const sarvamDocumentParseResponseSchema = z
   .object({
     job_id: z.string().trim().min(1).max(128),
     status: z.enum(['pending', 'running', 'completed', 'partially_completed', 'failed', 'rejected']),
     run_id: z.string().trim().min(1).max(128),
-  })
-  .strict();
+  });
 
 export type SarvamDocumentParseResponse = z.infer<typeof sarvamDocumentParseResponseSchema>;
 
 /**
- * Strict validation of the Sarvam Document AI job status response.
+ * Validation of the Sarvam Document AI job status response.
  */
 export const sarvamDocumentStatusResponseSchema = z
   .object({
@@ -267,7 +268,6 @@ export const sarvamDocumentStatusResponseSchema = z
         pages_succeeded: z.number().int().nonnegative().optional(),
         pages_failed: z.number().int().nonnegative().optional(),
       })
-      .strict()
       .optional(),
     created_at: z.string().trim().min(1).max(64),
     updated_at: z.string().trim().min(1).max(64),
@@ -285,24 +285,21 @@ export const sarvamDocumentStatusResponseSchema = z
                 message: z.string().trim().min(1).max(500),
                 retryable: z.boolean(),
               })
-              .strict()
               .optional(),
           })
-          .strict()
       )
       .optional(),
-  })
-  .strict();
+  });
 
 export type SarvamDocumentStatusResponse = z.infer<typeof sarvamDocumentStatusResponseSchema>;
 
 /**
- * Strict validation of a single document block from Parse results (type: digitise).
+ * Validation of a single document block from Parse results (type: digitise).
  * Block `text` may contain an HTML <table> for tables; the frontend must escape it.
  */
 export const documentBlockSchema = z
   .object({
-    block_id: z.string().trim().min(1).max(128),
+    block_id: z.string().trim().min(1).max(128).optional(),
     text: z.string().optional(),
     layout_tag: z.string().trim().min(1).max(64).optional(),
     reading_order: z.number().int().nonnegative().optional(),
@@ -313,16 +310,14 @@ export const documentBlockSchema = z
         x2: z.number().optional(),
         y2: z.number().optional(),
       })
-      .strict()
       .optional(),
     bbox_norm: z.array(z.number().min(0).max(1)).length(4).optional(),
-  })
-  .strict();
+  });
 
 export type DocumentBlock = z.infer<typeof documentBlockSchema>;
 
 /**
- * Strict validation of a single document page from Parse results.
+ * Validation of a single document page from Parse results.
  */
 export const documentPageSchema = z
   .object({
@@ -331,13 +326,12 @@ export const documentPageSchema = z
     image_width: z.number().int().nonnegative().optional(),
     image_height: z.number().int().nonnegative().optional(),
     blocks: z.array(documentBlockSchema).optional(),
-  })
-  .strict();
+  });
 
 export type DocumentPage = z.infer<typeof documentPageSchema>;
 
 /**
- * Strict validation of a single document from Parse results.
+ * Validation of a single document from Parse results.
  */
 export const documentResultSchema = z
   .object({
@@ -348,13 +342,12 @@ export const documentResultSchema = z
     partial: z.boolean().optional(),
     warnings: z.array(z.unknown()).optional(),
     pages: z.array(documentPageSchema).optional(),
-  })
-  .strict();
+  });
 
 export type DocumentResult = z.infer<typeof documentResultSchema>;
 
 /**
- * Strict validation of the Sarvam Document AI results response (type: digitise).
+ * Validation of the Sarvam Document AI results response (type: digitise).
  */
 export const sarvamDocumentResultsResponseSchema = z
   .object({
@@ -368,11 +361,9 @@ export const sarvamDocumentResultsResponseSchema = z
         pages_succeeded: z.number().int().nonnegative().optional(),
         pages_failed: z.number().int().nonnegative().optional(),
       })
-      .strict()
       .optional(),
     documents: z.array(documentResultSchema).optional(),
-  })
-  .strict();
+  });
 
 export type SarvamDocumentResultsResponse = z.infer<typeof sarvamDocumentResultsResponseSchema>;
 

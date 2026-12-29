@@ -22,6 +22,13 @@ export const SUPPORTED_DOCUMENT_EXTENSIONS = [
   '.tiff',
 ];
 
+export const DOCUMENT_MAX_BYTES = 20 * 1024 * 1024;
+
+export function isParsableDocument(file: { name: string }): boolean {
+  const extension = `.${file.name.split('.').pop()?.toLowerCase() ?? ''}`;
+  return SUPPORTED_DOCUMENT_EXTENSIONS.includes(extension);
+}
+
 export function formatFileSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
@@ -61,6 +68,15 @@ export const documentCopy = {
     contentTypeHint:
       'Choose the kind of text in the document. This helps Sarvam Vision read it more accurately.',
     consentLabel: 'Parse document',
+    parseLabel: 'Parse document',
+    uploadingAnnouncement: 'Uploading your document through the ScamSaathi backend...',
+    jobStatusPrefix: 'Sarvam job status: ',
+    tooLargeError: 'This document is larger than 20 MB. Choose a smaller file.',
+    jobFailedError: 'Sarvam could not process this document.',
+    noTextError: 'Sarvam finished but returned no readable text from this document.',
+    oneAtATime:
+      'One document can be parsed at a time. Other files are only listed locally.',
+    reviewBelow: 'Review the extracted document text below.',
     parsingLabel: 'Parsing document with Sarvam Vision Document AI...',
     parsingAnnouncement:
       'Sending your document to Sarvam Vision Document AI through the ScamSaathi backend for text extraction.',
@@ -90,6 +106,7 @@ export const documentCopy = {
     editLabel: 'Edit extracted text',
     confirmLabel: 'Confirm extracted text',
     copyLabel: 'Copy extracted text',
+    partialNote: 'Sarvam could not read the whole document. Some text or pages are missing.',
     copiedToast: 'Extracted text copied to clipboard.',
     copyFailedToast: 'Copy failed — select the extracted text shown above instead.',
     reParseLabel: 'Re-parse document',

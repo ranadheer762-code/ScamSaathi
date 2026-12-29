@@ -64,10 +64,10 @@ const statusResponseSchema = z
             pagesFailed: z.number().int().nonnegative().optional(),
           })
           .strict()
-          .optional(),
+          .nullable().optional(),
         createdAt: z.string().min(1).max(64),
         updatedAt: z.string().min(1).max(64),
-        pipeline: z.string().min(1).max(32).optional(),
+        pipeline: z.string().min(1).max(32).nullable().optional(),
         documents: z
           .array(
             z
@@ -86,7 +86,7 @@ const statusResponseSchema = z
               })
               .strict()
           )
-          .optional(),
+          .nullable().optional(),
       })
       .strict(),
     metadata: z
@@ -115,7 +115,7 @@ const resultsResponseSchema = z
             pagesFailed: z.number().int().nonnegative().optional(),
           })
           .strict()
-          .optional(),
+          .nullable().optional(),
         documents: z
           .array(
             z
@@ -139,9 +139,9 @@ const resultsResponseSchema = z
                             z
                               .object({
                                 blockId: z.string().min(1).max(128),
-                                text: z.string().optional(),
-                                layoutTag: z.string().min(1).max(64).optional(),
-                                readingOrder: z.number().int().nonnegative().optional(),
+                                text: z.string().nullable().optional(),
+                                layoutTag: z.string().min(1).max(64).nullable().optional(),
+                                readingOrder: z.number().int().nonnegative().nullable().optional(),
                                 coordinates: z
                                   .object({
                                     x1: z.number().optional(),
@@ -150,8 +150,8 @@ const resultsResponseSchema = z
                                     y2: z.number().optional(),
                                   })
                                   .strict()
-                                  .optional(),
-                                bboxNorm: z.array(z.number().min(0).max(1)).length(4).optional(),
+                                  .nullable().optional(),
+                                bboxNorm: z.array(z.number().min(0).max(1)).length(4).nullable().optional(),
                               })
                               .strict()
                           )
@@ -163,7 +163,7 @@ const resultsResponseSchema = z
               })
               .strict()
           )
-          .optional(),
+          .nullable().optional(),
       })
       .strict(),
     metadata: z
@@ -191,7 +191,9 @@ const errorResponseSchema = z
 
 export const DOCUMENT_TIMEOUT_MS = 60_000;
 export const DOCUMENT_POLL_INTERVAL_MS = 3_000;
-export const DOCUMENT_MAX_POLL_ATTEMPTS = 40; // ~2 minutes of polling
+export const DOCUMENT_MAX_POLL_INTERVAL_MS = 10_000;
+export const DOCUMENT_MAX_POLL_ATTEMPTS = 30; // a little over 4 minutes of polling
+const DOCUMENT_RATE_LIMIT_WAIT_MS = 15_000;
 
 export class DocumentClientError extends Error {
   readonly code: string;
@@ -486,6 +488,7 @@ export async function getDocumentStatus(
           errorBody.error.code,
           errorBody.error.message,
           errorBody.requestId,
+          errorBody.error.code !== 'DOCUMENT_INVALID_INPUT',
         );
       }
       throw new DocumentClientError(
@@ -590,6 +593,7 @@ export async function getDocumentResults(
           errorBody.error.code,
           errorBody.error.message,
           errorBody.requestId,
+          errorBody.error.code !== 'DOCUMENT_INVALID_INPUT',
         );
       }
       throw new DocumentClientError(
@@ -645,32 +649,71 @@ export async function getDocumentResults(
 }
 
 /**
- * Polls the document status endpoint until a terminal status is reached or the max
- * number of attempts is exhausted. Returns the final status response.
+ * Waits between polls, lengthening gradually. The backend shares one per-IP rate limit
+ * (20 requests a minute by default) across submit, status and results calls.
+ */
+function pollDelayMs(attempt: number): number {
+  return Math.min(DOCUMENT_POLL_INTERVAL_MS + attempt * 1_000, DOCUMENT_MAX_POLL_INTERVAL_MS);
+}
+
+function wait(ms: number, signal?: AbortSignal): Promise<void> {
+  return new Promise((resolve) => {
+    if (signal?.aborted) {
+      resolve();
+      return;
+    }
+    const done = () => {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', done);
+      resolve();
+    };
+    const timer = setTimeout(done, ms);
+    signal?.addEventListener('abort', done, { once: true });
+  });
+}
+
+/** Runs a backend call, waiting out the rate limiter instead of failing the whole job. */
+export async function withRateLimitRetry<T>(
+  call: () => Promise<T>,
+  signal?: AbortSignal,
+): Promise<T> {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      return await call();
+    } catch (error) {
+      const limited =
+        error instanceof DocumentClientError && error.code === 'RATE_LIMIT_EXCEEDED';
+      if (!limited || attempt >= 4 || signal?.aborted) throw error;
+      await wait(DOCUMENT_RATE_LIMIT_WAIT_MS, signal);
+    }
+  }
+}
+
+/**
+ * Polls the document status endpoint until a terminal status is reached. Throws
+ * NETWORK_TIMEOUT if the job is still unfinished after the maximum number of attempts.
  */
 export async function pollDocumentStatus(
   jobId: string,
   options: {
     signal?: AbortSignal;
-    intervalMs?: number;
     maxAttempts?: number;
     onStatus?: (status: DocumentJobStatus) => void;
   } = {},
 ): Promise<GetDocumentStatusResponse> {
-  const intervalMs = options.intervalMs ?? DOCUMENT_POLL_INTERVAL_MS;
   const maxAttempts = options.maxAttempts ?? DOCUMENT_MAX_POLL_ATTEMPTS;
-  const controller = new AbortController();
-  const combinedSignal = options.signal
-    ? AbortSignal.any([options.signal, controller.signal])
-    : controller.signal;
+  const { signal } = options;
+  const cancelled = () =>
+    new DocumentClientError('REQUEST_CANCELLED', 'Document polling was cancelled.');
 
-  let lastResponse: GetDocumentStatusResponse | null = null;
   for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
-    if (combinedSignal.aborted) {
-      throw new DocumentClientError('REQUEST_CANCELLED', 'Document polling was cancelled.');
-    }
-    lastResponse = await getDocumentStatus(jobId, { signal: combinedSignal });
-    const status = lastResponse.document.status;
+    await wait(pollDelayMs(attempt), signal);
+    if (signal?.aborted) throw cancelled();
+    const response = await withRateLimitRetry(
+      () => getDocumentStatus(jobId, { signal }),
+      signal,
+    );
+    const status = response.document.status;
     options.onStatus?.(status);
     if (
       status === 'completed' ||
@@ -678,20 +721,14 @@ export async function pollDocumentStatus(
       status === 'failed' ||
       status === 'rejected'
     ) {
-      return lastResponse;
+      return response;
     }
-    // Wait before the next poll, respecting abort.
-    await new Promise((resolve) => {
-      const timer = setTimeout(resolve, intervalMs);
-      combinedSignal.addEventListener('abort', () => clearTimeout(timer), { once: true });
-    });
   }
 
-  if (lastResponse) {
-    return lastResponse;
-  }
   throw new DocumentClientError(
     'NETWORK_TIMEOUT',
-    'Document polling timed out. Please try again.',
+    'Sarvam is still processing this document. Retry to check the same job again.',
+    undefined,
+    true,
   );
 }

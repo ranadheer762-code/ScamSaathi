@@ -22,7 +22,7 @@ import {
 } from '@/data/demoInvestigation';
 import { mayuraLanguageLabel, translationCopy } from '@/data/translationCopy';
 import { transcriptionCopy } from '@/data/transcriptionCopy';
-import { documentCopy } from '@/data/documentCopy';
+import { DOCUMENT_MAX_BYTES, documentCopy, isParsableDocument } from '@/data/documentCopy';
 import { AiAnalysisClientError, analyzeMessage } from '@/lib/aiAnalysisClient';
 import { inspectEvidenceFiles } from '@/lib/evidenceAttachments';
 import {
@@ -41,7 +41,13 @@ import {
   TranslationClientError,
 } from '@/lib/transcriptionClient';
 import { translateMessageText } from '@/lib/translationClient';
-import { DocumentClientError, submitDocument } from '@/lib/documentClient';
+import {
+  DocumentClientError,
+  getDocumentResults,
+  pollDocumentStatus,
+  submitDocument,
+  withRateLimitRetry,
+} from '@/lib/documentClient';
 import { AiAnalysisError } from '@/features/investigation/AiAnalysisError';
 import { AiMessageConsent } from '@/features/investigation/AiMessageConsent';
 import { ArtifactInput } from '@/features/investigation/ArtifactInput';
@@ -256,7 +262,6 @@ export default function NewInvestigationPage() {
     setTranslationResult(null);
     setAnalysisInput('original');
     resetTranscriptionData();
-    resetDocumentData();
   }
 
   function resetTranscriptionData() {
@@ -264,8 +269,6 @@ export default function NewInvestigationPage() {
     transcriptionAbortRef.current = null;
     analysisAbortRef.current?.abort();
     analysisAbortRef.current = null;
-    documentAbortRef.current?.abort();
-    documentAbortRef.current = null;
     setTranscribing(false);
     setTranscriptConsent(false);
     setTranscriptError(null);
@@ -275,7 +278,6 @@ export default function NewInvestigationPage() {
     setAnalysisConsent(false);
     setAnalysisError(null);
     setAnalysisSubmitting(false);
-    resetDocumentData();
   }
 
   function resetDocumentData() {
@@ -455,32 +457,54 @@ export default function NewInvestigationPage() {
     setAnalysisConsent(false);
     setAnalysisError(null);
     setAnalysisSubmitting(false);
-    resetDocumentData();
     const fileInput = document.getElementById('transcription-file-input') as HTMLInputElement | null;
     if (fileInput) fileInput.value = '';
   }
 
   function handleDocumentFileChange(file: File | null) {
-    setDocumentFile(file);
+    if (file && file.size > DOCUMENT_MAX_BYTES) {
+      toast(documentCopy.panel.tooLargeError, { variant: 'error', duration: 5000 });
+      return;
+    }
     resetDocumentData();
+    setDocumentFile(file);
     const fileInput = document.getElementById('document-file-input') as HTMLInputElement | null;
     if (fileInput) fileInput.value = '';
   }
 
-  async function handleDocumentParse() {
-    if (parsing || documentAnalyzing) return;
-    if (!documentFile) {
+  function showDocumentError(error: unknown) {
+    if (error instanceof DocumentClientError) {
+      if (error.code === 'REQUEST_CANCELLED') return;
       setDocumentError({
-        message: documentCopy.panel.localTooLongError,
-        retryable: false,
+        message: error.message,
+        ...(error.requestId ? { requestId: error.requestId } : {}),
+        retryable: error.retryable,
       });
-      document.getElementById('document-file-input')?.focus();
       return;
     }
+    setDocumentError({ message: documentCopy.panel.genericError, retryable: true });
+  }
+
+  /**
+   * Uploads the selected document (or resumes an unfinished job), waits for Sarvam to
+   * finish, and stores exactly what the backend returns. Nothing is substituted on failure.
+   */
+  async function handleDocumentParse() {
+    if (parsing || documentAnalyzing) return;
+    if (!documentFile) return;
     if (!documentConsent) {
       document.getElementById('document-parse-consent-checkbox')?.focus();
       return;
     }
+
+    // After a timeout or transient error, check the same job again instead of paying for a new one.
+    const resumeJobId =
+      documentError?.retryable &&
+      documentJobStatus !== 'failed' &&
+      documentJobStatus !== 'rejected' &&
+      !documentParsed
+        ? documentJobId
+        : null;
 
     setDocumentError(null);
     setDocumentParsed(null);
@@ -488,42 +512,103 @@ export default function NewInvestigationPage() {
     setDocumentTextConfirmed(false);
     setDocumentAnalysisConsent(false);
     setDocumentAnalysisError(null);
+    setDocumentWantsAnalysis(false);
+    if (!resumeJobId) {
+      setDocumentJobId(null);
+      setDocumentJobStatus(null);
+    }
     setParsing(true);
 
     const controller = new AbortController();
     documentAbortRef.current = controller;
+    const { signal } = controller;
 
-    void submitDocument(
-      { file: documentFile, consent: true, contentType: documentContentType, language: documentLanguage },
-      { signal: controller.signal },
-    ).then((response) => {
-      if (!mountedRef.current) return;
-      setDocumentJobId(response.document.jobId);
-      setDocumentJobStatus(response.document.status);
-      documentAbortRef.current = null;
-      setParsing(false);
-    }).catch((error: unknown) => {
-      if (!mountedRef.current) return;
-      documentAbortRef.current = null;
-      setParsing(false);
-      if (error instanceof DocumentClientError) {
-        if (error.code === 'REQUEST_CANCELLED') return;
+    try {
+      let jobId = resumeJobId;
+      if (!jobId) {
+        const submitted = await submitDocument(
+          {
+            file: documentFile,
+            consent: true,
+            contentType: documentContentType,
+            language: documentLanguage,
+          },
+          { signal },
+        );
+        if (signal.aborted) return;
+        jobId = submitted.document.jobId;
+        setDocumentJobId(jobId);
+        setDocumentJobStatus(submitted.document.status);
+      }
+
+      const finished = await pollDocumentStatus(jobId, {
+        signal,
+        onStatus: (status) => {
+          if (!signal.aborted) setDocumentJobStatus(status);
+        },
+      });
+      if (signal.aborted) return;
+
+      const { status } = finished.document;
+      if (status === 'failed' || status === 'rejected') {
+        const reason = finished.document.documents?.find((entry) => entry.error)?.error;
         setDocumentError({
-          message: error.message,
-          ...(error.requestId ? { requestId: error.requestId } : {}),
-          retryable: error.retryable,
+          message: reason
+            ? `${documentCopy.panel.jobFailedError} ${reason.message} (${reason.code})`
+            : documentCopy.panel.jobFailedError,
+          requestId: finished.requestId,
+          retryable: reason?.retryable ?? false,
         });
         return;
       }
-      setDocumentError({
-        message: documentCopy.panel.genericError,
-        retryable: true,
+
+      const doneJobId = jobId;
+      const results = await withRateLimitRetry(
+        () => getDocumentResults(doneJobId, { signal }),
+        signal,
+      );
+      if (signal.aborted) return;
+
+      const [first] = results.document.documents;
+      const pages = (first?.pages ?? []).map((page) => ({
+        pageNum: page.pageNum ?? null,
+        status: page.status ?? null,
+        imageWidth: page.imageWidth ?? null,
+        imageHeight: page.imageHeight ?? null,
+        blocks: [...page.blocks].sort((x, y) => (x.readingOrder ?? 0) - (y.readingOrder ?? 0)),
+      }));
+      if (!pages.some((page) => page.blocks.some((block) => block.text?.trim()))) {
+        setDocumentError({
+          message: documentCopy.panel.noTextError,
+          requestId: results.requestId,
+          retryable: false,
+        });
+        return;
+      }
+
+      setDocumentJobStatus(results.document.status);
+      setDocumentParsed({
+        filename: first?.filename ?? null,
+        pageCount: first?.pageCount ?? null,
+        language: first?.language ?? null,
+        status: first?.status ?? null,
+        partial: first?.partial ?? results.document.status === 'partially_completed',
+        warnings: first?.warnings ?? null,
+        pages,
       });
-    });
+    } catch (error: unknown) {
+      if (mountedRef.current && !signal.aborted) showDocumentError(error);
+    } finally {
+      if (documentAbortRef.current === controller) {
+        documentAbortRef.current = null;
+        if (mountedRef.current) setParsing(false);
+      }
+    }
   }
 
   function handleDocumentRemove() {
-    if (parsing || documentAnalyzing) return;
+    // Allowed while a job is running: removing the document cancels tracking of it.
+    if (documentAnalyzing) return;
     documentAbortRef.current?.abort();
     documentAbortRef.current = null;
     setParsing(false);
@@ -721,7 +806,19 @@ export default function NewInvestigationPage() {
   }
 
   function handleAddFiles(files: File[]) {
-    const { accepted, skipped } = inspectEvidenceFiles(files);
+    // The first PDF or image goes to the real Document Parsing panel; the rest stay local.
+    const document_ = documentFile ? undefined : files.find(isParsableDocument);
+    if (document_) {
+      handleDocumentFileChange(document_);
+      requestAnimationFrame(() => {
+        document
+          .getElementById('document-parse-panel')
+          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    } else if (documentFile && files.some(isParsableDocument)) {
+      toast(documentCopy.panel.oneAtATime);
+    }
+    const { accepted, skipped } = inspectEvidenceFiles(files.filter((file) => file !== document_));
     if (accepted.length > 0) {
       const stamp = Date.now();
       setAttachments((current) => [
@@ -750,6 +847,8 @@ export default function NewInvestigationPage() {
     abortRef.current = null;
     submissionRef.current = null;
     resetTranslationData();
+    resetDocumentData();
+    setDocumentFile(null);
     setValues({ ...emptyInvestigationValues });
     setErrors({});
     setAttachments([]);
@@ -953,10 +1052,33 @@ export default function NewInvestigationPage() {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (submitting || translating) return;
+    if (submitting || translating || parsing || documentAnalyzing) return;
+
+    // With a document attached and no typed message, the submit button works on the document.
+    const messageEmpty = !values.message.trim();
+    if (documentFile && !documentParsed && (mode !== 'message' || messageEmpty)) {
+      setErrors({});
+      if (!documentConsent) {
+        toast(documentCopy.consent.requiredError, { variant: 'error' });
+        document.getElementById('document-parse-consent-checkbox')?.focus();
+        return;
+      }
+      void handleDocumentParse();
+      return;
+    }
+    if (mode === 'message' && messageEmpty && documentTextConfirmed && documentWantsAnalysis) {
+      void handleDocumentAnalyzeConfirmedText();
+      return;
+    }
 
     const nextErrors = validateInvestigation(mode, values);
     if (Object.keys(nextErrors).length > 0) {
+      const field = document.getElementById(getFirstInvalidFieldId(mode));
+      if (documentParsed && !(field as HTMLInputElement | null)?.value.trim()) {
+        toast(documentCopy.panel.reviewBelow);
+        document.getElementById('document-parse-result')?.scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
       setErrors(nextErrors);
       document.getElementById(getFirstInvalidFieldId(mode))?.focus();
       return;
@@ -1032,7 +1154,7 @@ export default function NewInvestigationPage() {
     label: item.label,
     icon: modeIcons[item.id],
     // Keep the active tab readable while loading, but block switching modes mid-submit.
-    disabled: (submitting || translating) && item.id !== mode,
+    disabled: (submitting || translating || parsing) && item.id !== mode,
     content: <ArtifactInput mode={item.id} values={values} errors={errors} onChange={handleFieldChange} />,
   }));
 
@@ -1132,7 +1254,7 @@ export default function NewInvestigationPage() {
             />
           ) : null}
 
-          {isAiMessage && !audioFile && !transcriptionResult && !confirmedTranscript && !documentFile && !documentParsed && !documentEditedText ? (
+          {documentFile || (isAiMessage && !audioFile && !transcriptionResult && !confirmedTranscript) ? (
             <DocumentParsePanel
               file={documentFile}
               onFileChange={handleDocumentFileChange}
@@ -1240,7 +1362,7 @@ export default function NewInvestigationPage() {
             submitting={submitting}
             onClear={handleClear}
             isAiMessage={isAiMessage}
-            disabled={translating || transcribing}
+            disabled={translating || transcribing || parsing || documentAnalyzing}
           />
         </section>
       </form>

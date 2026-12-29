@@ -152,7 +152,7 @@ export function createSyntheticInvestigationId(): string {
   return `INV-DEMO-${suffix}`;
 }
 
-export const ATTACHMENT_ACCEPT = '.png,.jpg,.jpeg,.webp,.pdf,.txt,.eml,.mp3,.wav,.m4a';
+export const ATTACHMENT_ACCEPT = '.png,.jpg,.jpeg,.webp,.tif,.tiff,.pdf,.txt,.eml,.mp3,.wav,.m4a';
 export const ATTACHMENT_MAX_BYTES = 25 * 1024 * 1024;
 
 export const investigationCopy = {
@@ -163,14 +163,14 @@ export const investigationCopy = {
     workspaceChip: 'Personal Workspace',
     demoChip: 'Demonstration Mode',
     demoChipDescription:
-      'URL, phone, and email modes are demonstration previews only: nothing is sent to a server and no real analysis is performed.',
+      'URL, phone, and email analysis is a demonstration preview: what you type there is not sent to a server or really analyzed. Document parsing is real and needs its own consent.',
     aiChip: 'Sarvam AI Analysis',
     aiChipDescription:
       'Message mode analyzes your message with Sarvam 105B after explicit consent and offers optional Sarvam Mayura translation with its own consent. Both send text through the ScamSaathi backend only; output is unverified analytical assistance and does not assign a final risk classification.',
   },
   demoContext: {
     title: 'Prefilled context.',
-    body: 'Opened from Overview Quick Actions with prefilled content. Message analysis sends the message to Sarvam AI through the ScamSaathi backend only after explicit consent; URL, phone, and email modes remain synthetic demonstration previews and are not uploaded or analyzed.',
+    body: 'Opened from Overview Quick Actions with prefilled content. Message analysis sends the message to Sarvam AI through the ScamSaathi backend only after explicit consent; URL, phone, and email modes remain synthetic demonstration previews and are not uploaded or analyzed. Document parsing is separate and needs its own consent.',
   },
   selector: {
     heading: '1. Select Artifact Type',
@@ -225,12 +225,12 @@ export const investigationCopy = {
     helper: 'Screenshots, documents, or voice recordings',
     dropTitle: 'Drag and drop files here, or browse from your device',
     formats:
-      'Screenshots (PNG, JPG, WebP), Documents (PDF, TXT, EML), Audio (MP3, WAV, M4A) · Max 25 MB each',
+      'Screenshots (PNG, JPG, TIFF, WebP), Documents (PDF, TXT, EML), Audio (MP3, WAV, M4A) · Max 25 MB each, 20 MB for parsing',
     browseLabel: 'Browse files',
     listLabel: 'Attached evidence files',
     removeLabel: 'Remove',
     demoNote:
-      'Demonstration preview: attached files stay in this browser tab and are not uploaded, stored, or analyzed.',
+      'One PDF or PNG, JPG or TIFF image at a time opens in Document Parsing, and is uploaded to Sarvam Vision only after you consent. Files listed here stay in this browser tab and are not uploaded, stored, or analyzed.',
   },
   privacy: {
     title: 'Privacy & Data Handling',
@@ -246,9 +246,9 @@ export const investigationCopy = {
       'Before any optional community sharing, ScamSaathi prompts you to redact personal names, phone digits, account numbers, and private addresses.',
     ],
     modalDemoNote:
-      'Demonstration preview: this screen does not send, store, or analyze anything you enter. Submitting only opens a synthetic, clearly labelled demonstration results screen.',
+      'URL, phone, and email analysis is a demonstration preview: what you type is not sent, stored, or analyzed, and submitting it opens a synthetic, clearly labelled results screen. The exception is a PDF or image in Document Parsing: after you consent, that file is sent to the ScamSaathi backend and forwarded to Sarvam Vision Document AI (an external service).',
     modalAiNote:
-      'Message mode is different: after you tick the consent checkbox and click Analyze Message with Sarvam AI, the message text is sent from your browser to the ScamSaathi backend and forwarded to Sarvam AI (an external service) for analysis. No automatic redaction is applied before sending; remove sensitive details first. ScamSaathi does not store the message or AI result; they stay in this browser tab memory and are cleared when you leave the results or reload. Optionally, after ticking the separate translation consent checkbox and clicking Translate Message, the message text is sent to the ScamSaathi backend and forwarded to Sarvam Mayura (an external service) for translation; no automatic redaction is applied and translation is not an anonymisation guarantee. Translation results stay in browser tab memory only and are cleared when you change the message, clear the form, or leave the page. URL, phone, and email modes remain synthetic demonstration previews.',
+      'Message mode is different: after you tick the consent checkbox and click Analyze Message with Sarvam AI, the message text is sent from your browser to the ScamSaathi backend and forwarded to Sarvam AI (an external service) for analysis. No automatic redaction is applied before sending; remove sensitive details first. ScamSaathi does not store the message or AI result; they stay in this browser tab memory and are cleared when you leave the results or reload. Optionally, after ticking the separate translation consent checkbox and clicking Translate Message, the message text is sent to the ScamSaathi backend and forwarded to Sarvam Mayura (an external service) for translation; no automatic redaction is applied and translation is not an anonymisation guarantee. Translation results stay in browser tab memory only and are cleared when you change the message, clear the form, or leave the page. URL, phone, and email modes remain synthetic demonstration previews. A PDF or image in Document Parsing is uploaded to Sarvam Vision Document AI through the backend only after its own consent.',
     understoodLabel: 'Understood',
   },
   aiConsent: {
