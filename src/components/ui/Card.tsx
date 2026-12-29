@@ -1,7 +1,7 @@
 import type { ElementType, HTMLAttributes, ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
-export type CardVariant = 'default' | 'elevated' | 'interactive';
+export type CardVariant = 'default' | 'elevated' | 'interactive' | 'outlined';
 export type CardPadding = 'none' | 'sm' | 'md' | 'lg';
 
 export interface CardProps extends HTMLAttributes<HTMLElement> {
@@ -12,10 +12,12 @@ export interface CardProps extends HTMLAttributes<HTMLElement> {
 }
 
 const variants: Record<CardVariant, string> = {
-  default: 'border border-outline bg-surface',
-  elevated: 'border border-outline bg-surface-elevated',
+  default: 'border border-outline bg-surface-card',
+  elevated:
+    'border border-outline bg-surface-card shadow-sm hover:shadow-md transition-shadow duration-state-change',
   interactive:
-    'border border-outline bg-surface transition-colors duration-state-change hover:bg-surface-elevated',
+    'border border-outline bg-surface-card transition-all duration-state-change hover:bg-surface-elevated hover:border-outline-strong cursor-pointer',
+  outlined: 'border border-outline-strong bg-transparent',
 };
 
 const paddings: Record<CardPadding, string> = {
@@ -34,7 +36,10 @@ export function Card({
   ...rest
 }: CardProps) {
   return (
-    <Component className={cn('rounded-md', variants[variant], paddings[padding], className)} {...rest}>
+    <Component
+      className={cn('rounded-lg', variants[variant], paddings[padding], className)}
+      {...rest}
+    >
       {children}
     </Component>
   );

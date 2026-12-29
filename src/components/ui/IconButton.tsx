@@ -1,82 +1,48 @@
 import { forwardRef, type ButtonHTMLAttributes } from 'react';
-import { LoaderCircle, type LucideIcon } from 'lucide-react';
+import type { LucideProps } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
-export type IconButtonVariant = 'secondary' | 'primary' | 'ghost';
-export type IconButtonSize = 'sm' | 'md' | 'lg';
-
-export interface IconButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
-  /** Lucide icon shown inside the button. */
-  icon: LucideIcon;
-  /** Required accessible name for the icon-only button. */
+export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  /** Lucide icon component rendered inside the button. */
+  icon?: React.ComponentType<LucideProps>;
   label: string;
-  variant?: IconButtonVariant;
-  size?: IconButtonSize;
-  loading?: boolean;
-  /** Shows the unread indicator dot used by the Stitch design. */
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
   showBadge?: boolean;
 }
 
-const base =
-  'relative inline-flex shrink-0 items-center justify-center rounded transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.97] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-40 max-sm:min-h-11 max-sm:min-w-11';
-
-const variants: Record<IconButtonVariant, string> = {
-  secondary:
-    'border border-outline bg-surface text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface',
-  primary: 'border border-primary bg-primary text-on-primary hover:border-primary-hover hover:bg-primary-hover',
-  ghost: 'text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface',
-};
-
-const sizes: Record<IconButtonSize, string> = {
+const sizeClasses: Record<string, string> = {
   sm: 'h-8 w-8',
   md: 'h-9 w-9',
   lg: 'h-10 w-10',
 };
 
-const iconSizes: Record<IconButtonSize, string> = {
-  sm: 'h-3.5 w-3.5',
-  md: 'h-4 w-4',
-  lg: 'h-4 w-4',
+const variantClasses: Record<string, string> = {
+  primary: 'bg-primary text-on-primary hover:bg-primary-hover',
+  secondary: 'bg-surface text-on-surface hover:bg-surface-elevated',
+  outline: 'border border-outline-strong bg-transparent text-on-surface hover:bg-surface-elevated',
+  ghost: 'bg-transparent text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface',
 };
 
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
-  {
-    icon: Icon,
-    label,
-    variant = 'secondary',
-    size = 'md',
-    loading = false,
-    showBadge = false,
-    disabled,
-    className,
-    type = 'button',
-    ...rest
-  },
+  { icon: Icon, label, variant = 'ghost', size = 'md', showBadge, className, ...rest },
   ref,
 ) {
   return (
     <button
       ref={ref}
-      type={type}
       aria-label={label}
-      disabled={disabled || loading}
-      aria-busy={loading || undefined}
-      className={cn(base, variants[variant], sizes[size], className)}
+      className={cn(
+        'inline-flex items-center justify-center rounded-lg border font-label transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98]',
+        variantClasses[variant],
+        sizeClasses[size],
+        className,
+      )}
       {...rest}
     >
-      {loading ? (
-        <LoaderCircle
-          className={cn('shrink-0 animate-spin-mono', iconSizes[size])}
-          aria-hidden="true"
-        />
-      ) : (
-        <Icon className={cn('shrink-0', iconSizes[size])} aria-hidden="true" />
-      )}
+      {Icon && <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />}
       {showBadge ? (
-        <span
-          aria-hidden="true"
-          className="absolute right-1.5 top-1.5 inline-block h-2 w-2 rounded-full bg-primary"
-        />
+        <span className="absolute right-1 top-1 h-2 w-2 rounded-full bg-critical" aria-hidden="true" />
       ) : null}
     </button>
   );

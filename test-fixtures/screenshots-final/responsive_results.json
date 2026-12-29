@@ -1,0 +1,243 @@
+{
+  "results": [
+    {
+      "status": "PASS",
+      "name": "tablet: route login no overflow",
+      "detail": "scrollW=768/768 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "tablet: route register no overflow",
+      "detail": "scrollW=768/768 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "AUTH login (tablet)",
+      "detail": "url=http://localhost:5173/overview"
+    },
+    {
+      "status": "PASS",
+      "name": "tablet: route overview no page overflow",
+      "detail": "scrollW=768/768 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "tablet: route new-investigation no page overflow",
+      "detail": "scrollW=768/768 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "tablet: route threat-intelligence no page overflow",
+      "detail": "scrollW=768/768 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "tablet: route community-reports no page overflow",
+      "detail": "scrollW=768/768 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "tablet: route community-report-detail no page overflow",
+      "detail": "scrollW=768/768 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "tablet: route scam-alerts no page overflow",
+      "detail": "scrollW=768/768 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "tablet: route investigation-history no page overflow",
+      "detail": "scrollW=768/768 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "tablet: route notifications no page overflow",
+      "detail": "scrollW=768/768 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "tablet: route analytics no page overflow",
+      "detail": "scrollW=768/768 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "tablet: route settings no page overflow",
+      "detail": "scrollW=768/768 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "tablet: route admin-moderation no page overflow",
+      "detail": "scrollW=768/768 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "tablet: route investigation-detail no page overflow",
+      "detail": "scrollW=768/768 offenders=[]"
+    },
+    {
+      "status": "INFO",
+      "name": "tablet: shell metrics",
+      "detail": "{\"header\": {\"x\": 0, \"r\": 768, \"w\": 768, \"h\": 56, \"display\": \"flex\", \"vis\": \"visible\", \"overflow\": \"visible\"}, \"headerScroll\": {\"sw\": 768, \"cw\": 768}, \"sidebar\": {\"rect\": {\"x\": -280, \"r\": 0, \"w\": 280, \"h\": 1024, \"display\": \"flex\", \"vis\": \"hidden\", \"overflow\": \"auto\"}, \"ariaHidden\": \"true\", \"inert\": true, \"transform\": \"matrix(1, 0, 0, 1, -280, 0)\"}, \"search\": {\"x\": 80, \"r\": 299, \"w\": 219, \"h\": 32, \"display\": \"block\", \"vis\": \"visible\", \"overflow\": \"clip\", \"value\": \"\"}, \"searchWrapper\": {\"x\": 80, \"r\": 299, \"w\": 219, \"h\": 32, \"display\": \"flex\", \"vis\": \"visible\", \"overflow\": \"visible\"}, \"menuBtn\": {\"x\": 24, \"r\": 68, \"w\": 44, \"h\": 44, \"display\": \"flex\", \"vis\": \"visible\", \"overflow\": \"visible\"}, \"newInv\": {\"x\": 315, \"r\": 477, \"w\": 163, \"h\": 44, \"display\": \"flex\", \"vis\": \"visible\", \"overflow\": \"visible\", \"text\": \"New Investigation\"}, \"signOut\": {\"x\": 0, \"r\": 0, \"w\": 0, \"h\": 0, \"display\": \"none\", \"vis\": \"visible\", \"overflow\": \"visible\", \"text\": \"Sign out\"}, \"bell\": {\"x\": 489, \"r\": 533, \"w\": 44, \"h\": 44, \"display\": \"flex\", \"vis\": \"visible\", \"overflow\": \"visible\"}, \"profile\": {\"x\": 545, \"r\": 744, \"w\": 199, \"h\": 44, \"display\": \"flex\", \"vis\": \"visible\", \"overflow\": \"visible\"}, \"mainPad\": {\"left\""
+    },
+    {
+      "status": "PASS",
+      "name": "tablet: navigation menu button reachable at top-left (not obscured)",
+      "detail": "{\"hitTag\": \"path\", \"hitText\": \"\", \"hitLabel\": null, \"isMenuBtn\": true}"
+    },
+    {
+      "status": "PASS",
+      "name": "tablet: mobile drawer opens (280px, visible)",
+      "detail": "{\"left\": 0, \"right\": 280, \"width\": 280, \"vis\": \"visible\", \"ariaHidden\": null, \"inert\": false, \"focused\": \"Close navigation\"}"
+    },
+    {
+      "status": "PASS",
+      "name": "tablet: drawer closes on Escape and restores focus",
+      "detail": "{\"vis\": \"hidden\", \"ariaHidden\": \"true\", \"focused\": \"Open navigation\"}"
+    },
+    {
+      "status": "PASS",
+      "name": "tablet: drawer link navigation closes drawer",
+      "detail": "{\"url\": \"/settings\", \"vis\": \"hidden\", \"ariaHidden\": \"true\"}"
+    },
+    {
+      "status": "PASS",
+      "name": "tablet: drawer nav touch targets >=44px",
+      "detail": "count=10 small=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "mobile: route login no overflow",
+      "detail": "scrollW=390/390 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "mobile: route register no overflow",
+      "detail": "scrollW=390/390 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "AUTH login (mobile)",
+      "detail": "url=http://localhost:5173/overview"
+    },
+    {
+      "status": "PASS",
+      "name": "mobile: route overview no page overflow",
+      "detail": "scrollW=390/390 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "mobile: route new-investigation no page overflow",
+      "detail": "scrollW=390/390 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "mobile: route threat-intelligence no page overflow",
+      "detail": "scrollW=390/390 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "mobile: route community-reports no page overflow",
+      "detail": "scrollW=390/390 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "mobile: route community-report-detail no page overflow",
+      "detail": "scrollW=390/390 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "mobile: route scam-alerts no page overflow",
+      "detail": "scrollW=390/390 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "mobile: route investigation-history no page overflow",
+      "detail": "scrollW=390/390 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "mobile: route notifications no page overflow",
+      "detail": "scrollW=390/390 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "mobile: route analytics no page overflow",
+      "detail": "scrollW=390/390 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "mobile: route settings no page overflow",
+      "detail": "scrollW=390/390 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "mobile: route admin-moderation no page overflow",
+      "detail": "scrollW=390/390 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "mobile: route investigation-detail no page overflow",
+      "detail": "scrollW=390/390 offenders=[]"
+    },
+    {
+      "status": "INFO",
+      "name": "mobile: shell metrics",
+      "detail": "{\"header\": {\"x\": 0, \"r\": 390, \"w\": 390, \"h\": 56, \"display\": \"flex\", \"vis\": \"visible\", \"overflow\": \"visible\"}, \"headerScroll\": {\"sw\": 390, \"cw\": 390}, \"sidebar\": {\"rect\": {\"x\": -280, \"r\": 0, \"w\": 280, \"h\": 844, \"display\": \"flex\", \"vis\": \"hidden\", \"overflow\": \"auto\"}, \"ariaHidden\": \"true\", \"inert\": true, \"transform\": \"matrix(1, 0, 0, 1, -280, 0)\"}, \"search\": {\"x\": 0, \"r\": 0, \"w\": 0, \"h\": 0, \"display\": \"inline-block\", \"vis\": \"visible\", \"overflow\": \"clip\", \"value\": \"\"}, \"searchWrapper\": {\"x\": 0, \"r\": 0, \"w\": 0, \"h\": 0, \"display\": \"none\", \"vis\": \"visible\", \"overflow\": \"visible\"}, \"menuBtn\": {\"x\": 12, \"r\": 56, \"w\": 44, \"h\": 44, \"display\": \"flex\", \"vis\": \"visible\", \"overflow\": \"visible\"}, \"newInv\": {\"x\": 230, \"r\": 274, \"w\": 44, \"h\": 44, \"display\": \"flex\", \"vis\": \"visible\", \"overflow\": \"visible\", \"text\": \"\"}, \"signOut\": {\"x\": 0, \"r\": 0, \"w\": 0, \"h\": 0, \"display\": \"none\", \"vis\": \"visible\", \"overflow\": \"visible\", \"text\": \"Sign out\"}, \"bell\": {\"x\": 282, \"r\": 326, \"w\": 44, \"h\": 44, \"display\": \"flex\", \"vis\": \"visible\", \"overflow\": \"visible\"}, \"profile\": {\"x\": 334, \"r\": 378, \"w\": 44, \"h\": 44, \"display\": \"flex\", \"vis\": \"visible\", \"overflow\": \"visible\"}, \"mainPad\": {\"left\": \"24px\", \"top\": \"24px\", "
+    },
+    {
+      "status": "PASS",
+      "name": "mobile: navigation menu button reachable at top-left (not obscured)",
+      "detail": "{\"hitTag\": \"path\", \"hitText\": \"\", \"hitLabel\": null, \"isMenuBtn\": true}"
+    },
+    {
+      "status": "PASS",
+      "name": "mobile: mobile drawer opens (280px, visible)",
+      "detail": "{\"left\": 0, \"right\": 280, \"width\": 280, \"vis\": \"visible\", \"ariaHidden\": null, \"inert\": false, \"focused\": \"Close navigation\"}"
+    },
+    {
+      "status": "PASS",
+      "name": "mobile: drawer closes on Escape and restores focus",
+      "detail": "{\"vis\": \"hidden\", \"ariaHidden\": \"true\", \"focused\": \"Open navigation\"}"
+    },
+    {
+      "status": "PASS",
+      "name": "mobile: drawer link navigation closes drawer",
+      "detail": "{\"url\": \"/settings\", \"vis\": \"hidden\", \"ariaHidden\": \"true\"}"
+    },
+    {
+      "status": "PASS",
+      "name": "mobile: drawer nav touch targets >=44px",
+      "detail": "count=10 small=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "mobile: message tab no page overflow",
+      "detail": "scrollW=390/390 offenders=[]"
+    },
+    {
+      "status": "INFO",
+      "name": "mobile: tablist metrics",
+      "detail": "{\"w\": 292, \"sw\": 292, \"cw\": 292, \"overflowX\": \"visible\", \"tabs\": [{\"text\": \"URL\", \"w\": 142, \"h\": 44}, {\"text\": \"Message\", \"w\": 142, \"h\": 44}, {\"text\": \"Phone Number\", \"w\": 142, \"h\": 44}, {\"text\": \"Email\", \"w\": 142, \"h\": 44}]}"
+    },
+    {
+      "status": "PASS",
+      "name": "mobile: demo results no page overflow",
+      "detail": "scrollW=390/390 offenders=[]"
+    },
+    {
+      "status": "PASS",
+      "name": "AUTH login (lg-1024)",
+      "detail": "url=http://localhost:5173/overview"
+    },
+    {
+      "status": "PASS",
+      "name": "lg-1024: sticky 72px sidebar and hidden menu button",
+      "detail": "{\"sidebarLeft\": 0, \"sidebarW\": 72, \"sidebarPos\": \"sticky\", \"menuBtnDisplay\": \"none\", \"scrollW\": 1024, \"vw\": 1024}"
+    }
+  ],
+  "js_errors": [],
+  "console_errors": [],
+  "failed_requests": [],
+  "bad_responses": []
+}

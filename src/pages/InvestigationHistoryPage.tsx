@@ -75,7 +75,7 @@ function filterRecords(
  * view.
  */
 export default function InvestigationHistoryPage() {
-  usePageTitle(`${investigationHistoryCopy.title} — ScamSaathi`);
+  usePageTitle(investigationHistoryCopy.title);
 
   const { toast } = useToast();
   const [searchParams, setSearchParams] = useSearchParams();

@@ -12,7 +12,7 @@ export function ProfileMenu() {
   const signOutDemo = useAuthStore((state) => state.signOutDemo);
 
   return (
-    <div className="border-l border-outline pl-gutter-sm">
+    <div className="shrink-0 border-l border-outline pl-gutter-sm max-lg:border-l-0 max-lg:pl-0">
       <DropdownMenu
         align="end"
         ariaLabel="Profile menu"
@@ -20,9 +20,9 @@ export function ProfileMenu() {
           <button
             type="button"
             aria-label="Open profile menu"
-            className="flex items-center justify-center gap-gutter-sm rounded p-1 transition-colors duration-state-change hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary max-lg:min-h-11 max-lg:min-w-11"
+            className="flex shrink-0 items-center justify-center gap-gutter-sm rounded-lg p-1 transition-colors duration-state-change hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary max-lg:min-h-11 max-lg:min-w-11"
           >
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary font-label text-label-md text-on-primary">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary font-label text-label-md text-on-primary">
               AK
             </span>
             <span className="hidden min-w-0 flex-col items-start text-left md:flex">

@@ -1,0 +1,151 @@
+{
+  "sidebar": {
+    "width": 72,
+    "bg": "rgb(17, 17, 17)",
+    "top": 0,
+    "height": 900
+  },
+  "header": {
+    "height": 56,
+    "top": 0,
+    "left": 72,
+    "borderBottom": "rgb(60, 60, 60)"
+  },
+  "brandRow": {
+    "height": 577,
+    "top": 0
+  },
+  "mainLeft": 76,
+  "bodyFont": "Inter, sans-serif",
+  "mainFont": "Inter, sans-serif",
+  "card": {
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(17, 17, 17)",
+    "borderColor": "rgb(60, 60, 60)",
+    "borderWidth": "1px",
+    "radius": "10px",
+    "font": "Inter, sans-serif",
+    "fontSize": "16px"
+  },
+  "cardRadius": "10px",
+  "cardTitle": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(17, 17, 17)",
+    "borderColor": "rgb(229, 231, 235)",
+    "borderWidth": "0px",
+    "radius": "0px",
+    "font": "Inter, sans-serif",
+    "fontSize": "18px"
+  },
+  "monoFont": "\"JetBrains Mono\", monospace",
+  "primaryBtn": {
+    "bg": "rgb(17, 17, 17)",
+    "color": "rgb(255, 255, 255)",
+    "borderColor": "rgba(0, 0, 0, 0)",
+    "borderWidth": "1px",
+    "radius": "6px",
+    "font": "Inter, sans-serif",
+    "fontSize": "13px"
+  },
+  "secondaryBtn": {
+    "bg": "rgb(255, 255, 255)",
+    "color": "rgb(17, 17, 17)",
+    "borderColor": "rgb(224, 224, 224)",
+    "borderWidth": "1px",
+    "radius": "6px",
+    "font": "Inter, sans-serif",
+    "fontSize": "13px"
+  },
+  "inspectBtn": {
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "rgb(17, 17, 17)",
+    "borderColor": "rgb(142, 142, 142)",
+    "borderWidth": "1px",
+    "radius": "6px",
+    "font": "Inter, sans-serif",
+    "fontSize": "12px"
+  },
+  "table": {
+    "font": "Inter, sans-serif",
+    "th": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(17, 17, 17)",
+      "borderColor": "rgb(229, 231, 235)",
+      "borderWidth": "0px",
+      "radius": "0px",
+      "font": "Inter, sans-serif",
+      "fontSize": "12px"
+    },
+    "td": {
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(17, 17, 17)",
+      "borderColor": "rgb(229, 231, 235)",
+      "borderWidth": "0px",
+      "radius": "0px",
+      "font": "Inter, sans-serif",
+      "fontSize": "16px"
+    },
+    "rowHeight": 60.5
+  },
+  "activeBefore": {
+    "content": "\"\"",
+    "width": "3px",
+    "height": "20px",
+    "left": "-12px",
+    "bg": "rgb(255, 255, 255)"
+  },
+  "navLinks": [
+    {
+      "label": "Overview",
+      "current": "page",
+      "href": "/overview"
+    },
+    {
+      "label": "New Investigation",
+      "current": null,
+      "href": "/investigations/new"
+    },
+    {
+      "label": "Threat Intelligence",
+      "current": null,
+      "href": "/threat-intelligence"
+    },
+    {
+      "label": "Community Reports",
+      "current": null,
+      "href": "/community-reports"
+    },
+    {
+      "label": "Scam Alerts",
+      "current": null,
+      "href": "/scam-alerts"
+    },
+    {
+      "label": "Investigation History",
+      "current": null,
+      "href": "/investigation-history"
+    },
+    {
+      "label": "Analytics",
+      "current": null,
+      "href": "/analytics"
+    },
+    {
+      "label": "Notifications",
+      "current": null,
+      "href": "/notifications"
+    },
+    {
+      "label": "Admin Moderation",
+      "current": null,
+      "href": "/admin/moderation"
+    },
+    {
+      "label": "Settings",
+      "current": null,
+      "href": "/settings"
+    }
+  ],
+  "docScrollW": 1440,
+  "vw": 1440
+}

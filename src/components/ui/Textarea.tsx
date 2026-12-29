@@ -46,7 +46,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
         aria-invalid={error ? true : undefined}
         aria-describedby={ariaDescribedBy ?? describedBy(textareaId, error, hint)}
         className={cn(
-          'w-full resize-y rounded border border-outline-strong bg-surface p-3 font-body text-body-sm text-on-surface placeholder-on-surface-variant transition-colors duration-state-change focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:bg-surface-elevated disabled:opacity-60 aria-[invalid=true]:border-primary',
+          'w-full resize-y rounded-lg border border-outline-strong bg-surface p-3 font-body text-body-sm text-on-surface placeholder-on-surface-variant transition-colors duration-state-change focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:bg-surface-elevated disabled:opacity-60 aria-[invalid=true]:border-primary',
           className,
         )}
         {...rest}

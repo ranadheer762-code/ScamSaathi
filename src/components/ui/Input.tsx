@@ -5,14 +5,11 @@ import { Field, describedBy } from '@/components/ui/Field';
 
 export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
   label?: ReactNode;
-  /** Content aligned to the right of the label row, e.g. a password strength label. */
   labelAccessory?: ReactNode;
   hint?: ReactNode;
   error?: string;
-  /** Rendered between the input and its error/hint, e.g. password requirements. */
   footer?: ReactNode;
   leadingIcon?: LucideIcon;
-  /** Content placed inside the field on the right, e.g. a password toggle. */
   endAdornment?: ReactNode;
   inputSize?: 'sm' | 'md';
   font?: 'body' | 'mono';
@@ -81,7 +78,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           aria-invalid={error ? true : undefined}
           aria-describedby={ariaDescribedBy ?? describedBy(inputId, error, hint)}
           className={cn(
-            'w-full rounded border border-outline-strong bg-surface text-on-surface placeholder-on-surface-variant transition-colors duration-state-change focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:bg-surface-elevated disabled:opacity-60 aria-[invalid=true]:border-primary',
+            'w-full rounded-lg border border-outline-strong bg-surface text-on-surface placeholder-on-surface-variant transition-colors duration-state-change focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:cursor-not-allowed disabled:bg-surface-elevated disabled:opacity-60 aria-[invalid=true]:border-primary',
             sizeClass,
             padding,
             font === 'mono' ? 'font-mono text-mono-sm' : 'font-body text-body-sm',

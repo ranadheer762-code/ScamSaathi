@@ -74,7 +74,7 @@ export default function InvestigationResultsPage() {
     const usedTranslatedAnalysis =
       aiResult.analysisInput === 'translated' && Boolean(aiResult.translation);
     return (
-      <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8">
+      <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-gutter-xl">
         <ResultsHeader
           investigationId={displayId}
           mode="message"
@@ -93,6 +93,7 @@ export default function InvestigationResultsPage() {
           }`}
           metaIcon={Cpu}
         />
+
         <AiMessageAnalysisResults result={aiResult} />
       </div>
     );
@@ -101,7 +102,7 @@ export default function InvestigationResultsPage() {
   const profile = result ? resultProfiles[result.artifactMode] : null;
 
   return (
-    <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8">
+    <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-gutter-xl">
       <ResultsHeader
         investigationId={displayId}
         mode={result?.artifactMode ?? null}
@@ -114,7 +115,7 @@ export default function InvestigationResultsPage() {
           <div
             id="results-demo-notice"
             role="note"
-            className="flex items-start gap-gutter-md rounded-md border border-outline bg-surface-elevated px-gutter-lg py-gutter-md"
+            className="flex items-start gap-gutter-md rounded-lg border border-outline bg-surface-elevated px-gutter-lg py-gutter-md"
           >
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-on-surface" aria-hidden="true" />
             <p className="font-body text-body-sm leading-relaxed text-on-surface-variant">
@@ -123,16 +124,16 @@ export default function InvestigationResultsPage() {
             </p>
           </div>
 
-          <div id="results-report-body" className="flex flex-col gap-9">
-            <RiskAssessment profile={profile} />
+          <RiskAssessment profile={profile} />
 
+          <div id="results-report-body" className="flex flex-col gap-gutter-xl">
             <InvestigatedArtifact result={result} />
 
             <DetectedWarningIndicators profile={profile} />
 
             <ThreatIntelligenceMatches />
 
-            <div className="grid grid-cols-1 gap-8 border-t border-outline-subtle pt-8 lg:grid-cols-12">
+            <div className="grid grid-cols-1 gap-gutter-xl border-t border-outline-subtle pt-gutter-lg lg:grid-cols-12">
               <WhyThisAssessment result={result} profile={profile} />
               <RecommendationsPanel />
             </div>
@@ -143,10 +144,10 @@ export default function InvestigationResultsPage() {
       ) : isAiRoute ? (
         <section
           aria-label={aiResultsCopy.unavailableHeading}
-          className="flex flex-col items-center justify-center gap-gutter-sm rounded-md border border-outline px-6 py-14 text-center"
+          className="flex flex-col items-center justify-center gap-gutter-sm rounded-lg border border-outline bg-surface-card px-6 py-16 text-center"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-outline bg-surface-elevated text-on-surface">
-            <CircleAlert className="h-5 w-5" aria-hidden="true" />
+          <span className="flex h-12 w-12 items-center justify-center rounded-full border border-outline bg-surface-elevated text-on-surface">
+            <CircleAlert className="h-6 w-6" aria-hidden="true" />
           </span>
           <h2 className="font-title text-title-md text-on-surface">
             {aiResultsCopy.unavailableHeading}
@@ -169,10 +170,10 @@ export default function InvestigationResultsPage() {
       ) : (
         <section
           aria-label={copy.missing.ariaLabel}
-          className="flex flex-col items-center justify-center gap-gutter-sm rounded-md border border-outline px-6 py-14 text-center"
+          className="flex flex-col items-center justify-center gap-gutter-sm rounded-lg border border-outline bg-surface-card px-6 py-16 text-center"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-full border border-outline bg-surface-elevated text-on-surface">
-            <CircleAlert className="h-5 w-5" aria-hidden="true" />
+          <span className="flex h-12 w-12 items-center justify-center rounded-full border border-outline bg-surface-elevated text-on-surface">
+            <CircleAlert className="h-6 w-6" aria-hidden="true" />
           </span>
           <h2 className="font-title text-title-md text-on-surface">{copy.missing.heading}</h2>
           <p className="max-w-lg font-body text-body-sm leading-relaxed text-on-surface-variant">

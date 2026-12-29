@@ -11,13 +11,6 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
-/**
- * Badge classifications.
- *
- * Final risk classifications are limited to: High Risk, Suspicious, Inconclusive,
- * Low Evidence of Risk. The remaining variants are status or source labels used by
- * the Stitch screens and are not risk classifications.
- */
 export type BadgeVariant =
   | 'high-risk'
   | 'suspicious'
@@ -36,10 +29,8 @@ export type BadgeSize = 'sm' | 'md' | 'lg';
 
 export interface BadgeProps {
   variant: BadgeVariant;
-  /** Defaults to the canonical label for the variant. */
   children?: ReactNode;
   size?: BadgeSize;
-  /** Overrides the default icon. Pass null to hide the icon. */
   icon?: LucideIcon | null;
   className?: string;
 }
@@ -114,7 +105,7 @@ const badgeConfig: Record<BadgeVariant, BadgeConfig> = {
 };
 
 const sizeClasses: Record<BadgeSize, string> = {
-  sm: 'gap-gutter-xs px-gutter-sm py-gutter-xs text-label-sm',
+  sm: 'gap-gutter-xs px-gutter-sm py-gutter-xs text-label-xs',
   md: 'gap-1 px-2.5 py-0.5 text-label-sm',
   lg: 'gap-1.5 px-3 py-1 text-label-md',
 };
@@ -132,7 +123,7 @@ export function Badge({ variant, children, size = 'md', icon, className }: Badge
   return (
     <span
       className={cn(
-        'inline-flex items-center whitespace-nowrap rounded-sm border font-label',
+        'inline-flex items-center whitespace-nowrap rounded border font-medium font-label',
         sizeClasses[size],
         config.tone,
         className,

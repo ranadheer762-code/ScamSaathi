@@ -253,7 +253,7 @@ export function VoiceTranscriptionPanel({
           leftIcon={<Mic className="h-4 w-4 shrink-0" aria-hidden="true" />}
           onClick={onTranscribe}
           disabled={!file || !consent || analysisSubmitting}
-          className="max-lg:min-h-11"
+          className="max-lg:min-h-11 max-sm:h-auto max-sm:max-w-full max-sm:whitespace-normal max-sm:py-2.5 max-sm:text-center"
         >
           {copy.transcribingLabel}
         </Button>

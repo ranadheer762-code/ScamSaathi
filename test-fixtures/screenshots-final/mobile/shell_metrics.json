@@ -1,0 +1,108 @@
+{
+  "header": {
+    "x": 0,
+    "r": 390,
+    "w": 390,
+    "h": 56,
+    "display": "flex",
+    "vis": "visible",
+    "overflow": "visible"
+  },
+  "headerScroll": {
+    "sw": 390,
+    "cw": 390
+  },
+  "sidebar": {
+    "rect": {
+      "x": -280,
+      "r": 0,
+      "w": 280,
+      "h": 844,
+      "display": "flex",
+      "vis": "hidden",
+      "overflow": "auto"
+    },
+    "ariaHidden": "true",
+    "inert": true,
+    "transform": "matrix(1, 0, 0, 1, -280, 0)"
+  },
+  "search": {
+    "x": 0,
+    "r": 0,
+    "w": 0,
+    "h": 0,
+    "display": "inline-block",
+    "vis": "visible",
+    "overflow": "clip",
+    "value": ""
+  },
+  "searchWrapper": {
+    "x": 0,
+    "r": 0,
+    "w": 0,
+    "h": 0,
+    "display": "none",
+    "vis": "visible",
+    "overflow": "visible"
+  },
+  "menuBtn": {
+    "x": 12,
+    "r": 56,
+    "w": 44,
+    "h": 44,
+    "display": "flex",
+    "vis": "visible",
+    "overflow": "visible"
+  },
+  "newInv": {
+    "x": 230,
+    "r": 274,
+    "w": 44,
+    "h": 44,
+    "display": "flex",
+    "vis": "visible",
+    "overflow": "visible",
+    "text": ""
+  },
+  "signOut": {
+    "x": 0,
+    "r": 0,
+    "w": 0,
+    "h": 0,
+    "display": "none",
+    "vis": "visible",
+    "overflow": "visible",
+    "text": "Sign out"
+  },
+  "bell": {
+    "x": 282,
+    "r": 326,
+    "w": 44,
+    "h": 44,
+    "display": "flex",
+    "vis": "visible",
+    "overflow": "visible"
+  },
+  "profile": {
+    "x": 334,
+    "r": 378,
+    "w": 44,
+    "h": 44,
+    "display": "flex",
+    "vis": "visible",
+    "overflow": "visible"
+  },
+  "mainPad": {
+    "left": "24px",
+    "top": "24px",
+    "rect": {
+      "x": 0,
+      "r": 390,
+      "w": 390,
+      "h": 2538,
+      "display": "flex",
+      "vis": "visible",
+      "overflow": "visible"
+    }
+  }
+}

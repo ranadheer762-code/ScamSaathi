@@ -12,7 +12,7 @@ import {
 import { setInvestigationDraft } from '@/lib/investigationSession';
 
 const chipClass =
-  'rounded-sm font-mono text-mono-sm text-on-surface underline decoration-outline underline-offset-2 transition-colors duration-state-change hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary max-sm:inline-flex max-sm:min-h-11 max-sm:items-center max-sm:px-1';
+  'inline-flex items-center gap-gutter-xs rounded border border-outline bg-surface px-gutter-md py-gutter-xs font-mono text-mono-sm text-on-surface transition-colors duration-state-change hover:bg-surface-elevated hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary max-sm:min-h-11';
 
 /**
  * Overview quick-action panel, labelled "Investigate an Artifact" in the approved Stitch
@@ -77,10 +77,10 @@ export function QuickActions() {
   return (
     <section
       aria-labelledby="quick-investigate-heading"
-      className="flex flex-col gap-gutter-lg rounded-md border border-outline bg-surface p-gutter-xl"
+      className="flex min-w-0 flex-col gap-gutter-lg rounded-lg border border-outline bg-surface-card p-gutter-lg"
     >
-      <div className="flex flex-col justify-between gap-gutter-md md:flex-row md:items-center">
-        <div className="flex flex-col gap-gutter-xs">
+      <div className="flex flex-col justify-between gap-gutter-md sm:flex-row sm:items-end">
+        <div className="flex min-w-0 flex-col gap-gutter-xs">
           <h2
             id="quick-investigate-heading"
             className="font-headline text-headline-md text-on-surface"
@@ -124,13 +124,13 @@ export function QuickActions() {
           />
 
           <div className="flex flex-wrap items-center gap-gutter-sm">
-            <span className="font-label text-label-md text-on-surface-variant">
+            <span className="font-label text-label-sm text-on-surface-variant">
               {artifactPanelCopy.sampleIntro}
             </span>
             {artifactSamples.map((sample, index) => (
               <Fragment key={sample.id}>
                 {index > 0 ? (
-                  <span aria-hidden="true" className="text-outline max-sm:hidden">
+                  <span aria-hidden="true" className="text-outline-subtle max-sm:hidden">
                     ·
                   </span>
                 ) : null}
@@ -152,7 +152,7 @@ export function QuickActions() {
           </Button>
           <Button
             type="button"
-            variant="secondary"
+            variant="outline"
             size="xl"
             onClick={() => navigate(overviewRoutes.communityReports)}
             className="max-sm:min-h-11"

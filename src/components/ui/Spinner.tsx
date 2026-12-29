@@ -5,7 +5,6 @@ export type SpinnerSize = 'sm' | 'md' | 'lg';
 
 export interface SpinnerProps {
   size?: SpinnerSize;
-  /** When provided, the spinner is announced as a status with this label. */
   label?: string;
   className?: string;
 }

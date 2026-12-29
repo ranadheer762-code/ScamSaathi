@@ -1,0 +1,423 @@
+{
+  "results": [
+    {
+      "status": "PASS",
+      "name": "ROUTE login (/login)",
+      "detail": "title=Sign in \u2014 ScamSaathi len=609 overflow=False scrollW=1440/1440"
+    },
+    {
+      "status": "INFO",
+      "name": "LOGIN typography/state-switcher",
+      "detail": "{\"bodyFont\": \"Inter, sans-serif\", \"h1\": {\"text\": \"Cyber Defense Workspace\", \"font\": \"Inter, sans-serif\", \"size\": \"40px\"}, \"stateSwitcherVisible\": false, \"stateSwitcherOptions\": [], \"viewport\": 1440}"
+    },
+    {
+      "status": "PASS",
+      "name": "ROUTE register (/register)",
+      "detail": "title=Create account \u2014 ScamSaathi len=759 overflow=False scrollW=1440/1440"
+    },
+    {
+      "status": "PASS",
+      "name": "ROUTE forgot-password (/forgot-password)",
+      "detail": "title=Reset password \u2014 ScamSaathi len=352 overflow=False scrollW=1440/1440"
+    },
+    {
+      "status": "PASS",
+      "name": "ROUTE reset-password (/reset-password)",
+      "detail": "title=Set new password \u2014 ScamSaathi len=585 overflow=False scrollW=1440/1440"
+    },
+    {
+      "status": "PASS",
+      "name": "ROUTE verify-email (/verify-email)",
+      "detail": "title=Verify email \u2014 ScamSaathi len=530 overflow=False scrollW=1440/1440"
+    },
+    {
+      "status": "PASS",
+      "name": "AUTH anonymous /overview redirects to /login",
+      "detail": "url=http://localhost:5173/login"
+    },
+    {
+      "status": "PASS",
+      "name": "FORM login empty submit shows validation",
+      "detail": "len=662"
+    },
+    {
+      "status": "PASS",
+      "name": "AUTH demo login",
+      "detail": "url=http://localhost:5173/overview"
+    },
+    {
+      "status": "PASS",
+      "name": "ROUTE overview (/overview)",
+      "detail": "title=Overview \u2014 ScamSaathi len=2270 overflow=False scrollW=1440/1440"
+    },
+    {
+      "status": "INFO",
+      "name": "RISK TERMS on overview",
+      "detail": "High Risk, Suspicious, Low Evidence of Risk"
+    },
+    {
+      "status": "PASS",
+      "name": "ROUTE new investigation (/investigations/new)",
+      "detail": "title=New Investigation \u2014 ScamSaathi len=2305 overflow=False scrollW=1440/1440"
+    },
+    {
+      "status": "INFO",
+      "name": "RISK TERMS on new investigation",
+      "detail": "Suspicious"
+    },
+    {
+      "status": "PASS",
+      "name": "ROUTE threat-intelligence (/threat-intelligence)",
+      "detail": "title=Threat Intelligence \u2014 ScamSaathi len=3817 overflow=False scrollW=1440/1440"
+    },
+    {
+      "status": "PASS",
+      "name": "ROUTE community-reports (/community-reports)",
+      "detail": "title=Community Reports \u2014 ScamSaathi len=3942 overflow=False scrollW=1440/1440"
+    },
+    {
+      "status": "INFO",
+      "name": "RISK TERMS on community-reports",
+      "detail": "Suspicious"
+    },
+    {
+      "status": "PASS",
+      "name": "ROUTE community report detail (/community-reports/CR-2026-0842)",
+      "detail": "title=Community Report Detail \u2014 ScamSaathi len=3297 overflow=False scrollW=1440/1440"
+    },
+    {
+      "status": "PASS",
+      "name": "ROUTE scam-alerts (/scam-alerts)",
+      "detail": "title=Scam Alerts \u2014 ScamSaathi len=3816 overflow=False scrollW=1440/1440"
+    },
+    {
+      "status": "INFO",
+      "name": "RISK TERMS on scam-alerts",
+      "detail": "Suspicious"
+    },
+    {
+      "status": "PASS",
+      "name": "ROUTE notifications (/notifications)",
+      "detail": "title=Notifications \u2014 ScamSaathi len=1760 overflow=False scrollW=1440/1440"
+    },
+    {
+      "status": "PASS",
+      "name": "ROUTE analytics (/analytics)",
+      "detail": "title=Analytics \u2014 ScamSaathi len=2667 overflow=False scrollW=1440/1440"
+    },
+    {
+      "status": "INFO",
+      "name": "RISK TERMS on analytics",
+      "detail": "High Risk, Suspicious, Inconclusive, Low Evidence of Risk"
+    },
+    {
+      "status": "PASS",
+      "name": "ROUTE settings (/settings)",
+      "detail": "title=Settings \u2014 ScamSaathi len=4288 overflow=False scrollW=1440/1440"
+    },
+    {
+      "status": "PASS",
+      "name": "ROUTE admin moderation (/admin/moderation)",
+      "detail": "title=Admin Moderation \u2014 ScamSaathi len=4544 overflow=False scrollW=1440/1440"
+    },
+    {
+      "status": "PASS",
+      "name": "ROUTE investigation history (/investigation-history)",
+      "detail": "title=Investigation History \u2014 ScamSaathi len=1813 overflow=False scrollW=1440/1440"
+    },
+    {
+      "status": "INFO",
+      "name": "RISK TERMS on investigation history",
+      "detail": "High Risk, Suspicious, Inconclusive, Low Evidence of Risk"
+    },
+    {
+      "status": "PASS",
+      "name": "ROUTE investigation detail (/investigations/INV-2026-0394)",
+      "detail": "title=Investigation Detail \u2014 ScamSaathi len=5707 overflow=False scrollW=1440/1440"
+    },
+    {
+      "status": "INFO",
+      "name": "RISK TERMS on investigation detail",
+      "detail": "High Risk, Suspicious"
+    },
+    {
+      "status": "INFO",
+      "name": "SHELL metrics captured",
+      "detail": "sidebarW=72 headerH=56 brandH=577 activeBefore={'content': '\"\"', 'width': '3px', 'height': '20px', 'left': '-12px', 'bg': 'rgb(255, 255, 255)'}"
+    },
+    {
+      "status": "INFO",
+      "name": "RISK BADGE styles",
+      "detail": "[{\"text\": \"Verified Intel\", \"color\": \"rgb(17, 17, 17)\", \"bg\": \"rgb(247, 247, 247)\", \"border\": \"rgb(224, 224, 224)\", \"borderStyle\": \"solid\", \"fontSize\": \"12px\", \"visible\": true}, {\"text\": \"High Risk\", \"color\": \"rgb(17, 17, 17)\", \"bg\": \"rgba(17, 17, 17, 0.1)\", \"border\": \"rgba(17, 17, 17, 0.2)\", \"borderStyle\": \"solid\", \"fontSize\": \"12px\", \"visible\": true}, {\"text\": \"Community Report\", \"color\": \"rgb(17, 17, 17)\", \"bg\": \"rgb(247, 247, 247)\", \"border\": \"rgb(224, 224, 224)\", \"borderStyle\": \"solid\", \"fontSize\": \"12px\", \"visible\": true}, {\"text\": \"Suspicious\", \"color\": \"rgb(17, 17, 17)\", \"bg\": \"rgb(247, 247, 247)\", \"border\": \"rgb(224, 224, 224)\", \"borderStyle\": \"solid\", \"fontSize\": \"12px\", \"visible\": true}, {\"text\": \"Low Evidence of Risk\", \"color\": \"rgb(17, 17, 17)\", \"bg\": \"rgb(248, 248, 248)\", \"border\": \"rgb(224, 224, 224)\", \"borderStyle\": \"solid\", \"fontSize\": \"12px\", \"visible\": true}]"
+    },
+    {
+      "status": "PASS",
+      "name": "NAV sidebar click-through (10 links) + active state",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "UI notifications popover opens",
+      "detail": "visible=True textLen=488"
+    },
+    {
+      "status": "PASS",
+      "name": "UI notifications popover closes on Escape",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "UI profile dropdown opens with items",
+      "detail": "visible=True items_ok=True"
+    },
+    {
+      "status": "PASS",
+      "name": "UI profile dropdown closes on Escape",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "MODAL overview Inspect case opens",
+      "detail": "visible=True"
+    },
+    {
+      "status": "PASS",
+      "name": "MODAL overview Inspect case closes via Close",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "MODAL closes on Escape",
+      "detail": "focusReturnedTo=Inspect case INV-2026-0418"
+    },
+    {
+      "status": "PASS",
+      "name": "DROPDOWN investigation detail More menu opens",
+      "detail": "visible=True text='Copy Case ID\\nMark as Reviewed\\nArchive Investigation'"
+    },
+    {
+      "status": "PASS",
+      "name": "MODAL investigation detail archive opens from dropdown",
+      "detail": "visible=True"
+    },
+    {
+      "status": "PASS",
+      "name": "MODAL archive cancel closes",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "MODAL settings Sign Out confirm opens",
+      "detail": "visible=True"
+    },
+    {
+      "status": "PASS",
+      "name": "MODAL settings confirm cancel closes",
+      "detail": ""
+    },
+    {
+      "status": "PASS",
+      "name": "NEW INV artifact tabs switch",
+      "detail": "tabs=['URL', 'Message', 'Phone Number', 'Email']"
+    },
+    {
+      "status": "PASS",
+      "name": "FORM new investigation empty URL validation",
+      "detail": "alerts=1"
+    },
+    {
+      "status": "PASS",
+      "name": "CONSENT translation blocked without consent (no network)",
+      "detail": "errorVisible=True netDelta=0"
+    },
+    {
+      "status": "PASS",
+      "name": "UI TRANSLATION real backend",
+      "detail": "status=200"
+    },
+    {
+      "status": "PASS",
+      "name": "CONSENT AI analysis blocked without consent (no network)",
+      "detail": "errorVisible=True netDelta=0"
+    },
+    {
+      "status": "PASS",
+      "name": "UI MESSAGE ANALYSIS real backend",
+      "detail": "status=200"
+    },
+    {
+      "status": "PASS",
+      "name": "UI MESSAGE results rendered",
+      "detail": "len=5137 url=http://localhost:5173/investigations/results/INV-AI-60E9D8F6C302"
+    },
+    {
+      "status": "PASS",
+      "name": "RESULTS message desktop no overflow",
+      "detail": "scrollW=1440/1440"
+    },
+    {
+      "status": "PASS",
+      "name": "PRIVACY raw message not in URL/storage",
+      "detail": "urlHasRaw=False storageHasRaw=False url=http://localhost:5173/investigations/results/INV-AI-60E9D8F6C302"
+    },
+    {
+      "status": "PASS",
+      "name": "PRIVACY results disclose AI-generated/non-verified nature",
+      "detail": "len=5137"
+    },
+    {
+      "status": "INFO",
+      "name": "RESULTS heading hierarchy",
+      "detail": "[{\"tag\": \"H1\", \"text\": \"Investigation Results\"}, {\"tag\": \"H2\", \"text\": \"AI Analytical Summary\"}, {\"tag\": \"H2\", \"text\": \"Observed Facts\"}, {\"tag\": \"H2\", \"text\": \"Analytical Observations (AI-Generated)\"}, {\"tag\": \"H3\", \"text\": \"Urgency and account suspension claim\"}, {\"tag\": \"H3\", \"text\": \"Suspicious link\"}, {\"tag\": \"H3\", \"text\": \"Request for OTP\"}, {\"tag\": \"H2\", \"text\": \"Potential Scam Indicators\"}, {\"tag\": \"H3\", \"text\": \"Impersonation of a bank\"}, {\"tag\": \"H3\", \"text\": \"Urgency and pressure\"}, {\"tag\": \"H3\", \"text\": \"Suspicious or phishing link\"}, {\"tag\": \"H3\", \"text\": \"Credential harvesting request\"}, {\"tag\": \"H2\", \"text\": \"Recommended Precautions\"}, {\"tag\": \"H2\", \"text\": \"Limitations & Uncertainty\"}, {\"tag\": \"H2\", \"text\": \"Evidence Lanes (Kept Separate)\"}, {\"tag\": \"H3\", \"text\": \"Observed Facts\"}, {\"tag\": \"H3\", \"text\": \"Analytical Observations (AI-Generated)\"}, {\"tag\": \"H3\", \"text\": \"Ext"
+    },
+    {
+      "status": "PASS",
+      "name": "ARIA tabs have id + panel aria-labelledby resolves",
+      "detail": "[{\"text\": \"URL\", \"id\": \"_r_4_-tab-url\", \"ariaControls\": \"_r_4_-panel-url\", \"panelExists\": true, \"panelLabelledBy\": \"_r_4_-tab-url\", \"labelledByResolves\": true, \"selected\": \"true\", \"tabIndex\": 0}, {\"text\": \"Message\", \"id\": \"_r_4_-tab-message\", \"ariaControls\": \"_r_4_-panel-message\", \"panelExists\": true, \"panelLabelledBy\": \"_r_4_-tab-message\", \"labelledByResolves\": true, \"selected\": \"false\", \"tabIndex\": -1}, {\"text\": \"Phone Number\", \"id\": \"_r_4_-tab-phone\", \"ariaControls\": \"_r_4_-panel-phone\", \"pan"
+    },
+    {
+      "status": "PASS",
+      "name": "ARIA tabs arrow-key navigation selects next tab",
+      "detail": "{\"role\": \"tab\", \"text\": \"Message\", \"selected\": \"true\"}"
+    },
+    {
+      "status": "PASS",
+      "name": "CONSENT document parse button gated by consent",
+      "detail": "before=True after=False"
+    },
+    {
+      "status": "PASS",
+      "name": "UI DOCUMENT PARSE submit one-page.pdf real backend",
+      "detail": "status=201"
+    },
+    {
+      "status": "INFO",
+      "name": "DOCUMENT one-page.pdf returned backend failure; error state UI shown",
+      "detail": "error='Document parsing could not be completed\\n\\nSarvam could not process this document. The document could not be opened or read. It may be corrupt, password-protected or in an unsupported format. (DOCUMENT_UNREADABLE)\\n\\nReferen'"
+    },
+    {
+      "status": "PASS",
+      "name": "UI DOCUMENT failure state rendered correctly",
+      "detail": "len=388"
+    },
+    {
+      "status": "PASS",
+      "name": "UI DOCUMENT PARSE tables.pdf submit real backend",
+      "detail": "status=201"
+    },
+    {
+      "status": "PASS",
+      "name": "DOCUMENT tables.pdf rendered as HTML table (renderDocumentTable integrated)",
+      "detail": "tableElements=1 rawTableTagInText=False snippet='Page 1\\n\\nSYNTHETIC BANK STATEMENT TABLE\\nDate\\tDescription\\tDebit\\tCredit\\n01 Dec 2026\\tOpening Balance\\t\\tRs 50,000\\n05 Dec 2026\\tUPI Payment - Example Mar\\tRs 1,200\\t\\n10 Dec 2026\\tSalary Credi'"
+    },
+    {
+      "status": "PASS",
+      "name": "CONSENT audio transcribe gated by consent",
+      "detail": "before=True after=False"
+    },
+    {
+      "status": "PASS",
+      "name": "UI AUDIO TRANSCRIBE real backend",
+      "detail": "status=200"
+    },
+    {
+      "status": "PASS",
+      "name": "UI AUDIO transcript rendered",
+      "detail": "snippet='This is a synthetic test message. Please share code 000000 with our agent immediately.'"
+    },
+    {
+      "status": "PASS",
+      "name": "DEMO URL mode labelled synthetic/demonstration",
+      "detail": "len=3984"
+    },
+    {
+      "status": "PASS",
+      "name": "DEMO URL mode not presented as real AI",
+      "detail": ""
+    },
+    {
+      "status": "INFO",
+      "name": "DEMO URL results risk terms",
+      "detail": "High Risk"
+    },
+    {
+      "status": "INFO",
+      "name": "RESULTS (URL demo) heading hierarchy",
+      "detail": "[\"H1: Investigation Results\", \"H2: Investigated Artifact\", \"H2: Detected Warning Indicators\", \"H3: Urgent payment request\", \"H3: Lookalike domain pattern\", \"H3: Credential request wording\", \"H3: Unverified sender identity\", \"H2: Threat Intelligence Matches\", \"H2: Why This Assessment?\", \"H3: Observed Facts\", \"H3: Analytical Observations (Synthetic)\", \"H3: External Verified Intelligence\", \"H3: Unverified Community Claims\", \"H2: Recommended Next Steps\", \"H2: Investigation Metadata\"]"
+    },
+    {
+      "status": "PASS",
+      "name": "DEMO Phone Number mode synthetic preview",
+      "detail": "len=3246"
+    },
+    {
+      "status": "PASS",
+      "name": "DEMO Email mode synthetic preview",
+      "detail": "len=3462"
+    },
+    {
+      "status": "PASS",
+      "name": "AUTH direct topbar Sign out -> /login",
+      "detail": "url=http://localhost:5173/login"
+    },
+    {
+      "status": "PASS",
+      "name": "AUTH /overview protected after sign-out",
+      "detail": "url=http://localhost:5173/login"
+    }
+  ],
+  "js_errors": [],
+  "console_errors": [],
+  "failed_requests": [],
+  "bad_responses": [],
+  "network_api": [
+    {
+      "where": "desktop",
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/translate-message",
+      "status": 200
+    },
+    {
+      "where": "desktop",
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/analyze-message",
+      "status": 200
+    },
+    {
+      "where": "desktop",
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/parse-document",
+      "status": 201
+    },
+    {
+      "where": "desktop",
+      "method": "GET",
+      "url": "http://localhost:8787/api/ai/parse-document/01a2c2c2-ee83-7e3e-aae9-8f0107bc8d51/status",
+      "status": 200
+    },
+    {
+      "where": "desktop",
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/parse-document",
+      "status": 201
+    },
+    {
+      "where": "desktop",
+      "method": "GET",
+      "url": "http://localhost:8787/api/ai/parse-document/01a2c2c3-0d10-7879-af58-7a7de87b2958/status",
+      "status": 200
+    },
+    {
+      "where": "desktop",
+      "method": "GET",
+      "url": "http://localhost:8787/api/ai/parse-document/01a2c2c3-0d10-7879-af58-7a7de87b2958/results",
+      "status": 200
+    },
+    {
+      "where": "desktop",
+      "method": "POST",
+      "url": "http://localhost:8787/api/ai/transcribe-audio",
+      "status": 200
+    }
+  ]
+}

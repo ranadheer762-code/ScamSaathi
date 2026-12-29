@@ -26,11 +26,9 @@ export interface DataTableProps<T> {
   emptyState?: ReactNode;
   ariaLabel?: string;
   caption?: string;
-  /** "bordered" matches the rounded, header-filled Stitch tables. "standard" uses top/bottom rules. */
   variant?: 'standard' | 'bordered';
   onRowClick?: (row: T, index: number) => void;
   rowClassName?: (row: T, index: number) => string | undefined;
-  /** When provided, rows render as cards below 640px. */
   mobileCard?: (row: T, index: number) => ReactNode;
   className?: string;
 }
@@ -59,7 +57,7 @@ export function DataTable<T>({
 }: DataTableProps<T>) {
   const isBordered = variant === 'bordered';
   const wrapperClass = isBordered
-    ? 'overflow-x-auto rounded-md border border-outline bg-surface'
+    ? 'overflow-x-auto rounded-lg border border-outline bg-surface-card'
     : 'w-full overflow-x-auto border-y border-outline';
   const headRowClass = isBordered
     ? 'border-b border-edge bg-surface-elevated'
@@ -112,7 +110,7 @@ export function DataTable<T>({
             </tr>
           </thead>
           <tbody
-            className={cn('divide-y divide-outline-subtle', isBordered && 'bg-surface')}
+            className={cn('divide-y divide-outline-subtle', isBordered && 'bg-surface-card')}
             aria-busy={loading || undefined}
           >
             {loading
@@ -165,7 +163,7 @@ export function DataTable<T>({
         loading ? (
           <div className="flex flex-col gap-gutter-md sm:hidden" aria-hidden="true">
             {Array.from({ length: loadingRows }).map((_, index) => (
-              <div key={index} className="flex flex-col gap-2 rounded-md border border-outline p-4">
+              <div key={index} className="flex flex-col gap-2 rounded-lg border border-outline p-4">
                 <Skeleton className="h-3 w-24" />
                 <Skeleton className="h-4 w-3/4" />
                 <Skeleton className="h-3 w-1/2" />

@@ -7,7 +7,6 @@ export interface TabItem {
   label: ReactNode;
   icon?: LucideIcon;
   disabled?: boolean;
-  /** When provided, Tabs renders an accessible tab panel for this item. */
   content?: ReactNode;
 }
 
@@ -24,20 +23,20 @@ export interface TabsProps {
 }
 
 const base =
-  'whitespace-nowrap rounded font-label transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:opacity-40 max-sm:min-h-11';
+  'whitespace-nowrap rounded font-label transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-0 disabled:cursor-not-allowed disabled:opacity-50';
 
 const variants = {
   segmented: {
-    active: 'border border-primary bg-primary text-on-primary',
+    active: 'border-transparent bg-primary text-on-primary shadow-sm',
     inactive:
-      'border border-outline bg-surface-elevated text-on-surface-variant hover:bg-surface hover:text-on-surface',
+      'border border-outline bg-transparent text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface',
     size: 'inline-flex h-10 items-center justify-center gap-gutter-sm px-gutter-md text-label-md',
     list: 'flex flex-wrap items-center gap-gutter-sm',
   },
   pills: {
-    active: 'border border-primary bg-primary text-on-primary',
+    active: 'border-transparent bg-primary text-on-primary shadow-sm',
     inactive:
-      'border border-outline bg-surface text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface',
+      'border border-outline-strong bg-transparent text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface',
     size: 'inline-flex items-center justify-center px-3 py-1.5 text-label-sm',
     list: 'flex flex-wrap items-center gap-1.5',
   },

@@ -6,9 +6,7 @@ export interface PageHeaderProps {
   title: ReactNode;
   description?: ReactNode;
   breadcrumbs?: BreadcrumbItem[];
-  /** Badges or chips shown next to the title. */
   meta?: ReactNode;
-  /** Small label above the title. */
   eyebrow?: ReactNode;
   actions?: ReactNode;
   bordered?: boolean;
@@ -29,7 +27,7 @@ export function PageHeader({
     <header
       className={cn(
         'flex flex-col gap-gutter-md',
-        bordered && 'border-b border-outline-subtle pb-gutter-lg',
+        bordered && 'border-b border-edge pb-gutter-lg',
         className,
       )}
     >
@@ -38,7 +36,7 @@ export function PageHeader({
       <div className="flex flex-col justify-between gap-gutter-md sm:flex-row sm:items-end">
         <div className="flex min-w-0 flex-col gap-gutter-xs">
           {eyebrow ? (
-            <span className="font-label text-label-sm text-on-surface-variant">
+            <span className="font-label text-label-sm tracking-wider text-on-surface-variant">
               {eyebrow}
             </span>
           ) : null}

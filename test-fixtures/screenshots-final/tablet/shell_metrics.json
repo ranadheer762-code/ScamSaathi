@@ -1,0 +1,108 @@
+{
+  "header": {
+    "x": 0,
+    "r": 768,
+    "w": 768,
+    "h": 56,
+    "display": "flex",
+    "vis": "visible",
+    "overflow": "visible"
+  },
+  "headerScroll": {
+    "sw": 768,
+    "cw": 768
+  },
+  "sidebar": {
+    "rect": {
+      "x": -280,
+      "r": 0,
+      "w": 280,
+      "h": 1024,
+      "display": "flex",
+      "vis": "hidden",
+      "overflow": "auto"
+    },
+    "ariaHidden": "true",
+    "inert": true,
+    "transform": "matrix(1, 0, 0, 1, -280, 0)"
+  },
+  "search": {
+    "x": 80,
+    "r": 299,
+    "w": 219,
+    "h": 32,
+    "display": "block",
+    "vis": "visible",
+    "overflow": "clip",
+    "value": ""
+  },
+  "searchWrapper": {
+    "x": 80,
+    "r": 299,
+    "w": 219,
+    "h": 32,
+    "display": "flex",
+    "vis": "visible",
+    "overflow": "visible"
+  },
+  "menuBtn": {
+    "x": 24,
+    "r": 68,
+    "w": 44,
+    "h": 44,
+    "display": "flex",
+    "vis": "visible",
+    "overflow": "visible"
+  },
+  "newInv": {
+    "x": 315,
+    "r": 477,
+    "w": 163,
+    "h": 44,
+    "display": "flex",
+    "vis": "visible",
+    "overflow": "visible",
+    "text": "New Investigation"
+  },
+  "signOut": {
+    "x": 0,
+    "r": 0,
+    "w": 0,
+    "h": 0,
+    "display": "none",
+    "vis": "visible",
+    "overflow": "visible",
+    "text": "Sign out"
+  },
+  "bell": {
+    "x": 489,
+    "r": 533,
+    "w": 44,
+    "h": 44,
+    "display": "flex",
+    "vis": "visible",
+    "overflow": "visible"
+  },
+  "profile": {
+    "x": 545,
+    "r": 744,
+    "w": 199,
+    "h": 44,
+    "display": "flex",
+    "vis": "visible",
+    "overflow": "visible"
+  },
+  "mainPad": {
+    "left": "24px",
+    "top": "24px",
+    "rect": {
+      "x": 0,
+      "r": 768,
+      "w": 768,
+      "h": 1476,
+      "display": "flex",
+      "vis": "visible",
+      "overflow": "visible"
+    }
+  }
+}

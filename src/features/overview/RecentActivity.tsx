@@ -10,7 +10,7 @@ export function RecentActivity() {
   return (
     <section
       aria-labelledby="recent-notifications-heading"
-      className="flex min-w-0 flex-col gap-gutter-md rounded-md border border-outline bg-surface p-4 sm:p-5"
+      className="flex min-w-0 flex-col gap-gutter-md rounded-lg border border-outline bg-surface-card p-4 sm:p-5"
     >
       <div className="flex items-end justify-between gap-gutter-md">
         <div className="flex min-w-0 flex-col gap-gutter-xs">
@@ -26,7 +26,7 @@ export function RecentActivity() {
         </div>
         <Link
           to={overviewRoutes.notifications}
-          className="shrink-0 whitespace-nowrap rounded-sm font-label text-label-lg text-on-surface hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"
+          className="shrink-0 whitespace-nowrap rounded-sm font-label text-label-lg text-on-surface hover:underline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"
         >
           View all
         </Link>
@@ -43,8 +43,8 @@ export function RecentActivity() {
                 aria-hidden="true"
                 className={
                   item.unread
-                    ? 'mt-1.5 h-2 w-2 shrink-0 rounded-full bg-primary'
-                    : 'mt-1.5 h-2 w-2 shrink-0 rounded-full border border-outline'
+                    ? 'mt-1 h-2 w-2 shrink-0 rounded-full bg-primary'
+                    : 'mt-1 h-2 w-2 shrink-0 rounded-full border border-outline-strong'
                 }
               />
               <div className="flex min-w-0 flex-col gap-0.5">

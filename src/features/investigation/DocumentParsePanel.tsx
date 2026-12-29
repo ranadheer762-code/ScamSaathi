@@ -7,6 +7,7 @@ import {
   Trash2,
 } from 'lucide-react';
 import { Button, Checkbox, useToast } from '@/components/ui';
+import { renderDocumentBlock } from '@/lib/renderDocumentTable';
 import {
   documentCopy,
   documentContentTypeLabel,
@@ -535,7 +536,7 @@ function DocumentResultDisplay(props: {
                       key={block.blockId}
                       className="mb-2 whitespace-pre-wrap break-words"
                     >
-                      {block.text ?? ''}
+                      {renderDocumentBlock(block.text ?? '')}
                     </div>
                   ))}
                 </div>
@@ -553,12 +554,12 @@ function DocumentResultDisplay(props: {
               Edit the text above, then confirm.
             </p>
           ) : (
-            <p
+            <div
               id="document-confirmed-text"
               className="whitespace-pre-wrap break-words font-body text-body-sm leading-relaxed text-on-surface [overflow-wrap:anywhere]"
             >
-              {editedText || allText}
-            </p>
+              {renderDocumentBlock(editedText || allText)}
+            </div>
           )}
         </div>
       </div>

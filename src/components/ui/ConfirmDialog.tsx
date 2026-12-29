@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
-import { TriangleAlert } from 'lucide-react';
-import { Button } from '@/components/ui/Button';
 import { Modal } from '@/components/ui/Modal';
+import { Button } from '@/components/ui/Button';
 
 export interface ConfirmDialogProps {
   open: boolean;
@@ -9,13 +8,9 @@ export interface ConfirmDialogProps {
   onConfirm: () => void;
   title: ReactNode;
   description?: ReactNode;
-  confirmLabel?: string;
-  cancelLabel?: string;
-  /** "destructive" adds the Stitch warning icon. Both variants stay monochrome. */
-  variant?: 'default' | 'destructive';
-  loading?: boolean;
-  closeOnBackdrop?: boolean;
-  children?: ReactNode;
+  confirmLabel: ReactNode;
+  cancelLabel: ReactNode;
+  variant?: 'default' | 'danger';
 }
 
 export function ConfirmDialog({
@@ -24,12 +19,9 @@ export function ConfirmDialog({
   onConfirm,
   title,
   description,
-  confirmLabel = 'Confirm',
-  cancelLabel = 'Cancel',
+  confirmLabel,
+  cancelLabel,
   variant = 'default',
-  loading = false,
-  closeOnBackdrop = true,
-  children,
 }: ConfirmDialogProps) {
   return (
     <Modal
@@ -37,34 +29,31 @@ export function ConfirmDialog({
       onClose={onClose}
       title={title}
       description={description}
-      icon={variant === 'destructive' ? TriangleAlert : undefined}
-      size="md"
-      closeOnBackdrop={closeOnBackdrop}
-      footer={
-        <>
-          <Button
-            variant="secondary"
-            size="md"
-            onClick={onClose}
-            disabled={loading}
-            autoFocus
-            className="max-lg:min-h-11"
-          >
-            {cancelLabel}
-          </Button>
-          <Button
-            variant="primary"
-            size="md"
-            onClick={onConfirm}
-            loading={loading}
-            className="max-lg:min-h-11"
-          >
-            {confirmLabel}
-          </Button>
-        </>
-      }
+      className="max-w-sm"
     >
-      {children}
+      <div className="flex flex-col gap-4">
+        {description && (
+          <p className="font-body text-body-sm text-on-surface-variant">{description}</p>
+        )}
+      </div>
+      <div className="flex justify-end gap-2.5">
+        <Button
+          variant="outline"
+          size="md"
+          onClick={onClose}
+          className="max-lg:min-h-11"
+        >
+          {cancelLabel}
+        </Button>
+        <Button
+          variant={variant === 'danger' ? 'danger' : 'primary'}
+          size="md"
+          onClick={onConfirm}
+          className="max-lg:min-h-11"
+        >
+          {confirmLabel}
+        </Button>
+      </div>
     </Modal>
   );
 }

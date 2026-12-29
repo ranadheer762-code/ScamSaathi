@@ -1,59 +1,35 @@
-import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import React, { type ReactNode } from 'react';
+import { ChevronRight } from 'lucide-react';
 
 export interface BreadcrumbItem {
   label: ReactNode;
   href?: string;
 }
 
-export interface BreadcrumbsProps {
-  items: BreadcrumbItem[];
-  ariaLabel?: string;
-  className?: string;
-}
-
-const linkClass =
-  'transition-colors duration-state-change hover:text-on-surface max-lg:inline-flex max-lg:min-h-11 max-lg:items-center';
-
-export function Breadcrumbs({ items, ariaLabel = 'Breadcrumb', className }: BreadcrumbsProps) {
-  if (items.length === 0) return null;
-
+export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   return (
-    <nav aria-label={ariaLabel} className={className}>
-      <ol className="flex flex-wrap items-center gap-1.5 font-label text-label-sm text-on-surface-variant">
-        {items.map((item, index) => {
-          const isCurrent = index === items.length - 1;
-          const isExternal = Boolean(item.href && /^https?:\/\//.test(item.href));
-
-          return (
-            <li key={index} className="inline-flex items-center gap-1.5">
-              {index > 0 ? (
-                <span aria-hidden="true" className="text-on-surface-variant">
-                  /
-                </span>
-              ) : null}
-
-              {isCurrent ? (
-                <span aria-current="page" className="font-medium text-on-surface">
-                  {item.label}
-                </span>
-              ) : item.href ? (
-                isExternal ? (
-                  <a href={item.href} className={linkClass}>
-                    {item.label}
-                  </a>
-                ) : (
-                  <Link to={item.href} className={linkClass}>
-                    {item.label}
-                  </Link>
-                )
-              ) : (
-                <span>{item.label}</span>
-              )}
-            </li>
-          );
-        })}
-      </ol>
+    <nav
+      className="flex flex-wrap items-center gap-gutter-xs font-label text-label-sm text-on-surface-variant"
+      aria-label="Breadcrumb"
+    >
+      {items.map((item, index) => {
+        const last = index === items.length - 1;
+        return (
+          <React.Fragment key={index}>
+            {item.href ? (
+              <a
+                href={item.href}
+                className="transition-colors duration-state-change hover:text-on-surface focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+              >
+                {item.label}
+              </a>
+            ) : (
+              <span className="text-on-surface">{item.label}</span>
+            )}
+            {!last && <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />}
+          </React.Fragment>
+        );
+      })}
     </nav>
   );
 }

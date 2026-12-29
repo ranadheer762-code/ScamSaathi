@@ -15,10 +15,8 @@ import { cn } from '@/lib/cn';
 export type ToastVariant = 'default' | 'error';
 
 export interface ToastOptions {
-  /** Auto-dismiss delay in milliseconds. Use 0 to keep the toast open. */
   duration?: number;
   variant?: ToastVariant;
-  /** Shows an optional close button. Defaults to false to match Stitch. */
   showCloseButton?: boolean;
 }
 
@@ -26,12 +24,10 @@ export interface ToastProps {
   message: ReactNode;
   variant?: ToastVariant;
   onDismiss?: () => void;
-  /** Shows an optional close button. Defaults to false to match Stitch. */
   showCloseButton?: boolean;
   className?: string;
 }
 
-/** Presentational toast styled from the Stitch toast banner. */
 export function Toast({
   message,
   variant = 'default',
@@ -43,14 +39,15 @@ export function Toast({
     <div
       role={variant === 'error' ? 'alert' : 'status'}
       className={cn(
-        'animate-popover pointer-events-auto flex max-w-sm items-center gap-gutter-sm rounded-md bg-primary px-gutter-lg py-gutter-md font-body text-body-sm text-on-primary shadow-sm max-sm:min-h-11',
+        'animate-popover pointer-events-auto flex max-w-sm items-center gap-gutter-sm rounded-lg border border-outline bg-surface-card px-gutter-lg py-gutter-md font-body text-body-sm text-on-surface shadow-lg',
+        variant === 'error' ? 'border-primary' : 'border-outline',
         className,
       )}
     >
       {variant === 'error' ? (
-        <CircleAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
+        <CircleAlert className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
       ) : (
-        <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
+        <Check className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
       )}
       <span className="min-w-0 flex-1 break-words">{message}</span>
       {showCloseButton && onDismiss ? (
@@ -58,7 +55,7 @@ export function Toast({
           type="button"
           aria-label="Dismiss notification"
           onClick={onDismiss}
-          className="-mr-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded text-on-primary/80 transition-colors duration-state-change hover:bg-primary-hover hover:text-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary max-sm:min-h-11 max-sm:min-w-11"
+          className="-mr-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded text-on-surface/80 transition-colors duration-state-change hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-primary max-sm:min-h-11 max-sm:min-w-11"
         >
           <X className="h-3.5 w-3.5" aria-hidden="true" />
         </button>
@@ -84,11 +81,10 @@ const ToastContext = createContext<ToastContextValue | null>(null);
 
 export interface ToastProviderProps {
   children: ReactNode;
-  /** Default auto-dismiss delay in milliseconds. */
   defaultDuration?: number;
 }
 
-export function ToastProvider({ children, defaultDuration = 3000 }: ToastProviderProps) {
+export function ToastProvider({ children, defaultDuration = 4000 }: ToastProviderProps) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const timers = useRef(new Map<number, number>());
   const counter = useRef(0);
@@ -135,7 +131,7 @@ export function ToastProvider({ children, defaultDuration = 3000 }: ToastProvide
     <ToastContext.Provider value={value}>
       {children}
       {createPortal(
-        <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex flex-col items-end gap-2 p-4 sm:inset-x-auto sm:bottom-5 sm:right-5 sm:p-0">
+        <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex flex-col items-end gap-2 p-4 sm:inset-x-auto sm:bottom-6 sm:right-6 sm:p-0">
           {toasts.map((item) => (
             <Toast
               key={item.id}

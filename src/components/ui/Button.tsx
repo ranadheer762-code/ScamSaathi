@@ -2,7 +2,7 @@ import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { LoaderCircle } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'outline';
+export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg' | 'xl';
 
 export interface ButtonStyleOptions {
@@ -23,26 +23,31 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const base =
-  'inline-flex items-center justify-center gap-gutter-sm whitespace-nowrap max-sm:whitespace-normal rounded font-label transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-40 max-sm:min-h-11';
+  'inline-flex items-center justify-center whitespace-nowrap rounded border font-label transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-0 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98]';
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'border border-primary bg-primary text-on-primary hover:border-primary-hover hover:bg-primary-hover',
-  secondary: 'border border-primary bg-surface text-on-surface hover:bg-surface-elevated',
+  primary: 'border-transparent bg-primary text-on-primary hover:bg-primary-hover hover:shadow-sm focus-visible:ring-primary/20',
+  secondary:
+    'border-outline bg-surface text-on-surface hover:bg-surface-elevated hover:border-outline-strong focus-visible:ring-outline/30',
   outline:
-    'border border-outline bg-transparent text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface',
+    'border border-outline-strong bg-transparent text-on-surface hover:bg-surface-elevated hover:border-outline focus-visible:ring-outline/30',
+  ghost:
+    'border-transparent bg-transparent text-on-surface-variant hover:bg-surface-elevated hover:text-on-surface focus-visible:ring-outline/30',
+  danger:
+    'border-transparent bg-critical text-on-critical hover:bg-critical hover:shadow-sm focus-visible:ring-critical/20',
 };
 
 const sizes: Record<ButtonSize, string> = {
   sm: 'h-8 px-3 text-label-sm',
   md: 'h-9 px-4 text-label-lg font-semibold',
-  lg: 'h-10 px-4 text-label-lg font-semibold',
-  xl: 'px-gutter-xl py-3 text-label-lg',
+  lg: 'h-10 px-5 text-label-lg font-semibold',
+  xl: 'px-gutter-xl py-3 text-label-lg font-semibold',
 };
 
 const spinnerSizes: Record<ButtonSize, string> = {
   sm: 'h-3.5 w-3.5',
   md: 'h-3.5 w-3.5',
-  lg: 'h-3.5 w-3.5',
+  lg: 'h-4 w-4',
   xl: 'h-4 w-4',
 };
 

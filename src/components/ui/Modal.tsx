@@ -11,7 +11,6 @@ export interface ModalProps {
   onClose: () => void;
   title?: ReactNode;
   description?: ReactNode;
-  /** Optional leading icon shown in a monochrome circle (Stitch confirmation modals). */
   icon?: LucideIcon;
   children?: ReactNode;
   footer?: ReactNode;
@@ -70,9 +69,6 @@ export function Modal({
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
   const wasOpenRef = useRef(false);
 
-  // Capture the trigger while the dialog opens. This must happen during render rather than in
-  // the passive effect below, because an `autoFocus` control inside the dialog (e.g. the
-  // ConfirmDialog Cancel button) already receives focus during commit.
   if (open && !wasOpenRef.current) {
     previouslyFocusedRef.current =
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -147,10 +143,8 @@ export function Modal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 flex overflow-y-auto bg-primary/30 p-4"
+      className="fixed inset-0 z-50 flex overflow-y-auto bg-primary/25 p-4"
       onMouseDown={(event) => {
-        // Close on click (not mousedown) so focus can return to the trigger after the
-        // backdrop press finishes instead of being cleared by the browser's default handling.
         backdropPressRef.current = closeOnBackdrop && event.target === event.currentTarget;
       }}
       onClick={(event) => {
@@ -169,7 +163,7 @@ export function Modal({
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
         className={cn(
-          'animate-popover relative m-auto flex max-h-[calc(100dvh-2rem)] w-full flex-col overflow-hidden rounded-md border border-outline bg-surface shadow-sm focus:outline-none',
+          'animate-popover relative m-auto flex max-h-[calc(100dvh-2rem)] w-full flex-col overflow-hidden rounded-lg border border-outline bg-surface-card shadow-lg focus:outline-none',
           sizeClasses[size],
           className,
         )}
@@ -178,7 +172,7 @@ export function Modal({
           <div className="flex items-start justify-between gap-3 border-b border-outline px-6 py-4">
             <div className="flex min-w-0 items-start gap-3">
               {Icon ? (
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-outline bg-surface-elevated text-on-surface">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-outline bg-surface-elevated text-on-surface">
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
               ) : null}

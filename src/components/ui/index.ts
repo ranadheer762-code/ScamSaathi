@@ -7,7 +7,7 @@ export {
   type ButtonVariant,
 } from '@/components/ui/Button';
 export { ButtonLink, type ButtonLinkProps } from '@/components/ui/ButtonLink';
-export { IconButton, type IconButtonProps, type IconButtonSize, type IconButtonVariant } from '@/components/ui/IconButton';
+export { IconButton, type IconButtonProps } from '@/components/ui/IconButton';
 export { Input, type InputProps } from '@/components/ui/Input';
 export { PasswordInput, type PasswordInputProps } from '@/components/ui/PasswordInput';
 export { Select, type SelectOption, type SelectProps } from '@/components/ui/Select';
@@ -22,7 +22,6 @@ export { Modal, type ModalProps, type ModalSize } from '@/components/ui/Modal';
 export { ConfirmDialog, type ConfirmDialogProps } from '@/components/ui/ConfirmDialog';
 export {
   DropdownMenu,
-  type DropdownMenuItem,
   type DropdownMenuProps,
 } from '@/components/ui/DropdownMenu';
 export {
@@ -35,7 +34,7 @@ export {
   type ToastVariant,
 } from '@/components/ui/Toast';
 export { Tabs, type TabItem, type TabsProps } from '@/components/ui/Tabs';
-export { Breadcrumbs, type BreadcrumbItem, type BreadcrumbsProps } from '@/components/ui/Breadcrumbs';
+export { Breadcrumbs, type BreadcrumbItem } from '@/components/ui/Breadcrumbs';
 export {
   DataTable,
   type DataTableAlign,

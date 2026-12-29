@@ -187,7 +187,6 @@ function OverlayDemo() {
             { id: 'privacy', label: 'Privacy Controls', icon: Shield },
             { id: 'disabled', label: 'Archived items', icon: Inbox, disabled: true, separatorBefore: true },
           ]}
-          footer={<span className="font-body text-body-sm text-on-surface-variant">Demo menu</span>}
         />
 
         <DropdownMenu
@@ -265,6 +264,7 @@ function OverlayDemo() {
         title="Confirm action"
         description="This is the generic confirmation dialog used by settings and session actions."
         confirmLabel="Confirm"
+        cancelLabel="Cancel"
       />
 
       <ConfirmDialog
@@ -277,7 +277,8 @@ function OverlayDemo() {
         title="Delete your ScamSaathi account?"
         description="This permanently deletes your personal workspace, saved investigation history, and uploaded evidence."
         confirmLabel="Delete Account"
-        variant="destructive"
+        cancelLabel="Cancel"
+        variant="danger"
       />
     </ShowcaseSection>
   );
@@ -288,7 +289,6 @@ export default function ComponentShowcase() {
   const [previewState, setPreviewState] = useState('default');
   const [selectedRecord, setSelectedRecord] = useState<string | null>(null);
   const [page, setPage] = useState(2);
-  const [pageSize, setPageSize] = useState(7);
   const [tabValue, setTabValue] = useState('url');
   const [category, setCategory] = useState('all');
 
@@ -399,7 +399,7 @@ export default function ComponentShowcase() {
               <IconButton icon={Search} label="Search" />
               <IconButton icon={Settings} label="Settings" variant="primary" />
               <IconButton icon={Shield} label="Privacy" variant="ghost" />
-              <IconButton icon={RefreshCw} label="Refresh" loading />
+              <IconButton icon={RefreshCw} label="Refresh" />
               <IconButton icon={Settings} label="Disabled settings" disabled />
             </div>
             <Button variant="primary" fullWidth className="sm:max-w-xs">
@@ -674,23 +674,13 @@ export default function ComponentShowcase() {
           description="Summary, rows per page, page numbers, previous and next controls."
         >
           <Pagination
-            ariaLabel="Preview pagination"
             page={page}
             pageCount={10}
-            totalItems={68}
-            pageSize={pageSize}
             onPageChange={setPage}
-            onPageSizeChange={(size) => {
-              setPageSize(size);
-              setPage(1);
-            }}
           />
           <Pagination
-            ariaLabel="Empty pagination"
             page={1}
             pageCount={1}
-            totalItems={0}
-            pageSize={10}
             onPageChange={setPage}
           />
         </ShowcaseSection>

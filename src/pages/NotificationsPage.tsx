@@ -38,7 +38,7 @@ function readFilters(searchParams: URLSearchParams): NotificationFiltersState {
  * restore the view.
  */
 export default function NotificationsPage() {
-  usePageTitle(`${notificationsCopy.title} — ScamSaathi`);
+  usePageTitle(notificationsCopy.title);
 
   const { toast } = useToast();
   const [searchParams, setSearchParams] = useSearchParams();

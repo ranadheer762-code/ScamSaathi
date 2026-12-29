@@ -8,9 +8,7 @@ export interface CheckboxProps extends NativeProps {
   label: ReactNode;
   description?: ReactNode;
   error?: string;
-  /** Boxed style matches the Stitch "Anonymous Submission" setting row. */
   variant?: 'inline' | 'boxed';
-  /** Top-aligns the box with multi-line labels (e.g. the registration terms row). */
   align?: 'center' | 'start';
   containerClassName?: string;
 }
@@ -49,8 +47,10 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
         className={cn(
           'flex cursor-pointer gap-2.5 font-body text-body-sm text-on-surface max-sm:min-h-11',
           topAligned ? 'items-start' : 'items-center',
-          variant === 'boxed' && 'w-full rounded border border-outline bg-surface-elevated p-3',
-          disabled && 'cursor-not-allowed opacity-60',
+          variant === 'boxed'
+            ? 'w-full rounded-lg border border-outline bg-surface-card p-3'
+            : '',
+          disabled && 'cursor-not-allowed opacity-50',
         )}
       >
         <input
@@ -61,7 +61,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
           aria-invalid={error ? true : undefined}
           aria-describedby={describedById}
           className={cn(
-            'h-4 w-4 shrink-0 rounded border-outline text-primary focus:ring-primary disabled:cursor-not-allowed',
+            'h-4 w-4 shrink-0 rounded border border-outline-strong text-primary focus:ring-primary disabled:cursor-not-allowed',
             topAligned && 'mt-0.5',
             className,
           )}

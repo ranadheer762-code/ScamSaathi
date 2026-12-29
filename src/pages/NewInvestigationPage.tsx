@@ -100,8 +100,8 @@ interface AiRequestErrorState {
  * consent; results are AI-generated observations, not verified intelligence or a final risk
  * classification. Translation is optional, requires its own consent, never replaces the
  * original message, and never runs automatically. Raw message/translation content is kept in
- * memory only and never written to URL params, React Router history state, localStorage, or
- * sessionStorage.
+ * this tab's React memory (and, when translated text is chosen for analysis, in the in-memory
+ * investigation session that supplies the results page).
  */
 export default function NewInvestigationPage() {
   usePageTitle(investigationCopy.page.title);
@@ -111,7 +111,6 @@ export default function NewInvestigationPage() {
   const { toast } = useToast();
   const demoRequest = useDemoRequest();
 
-  // Prefill arrives through in-memory handoff (Phase 19) with legacy route-state fallback.
   const [incoming] = useState(
     () => readInvestigationDraft() ?? parseIncomingInvestigationState(location.state),
   );
@@ -119,7 +118,7 @@ export default function NewInvestigationPage() {
   const [values, setValues] = useState<InvestigationFormValues>(() =>
     incoming ? valuesFromIncoming(incoming) : { ...emptyInvestigationValues },
   );
-  const [errors, setErrors] = useState<InvestigationErrors>({});
+  const [_errors, setErrors] = useState<InvestigationErrors>({});
   const [attachments, setAttachments] = useState<EvidenceAttachment[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [showDemoContext] = useState(Boolean(incoming?.syntheticDemo));
@@ -131,9 +130,6 @@ export default function NewInvestigationPage() {
   const abortRef = useRef<AbortController | null>(null);
   const mountedRef = useRef(true);
 
-  // Phase 20 optional translation state. Temporary translation data lives only in this tab's
-  // React memory (and, only when translated text is chosen for analysis, in the in-memory
-  // investigation session that supplies the results page).
   const [translationConsent, setTranslationConsent] = useState(false);
   const [translationConsentError, setTranslationConsentError] = useState<string | undefined>(
     undefined,
@@ -154,9 +150,6 @@ export default function NewInvestigationPage() {
   const valuesRef = useRef(values);
   valuesRef.current = values;
 
-  // Phase 21 optional transcription state. Temporary recording/transcript data lives only in
-  // this tab's React memory (and, when the confirmed transcript is chosen for analysis, in the
-  // in-memory investigation session that supplies the results page).
   const [audioFile, setAudioFile] = useState<File | null>(null);
   const [transcriptConsent, setTranscriptConsent] = useState(false);
   const [transcriptError, setTranscriptError] = useState<TranslationErrorState | null>(null);
@@ -175,9 +168,6 @@ export default function NewInvestigationPage() {
   const transcriptionAbortRef = useRef<AbortController | null>(null);
   const analysisAbortRef = useRef<AbortController | null>(null);
 
-  // Phase 22 optional document parsing state. Temporary document/extracted text lives only in
-  // this tab's React memory (and, when the confirmed text is chosen for analysis, in the
-  // in-memory investigation session that supplies the results page).
   const [documentFile, setDocumentFile] = useState<File | null>(null);
   const [documentConsent, setDocumentConsent] = useState(false);
   const [documentContentType, setDocumentContentType] = useState<'printed' | 'handwritten' | 'mixed'>(
@@ -230,7 +220,6 @@ export default function NewInvestigationPage() {
     isAiMessage && analysisInput === 'translated' && translationResult !== null;
   const translationLocked = translating || submitting;
 
-  // Clear prefilled draft immediately after it has been read into component state.
   useEffect(() => {
     clearInvestigationDraft();
   }, []);
@@ -309,13 +298,10 @@ export default function NewInvestigationPage() {
     setAiError(null);
   }
 
-  function handleFieldChange(field: InvestigationField, value: string) {
+  function _handleFieldChange(field: InvestigationField, value: string) {
     setValues((current) => ({ ...current, [field]: value }));
-    // Errors only describe the active mode; any edit clears them until the next submit.
     setErrors((current) => (Object.keys(current).length > 0 ? {} : current));
     if (mode === 'message' && field === 'message') {
-      // Editing the message requires fresh explicit consent for the updated content and
-      // invalidates any translation made from the previous wording.
       resetTranslationData();
       setAiConsent(false);
       setAiConsentError(undefined);
@@ -485,10 +471,6 @@ export default function NewInvestigationPage() {
     setDocumentError({ message: documentCopy.panel.genericError, retryable: true });
   }
 
-  /**
-   * Uploads the selected document (or resumes an unfinished job), waits for Sarvam to
-   * finish, and stores exactly what the backend returns. Nothing is substituted on failure.
-   */
   async function handleDocumentParse() {
     if (parsing || documentAnalyzing) return;
     if (!documentFile) return;
@@ -497,7 +479,6 @@ export default function NewInvestigationPage() {
       return;
     }
 
-    // After a timeout or transient error, check the same job again instead of paying for a new one.
     const resumeJobId =
       documentError?.retryable &&
       documentJobStatus !== 'failed' &&
@@ -607,7 +588,6 @@ export default function NewInvestigationPage() {
   }
 
   function handleDocumentRemove() {
-    // Allowed while a job is running: removing the document cancels tracking of it.
     if (documentAnalyzing) return;
     documentAbortRef.current?.abort();
     documentAbortRef.current = null;
@@ -782,7 +762,6 @@ export default function NewInvestigationPage() {
     if (submitting || translating) return;
     if (value === 'translated' && !translationResult) return;
     setAnalysisInput(value);
-    // Changing which text will be analyzed requires fresh explicit analysis consent.
     setAiConsent(false);
     setAiConsentError(undefined);
     setAiError(null);
@@ -806,7 +785,6 @@ export default function NewInvestigationPage() {
   }
 
   function handleAddFiles(files: File[]) {
-    // The first PDF or image goes to the real Document Parsing panel; the rest stay local.
     const document_ = documentFile ? undefined : files.find(isParsableDocument);
     if (document_) {
       handleDocumentFileChange(document_);
@@ -1029,8 +1007,6 @@ export default function NewInvestigationPage() {
       });
       abortRef.current = null;
       setSubmitting(false);
-      // No raw message or translation is placed in route state or URL parameters; only an
-      // opaque ID is routed. The results view reads the in-memory session entry.
       navigate(`${RESULTS_ROUTE_PREFIX}${encodeURIComponent(id)}`);
     } catch (error: unknown) {
       if (!mountedRef.current) return;
@@ -1054,7 +1030,6 @@ export default function NewInvestigationPage() {
     event.preventDefault();
     if (submitting || translating || parsing || documentAnalyzing) return;
 
-    // With a document attached and no typed message, the submit button works on the document.
     const messageEmpty = !values.message.trim();
     if (documentFile && !documentParsed && (mode !== 'message' || messageEmpty)) {
       setErrors({});
@@ -1144,7 +1119,6 @@ export default function NewInvestigationPage() {
         kind: 'demo',
         submission,
       });
-      // Submission content stays in memory only; no raw artifact is placed in history state.
       navigate(`${RESULTS_ROUTE_PREFIX}${encodeURIComponent(submission.investigationId)}`);
     });
   }
@@ -1153,22 +1127,28 @@ export default function NewInvestigationPage() {
     id: item.id,
     label: item.label,
     icon: modeIcons[item.id],
-    // Keep the active tab readable while loading, but block switching modes mid-submit.
     disabled: (submitting || translating || parsing) && item.id !== mode,
-    content: <ArtifactInput mode={item.id} values={values} errors={errors} onChange={handleFieldChange} />,
+    content: (
+      <ArtifactInput
+        mode={item.id}
+        values={values}
+        errors={_errors}
+        onChange={_handleFieldChange}
+      />
+    ),
   }));
 
   return (
-    <div className="mx-auto flex w-full max-w-[1160px] flex-col gap-gutter-xl">
+    <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-gutter-lg">
       <PageHeader
         title={page.title}
         description={page.description}
         breadcrumbs={[{ label: 'Overview', href: '/overview' }, { label: page.title }]}
         actions={
           <>
-            <span className={`${chipClass} bg-surface-elevated text-on-surface-variant`}>
+            <span className={`${chipClass} bg-surface-elevated text-on-surface`}>
               <Layers className="h-3.5 w-3.5 text-on-surface-variant" aria-hidden="true" />
-              {page.workspaceChip}
+              {isAiMessage ? 'AI-backed' : 'Demonstration'}
             </span>
             {isAiMessage ? (
               <span
@@ -1180,7 +1160,7 @@ export default function NewInvestigationPage() {
               </span>
             ) : (
               <span
-                className={`${chipClass} min-w-0 bg-primary-container text-on-primary-container`}
+                className={`${chipClass} min-w-0 bg-surface-elevated text-on-surface-variant`}
                 title={page.demoChipDescription}
               >
                 <span className="truncate">{page.demoChip}</span>
@@ -1195,7 +1175,7 @@ export default function NewInvestigationPage() {
         <div
           id="demo-context-banner"
           role="status"
-          className="flex items-start gap-gutter-md rounded-md border border-outline bg-surface-elevated px-gutter-lg py-gutter-md"
+          className="flex items-start gap-gutter-md rounded-lg border border-outline bg-surface-elevated px-gutter-lg py-gutter-md"
         >
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-on-surface" aria-hidden="true" />
           <p className="font-body text-body-sm leading-relaxed text-on-surface-variant">
@@ -1209,11 +1189,11 @@ export default function NewInvestigationPage() {
         id="investigation-form"
         noValidate
         onSubmit={handleSubmit}
-        className="flex flex-col gap-gutter-xl"
+        className="flex flex-col gap-gutter-lg"
       >
         <section
           aria-label="Investigation input workspace"
-          className="flex flex-col gap-gutter-xl rounded-md border border-outline bg-surface p-gutter-xl lg:p-8"
+          className="flex flex-col gap-gutter-lg rounded-lg border border-outline bg-surface-card p-gutter-xl lg:p-8"
         >
           <InvestigationModeSelector
             items={modeTabItems}
@@ -1365,9 +1345,9 @@ export default function NewInvestigationPage() {
             disabled={translating || transcribing || parsing || documentAnalyzing}
           />
         </section>
-      </form>
 
-      <InvestigationGuidance />
+        <InvestigationGuidance />
+      </form>
     </div>
   );
 }

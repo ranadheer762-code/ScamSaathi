@@ -2,8 +2,6 @@ import type { ReactNode } from 'react';
 import { CircleAlert } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
-/** Internal helper that renders the shared label, hint, and error frame for form controls. */
-
 export function describedBy(id: string, error?: string, hint?: ReactNode): string | undefined {
   if (error) return `${id}-error`;
   if (hint) return `${id}-hint`;
@@ -13,12 +11,10 @@ export function describedBy(id: string, error?: string, hint?: ReactNode): strin
 interface FieldProps {
   id: string;
   label?: ReactNode;
-  /** Content aligned to the right of the label row, e.g. a password strength label. */
   labelAccessory?: ReactNode;
   hint?: ReactNode;
   error?: string;
   required?: boolean;
-  /** Rendered between the control and its error/hint, e.g. password requirements. */
   footer?: ReactNode;
   className?: string;
   children: ReactNode;

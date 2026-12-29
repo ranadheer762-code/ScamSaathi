@@ -29,11 +29,6 @@ const riskBadgeVariant: Record<RiskClassification, BadgeVariant> = {
   'Low Evidence of Risk': 'low-evidence',
 };
 
-const headerText = 'normal-case tracking-normal text-label-md';
-
-const inspectButtonClass =
-  'whitespace-nowrap rounded-sm font-label text-label-lg text-on-surface underline decoration-outline underline-offset-2 transition-colors duration-state-change hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
-
 interface SourceBadgeProps {
   label: InvestigationSourceLabel;
 }
@@ -59,12 +54,12 @@ function RiskBadge({ risk }: RiskBadgeProps) {
 }
 
 /**
- * Recent Investigations section (approved Stitch Overview reference).
+ * Recent Investigations section.
  *
- * Uses the shared DataTable ("standard" variant) for the desktop/tablet table and the shared
- * MobileRecordCard below 640px. Selecting "Inspect" opens the shared Modal with the submitted
- * artifact, its source classification, and its synthetic risk status. No record links out to a
- * detail page that does not exist yet.
+ * Uses the shared DataTable for the desktop/tablet table and the shared MobileRecordCard
+ * below 640px. Selecting "Inspect" opens the shared Modal with the submitted artifact, its
+ * source classification, and its synthetic risk status. No record links out to a detail page
+ * that does not exist yet.
  */
 export function RecentInvestigations() {
   const [inspected, setInspected] = useState<InvestigationRecord | null>(null);
@@ -72,19 +67,21 @@ export function RecentInvestigations() {
   const columns: DataTableColumn<InvestigationRecord>[] = [
     {
       id: 'case-id',
-      header: <span className={headerText}>Case ID</span>,
+      header: 'Case ID',
       className: 'pl-0',
       headerClassName: 'pl-0',
       cell: (row) => (
-        <span className="whitespace-nowrap font-mono text-mono-md text-on-surface">{row.id}</span>
+        <span className="font-mono text-mono-sm text-on-surface whitespace-nowrap">
+          {row.id}
+        </span>
       ),
     },
     {
       id: 'artifact',
-      header: <span className={headerText}>Artifact</span>,
+      header: 'Artifact',
       cell: (row) => (
         <div className="flex min-w-0 flex-col gap-0.5">
-          <span className="font-mono text-mono-sm text-on-surface [overflow-wrap:anywhere] xl:text-mono-md">
+          <span className="font-mono text-mono-sm text-on-surface whitespace-pre-wrap break-words">
             {row.observedFacts.artifact}
           </span>
           <span className="font-body text-body-sm tabular-nums text-on-surface-variant">
@@ -95,38 +92,38 @@ export function RecentInvestigations() {
     },
     {
       id: 'source',
-      header: <span className={headerText}>Source</span>,
+      header: 'Source',
       cell: (row) => <SourceBadge label={row.source.label} />,
       className: 'whitespace-nowrap',
     },
     {
       id: 'risk',
-      header: <span className={headerText}>Risk Level</span>,
+      header: 'Risk Level',
       cell: (row) => <RiskBadge risk={row.assessment.risk} />,
       className: 'whitespace-nowrap',
     },
     {
       id: 'action',
-      header: <span className={headerText}>Action</span>,
+      header: 'Action',
       align: 'right',
       className: 'whitespace-nowrap pr-0',
       headerClassName: 'pr-0',
       cell: (row) => (
-        <button
+        <Button
           type="button"
+          variant="outline"
+          size="sm"
           aria-label={`Inspect case ${row.id}`}
-          aria-haspopup="dialog"
           onClick={() => setInspected(row)}
-          className={inspectButtonClass}
         >
           Inspect
-        </button>
+        </Button>
       ),
     },
   ];
 
   return (
-    <section aria-labelledby="recent-investigations-heading" className="flex min-w-0 flex-col gap-gutter-md rounded-md border border-outline bg-surface p-4">
+    <section aria-labelledby="recent-investigations-heading" className="flex min-w-0 flex-col gap-gutter-md rounded-lg border border-outline bg-surface-card p-4 sm:p-5">
       <div className="flex items-end justify-between gap-gutter-md">
         <div className="flex min-w-0 flex-col gap-gutter-xs">
           <h2
@@ -141,7 +138,7 @@ export function RecentInvestigations() {
         </div>
         <Link
           to={overviewRoutes.investigationHistory}
-          className="shrink-0 whitespace-nowrap rounded-sm font-label text-label-lg text-on-surface hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"
+          className="shrink-0 whitespace-nowrap rounded-sm font-label text-label-lg text-on-surface hover:underline transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary max-sm:inline-flex max-sm:min-h-11 max-sm:items-center"
         >
           View all
         </Link>
@@ -149,7 +146,6 @@ export function RecentInvestigations() {
 
       <DataTable
         variant="standard"
-        // Tighter gutters below desktop so artifacts are not broken mid-word on tablets.
         className="max-lg:[&_td]:px-1 max-lg:[&_th]:px-1"
         columns={columns}
         rows={demoInvestigations}
@@ -160,7 +156,7 @@ export function RecentInvestigations() {
           <MobileRecordCard
             identifier={row.id}
             title={
-              <span className="break-all font-mono text-mono-md text-on-surface">
+              <span className="break-all font-mono text-mono-sm text-on-surface">
                 {row.observedFacts.artifact}
               </span>
             }
@@ -189,8 +185,8 @@ export function RecentInvestigations() {
         title={
           inspected ? (
             <span className="flex flex-wrap items-center gap-gutter-sm">
-              <span>Case Inspection</span>
-              <span className="rounded-sm border border-outline bg-surface-elevated px-gutter-sm py-0.5 font-mono text-mono-sm font-normal text-on-surface-variant">
+              <span className="font-label text-label-md text-on-surface">Case Inspection</span>
+              <span className="rounded border border-outline bg-surface-elevated px-gutter-md py-0.5 font-mono text-mono-sm font-normal text-on-surface-variant">
                 {inspected.id}
               </span>
             </span>
@@ -199,7 +195,7 @@ export function RecentInvestigations() {
           )
         }
         footer={
-          <Button size="lg" onClick={() => setInspected(null)}>
+          <Button size="md" onClick={() => setInspected(null)}>
             Close
           </Button>
         }
@@ -210,7 +206,7 @@ export function RecentInvestigations() {
               <span className="font-label text-label-sm text-on-surface-variant">
                 Submitted Artifact
               </span>
-              <span className="break-all rounded border border-outline bg-surface-elevated p-gutter-md font-mono text-mono-md text-on-surface">
+              <span className="break-all rounded border border-outline bg-surface-elevated p-gutter-lg font-mono text-mono-sm text-on-surface">
                 {inspected.observedFacts.artifact}
               </span>
             </div>
