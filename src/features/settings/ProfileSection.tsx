@@ -10,18 +10,8 @@ import {
   type ProfileFormValues,
 } from '@/lib/settingsSchemas';
 import { SETTINGS_MESSAGES } from '@/data/demoSettings';
+import { getProfileInitials } from '@/lib/demoSession';
 import { useSettingsStore } from '@/store/useSettingsStore';
-
-/** Derives up to two initials from the synthetic profile's full name. */
-function getInitials(fullName: string): string {
-  const parts = fullName
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean);
-  if (parts.length === 0) return 'AK';
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-}
 
 /**
  * Profile section: avatar/initials, synthetic identity summary, and the inline Edit Profile
@@ -112,7 +102,7 @@ export function ProfileSection() {
             aria-hidden="true"
             className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-primary font-display text-title-md font-semibold text-on-primary"
           >
-            {getInitials(profile.fullName)}
+            {getProfileInitials(profile.displayName || profile.fullName)}
           </div>
           <div className="flex min-w-0 flex-col gap-0.5">
             <div className="flex flex-wrap items-center gap-2">

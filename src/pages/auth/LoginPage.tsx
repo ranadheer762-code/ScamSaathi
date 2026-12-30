@@ -15,6 +15,8 @@ import {
   DEMO_REDIRECT_DELAY_MS,
   DEMO_REJECT_PASSWORD,
   DEMO_REQUEST_DELAY_MS,
+  demoIdentityFromEmail,
+  type DemoIdentity,
 } from '@/lib/demoSession';
 import {
   loginDefaultValues,
@@ -54,6 +56,7 @@ export default function LoginPage() {
 
   const [status, setStatus] = useState<LoginStatus>('idle');
   const pendingRememberRef = useRef(false);
+  const pendingIdentityRef = useRef<DemoIdentity | undefined>(undefined);
   const submitRequest = useDemoRequest();
   const redirectRequest = useDemoRequest();
 
@@ -75,7 +78,10 @@ export default function LoginPage() {
       (location.state as { from?: unknown } | null)?.from,
     );
     // Signing in flips the guest guard, which sends the visitor to the same destination.
-    signInDemo({ remember: pendingRememberRef.current });
+    signInDemo({
+      remember: pendingRememberRef.current,
+      identity: pendingIdentityRef.current,
+    });
     navigate(destination, { replace: true });
   }, [location.state, navigate, signInDemo]);
 
@@ -85,6 +91,7 @@ export default function LoginPage() {
 
     submitRequest.cancel();
     redirectRequest.cancel();
+    pendingIdentityRef.current = undefined;
     setStatus('idle');
 
     if (previewState === 'validation') {
@@ -109,6 +116,7 @@ export default function LoginPage() {
 
     setStatus('loading');
     pendingRememberRef.current = values.rememberMe;
+    pendingIdentityRef.current = demoIdentityFromEmail(values.email);
 
     submitRequest.run(DEMO_REQUEST_DELAY_MS, () => {
       // Demo rule: the reserved reject password always reproduces the invalid-login state.

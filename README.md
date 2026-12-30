@@ -672,7 +672,7 @@ The frontend typechecks, builds, and runs independently of the backend; without 
 - **No raw-data logging** — Request logs contain request ID, method, path, status, and duration only. Raw messages, translations, transcripts, document text, and audio are not logged. Responses and logs are covered by backend tests.
 - **CORS allowlist and request limits** — Browser origins must match `CORS_ORIGIN`; JSON bodies and uploads are size-limited; AI routes share an in-memory per-IP rate limiter.
 - **Memory-only investigation content** — Message text, translations, transcripts, extracted document text, and results live in component/session memory only and are cleared when the results page is left or the tab is reloaded. They are not stored in URLs, history state, `localStorage`, or `sessionStorage`.
-- **Synthetic demo session** — "Sign in" creates a fixed synthetic demo profile. If "Remember me" is checked, only that synthetic profile and timestamp are stored under `scamsaathi.demo-session.v1`. Passwords and visitor-entered values are never persisted.
+- **Synthetic demo session** — "Sign in" derives a synthetic demo identity from the email local part (display name plus `@demo-workspace.scamsaathi` address) that seeds the shared Profile Settings store. If "Remember me" is checked, only that synthetic demo identity and timestamp are stored under `scamsaathi.demo-session.v1`. Raw entered emails, passwords, and real credentials are never persisted. This is not real authentication or a security boundary.
 - **Best-effort output masking** — AI-generated result text is rendered as plain text and the frontend applies best-effort masking to URLs, emails, phone numbers, and long digit runs in certain views. This is not an anonymisation guarantee, and the user's original submitted evidence is shown back to them as Observed Facts.
 - **Attachments stay local** — Files added to the Evidence Attachments panel are not uploaded or analysed.
 - **No raw HTML injection** — Document tables are rendered through React elements rather than `dangerouslySetInnerHTML`; provider text is treated as data.
@@ -707,7 +707,7 @@ The frontend typechecks, builds, and runs independently of the backend; without 
 
 ### Suggested walkthrough
 
-1. **Sign in.** Enter any valid email address and any non-empty password **other than** the reserved reject password `wrong-password` (which intentionally reproduces the invalid-login error state). "Remember me" optionally keeps the synthetic demo session across reloads. Authentication is simulated; no account is created or verified.
+1. **Sign in.** Enter any valid email address and any non-empty password **other than** the reserved reject password `wrong-password` (which intentionally reproduces the invalid-login error state). The demo derives a synthetic display name and `@demo-workspace.scamsaathi` address from the email local part; the raw email and password are not stored. "Remember me" optionally keeps the synthetic demo session across reloads. Authentication is simulated; no account is created or verified.
 2. **Open New Investigation → Message.**
 3. **Text message demo**
    - Paste a suspicious message (for example a payment or OTP request; do not use real victim data).

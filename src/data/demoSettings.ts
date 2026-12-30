@@ -7,12 +7,14 @@
  * there is no backend, no network request, and no browser storage write.
  */
 
+import { DEMO_PROFILE } from '@/lib/demoSession';
+
 export const SETTINGS_DEMO_CHIP = 'Demonstration Workspace';
 export const SETTINGS_PAGE_TITLE = 'Settings';
 export const SETTINGS_PAGE_DESCRIPTION =
   'Manage your account, security, privacy, and workspace preferences.';
 export const SETTINGS_DEMO_NOTE =
-  'All profile details and preferences are synthetic demonstration data. Changes stay local to this page session and reset on reload; nothing is sent to a server.';
+  'All profile details and preferences are synthetic demonstration data. The demo session is frontend-only and is not real authentication. Changes stay local to this page session and reset on reload; nothing is sent to a server.';
 
 /** Synthetic profile shown before any local edits. Uses a reserved demo domain, never real PII. */
 export interface SettingsProfile {
@@ -24,9 +26,9 @@ export interface SettingsProfile {
 }
 
 export const DEFAULT_SETTINGS_PROFILE: SettingsProfile = {
-  fullName: 'Ananya Kulkarni',
-  displayName: 'Ananya K.',
-  email: 'ananya.kulkarni@demo-workspace.scamsaathi',
+  fullName: DEMO_PROFILE.name,
+  displayName: DEMO_PROFILE.name,
+  email: DEMO_PROFILE.email,
   accountType: 'Personal Workspace (Demo)',
   accountCreated: 'Oct 14, 2026',
 };

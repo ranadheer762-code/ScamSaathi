@@ -173,7 +173,7 @@ export default function RegisterPage() {
           label="Full name"
           type="text"
           autoComplete="name"
-          placeholder="Ananya Kulkarni"
+          placeholder={DEMO_PROFILE.name}
         />
 
         <FormField

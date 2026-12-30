@@ -4,12 +4,16 @@ import {
   createDemoSession,
   readStoredDemoSession,
   writeStoredDemoSession,
+  type DemoIdentity,
   type DemoSession,
 } from '@/lib/demoSession';
+import { useSettingsStore } from '@/store/useSettingsStore';
 
 export interface DemoSignInOptions {
   /** When true the demo session is kept in localStorage; otherwise it lives in memory only. */
   remember: boolean;
+  /** Optional synthetic identity derived from the demo sign-in email. */
+  identity?: DemoIdentity;
 }
 
 interface AuthState {
@@ -22,24 +26,30 @@ interface AuthState {
 /**
  * Minimal client-side demonstration authentication state.
  *
- * - Signing in creates a synthetic demo session (fixed demo profile only).
- * - `remember` persists that profile to localStorage so a refresh stays signed in.
- * - No password, token, or visitor-entered value is ever stored.
+ * - This is NOT real authentication and provides no security boundary.
+ * - Signing in creates a synthetic demo session; its identity seeds the shared profile store.
+ * - `remember` persists the synthetic demo identity to localStorage for refresh continuity.
+ * - No password, token, or real credential is ever stored.
  */
+const initialSession = readStoredDemoSession();
+useSettingsStore.getState().syncProfileFromSession(initialSession);
+
 export const useAuthStore = create<AuthState>((set) => ({
-  session: readStoredDemoSession(),
-  signInDemo: ({ remember }) => {
-    const session = createDemoSession();
+  session: initialSession,
+  signInDemo: ({ remember, identity }) => {
+    const session = createDemoSession(new Date(), identity);
     if (remember) {
       writeStoredDemoSession(session);
     } else {
       clearStoredDemoSession();
     }
+    useSettingsStore.getState().syncProfileFromSession(session);
     set({ session });
     return session;
   },
   signOutDemo: () => {
     clearStoredDemoSession();
+    useSettingsStore.getState().syncProfileFromSession(null);
     set({ session: null });
   },
 }));

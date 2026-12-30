@@ -38,6 +38,7 @@ import {
   type BadgeVariant,
   type DataTableColumn,
 } from '@/components/ui';
+import { DEMO_PROFILE } from '@/lib/demoSession';
 
 interface DemoRecord {
   id: string;
@@ -173,7 +174,7 @@ function OverlayDemo() {
           align="start"
           header={
             <div className="flex flex-col gap-0.5">
-              <p className="font-label text-label-md text-on-surface">Ananya Kulkarni</p>
+              <p className="font-label text-label-md text-on-surface">{DEMO_PROFILE.name}</p>
               <p className="font-body text-body-sm text-on-surface-variant">Personal Workspace</p>
             </div>
           }

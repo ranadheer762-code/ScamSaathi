@@ -167,7 +167,7 @@ export const notificationRecords: NotificationRecord[] = [
     id: 'NOT-2026-0414',
     title: 'Personal Workspace session verified',
     description:
-      'Signed in as Ananya Kulkarni on desktop browser with anonymized community sharing enabled.',
+      'Signed in on desktop browser with anonymized community sharing enabled.',
     category: 'account',
     read: true,
     dateLabel: 'Yesterday',

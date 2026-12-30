@@ -8,6 +8,7 @@
  */
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { Info } from 'lucide-react';
 import { useToast } from '@/components/ui';
 import { usePageTitle } from '@/hooks/usePageTitle';
@@ -37,6 +38,7 @@ function isSettingsSectionId(value: string): value is SettingsSectionId {
 export default function SettingsPage() {
   usePageTitle('Settings');
   const { toast } = useToast();
+  const location = useLocation();
 
   const savedAccountPreferences = useSettingsStore((state) => state.savedAccountPreferences);
   const draftAccountPreferences = useSettingsStore((state) => state.draftAccountPreferences);
@@ -80,6 +82,23 @@ export default function SettingsPage() {
       // History updates are cosmetic; navigation selection still works without them.
     }
   }, []);
+
+  // React to in-app hash navigation (for example the profile menu's Privacy shortcut).
+  useEffect(() => {
+    const hash = location.hash.replace(/^#/, '');
+    if (isSettingsSectionId(hash)) {
+      setActiveSection(hash);
+      const frame = window.requestAnimationFrame(() => {
+        document.getElementById(hash)?.scrollIntoView({ block: 'start' });
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
+    if (location.pathname === '/settings') {
+      setActiveSection(SETTINGS_SECTIONS[0].id);
+      window.scrollTo({ top: 0 });
+    }
+    return undefined;
+  }, [location.hash, location.key, location.pathname]);
 
   // Scroll-spy: keep the internal navigation highlight in sync while the sections scroll.
   useEffect(() => {

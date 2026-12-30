@@ -1,32 +1,28 @@
 import { ChevronDown, LogOut, Settings, Shield } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { DropdownMenu } from '@/components/ui';
+import { getProfileInitials } from '@/lib/demoSession';
 import { useAuthStore } from '@/store/useAuthStore';
-
-function getInitials(name: string): string {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length === 0) return '';
-  const first = parts[0]![0] ?? '';
-  const last = parts.length > 1 ? (parts[parts.length - 1]![0] ?? '') : '';
-  return `${first}${last}`.toUpperCase();
-}
+import { useSettingsStore } from '@/store/useSettingsStore';
 
 /**
- * Topbar profile menu using the signed-in demo session's username.
- * Log out clears the frontend-only demonstration session and returns to the sign-in screen.
+ * Topbar profile menu using the shared profile store as the single UI identity source.
+ * The profile store is seeded from the signed-in demo session and updated by Profile Settings.
+ * Sign out clears the frontend-only demonstration session and returns to the sign-in screen.
  */
 export function ProfileMenu() {
   const navigate = useNavigate();
   const signOutDemo = useAuthStore((state) => state.signOutDemo);
-  const session = useAuthStore((state) => state.session);
-  const username = session?.name?.trim() ?? '';
-  const initials = getInitials(username);
+  const profile = useSettingsStore((state) => state.profile);
+  const username = (profile.displayName || profile.fullName).trim();
+  const initials = getProfileInitials(username);
 
   return (
     <div className="shrink-0 border-l border-outline pl-gutter-sm max-lg:border-l-0 max-lg:pl-0">
       <DropdownMenu
         align="end"
         ariaLabel="Profile menu"
+        className="w-56"
         trigger={
           <button
             type="button"
@@ -56,19 +52,19 @@ export function ProfileMenu() {
         items={[
           {
             id: 'settings',
-            label: 'Workspace Settings',
+            label: 'Settings',
             icon: Settings,
-            href: '/settings',
+            onSelect: () => navigate('/settings'),
           },
           {
             id: 'privacy',
-            label: 'Privacy Controls',
+            label: 'Privacy',
             icon: Shield,
-            href: '/settings',
+            onSelect: () => navigate('/settings#sec-privacy'),
           },
           {
             id: 'logout',
-            label: 'Log out',
+            label: 'Sign out',
             icon: LogOut,
             separatorBefore: true,
             onSelect: () => {

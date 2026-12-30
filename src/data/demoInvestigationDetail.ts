@@ -291,7 +291,7 @@ export const demoInvestigationDetailRecords: DemoInvestigationDetailRecord[] = [
     notes: [
       {
         id: '0394-note-1',
-        author: 'Ananya Kulkarni (Demo)',
+        author: 'Demo User (Demo)',
         timestamp: 'Dec 23, 2026 · 11:40 UTC (Demo)',
         text: 'Synthetic note: example follow-up reminder for this demonstration record. No real analyst review, verification, or advisory link occurred.',
       },
@@ -395,7 +395,7 @@ export const demoInvestigationDetailRecords: DemoInvestigationDetailRecord[] = [
     notes: [
       {
         id: '0418-note-1',
-        author: 'Ananya Kulkarni (Demo)',
+        author: 'Demo User (Demo)',
         timestamp: 'Dec 17, 2026 · 09:20 UTC (Demo)',
         text: 'Synthetic note: utility-billing demo record used for layout preview. No real domain, payment page, or advisory was checked.',
       },
@@ -472,7 +472,7 @@ export const demoInvestigationDetailRecords: DemoInvestigationDetailRecord[] = [
     notes: [
       {
         id: '0417-note-1',
-        author: 'Ananya Kulkarni (Demo)',
+        author: 'Demo User (Demo)',
         timestamp: 'Dec 21, 2026 · 10:05 UTC (Demo)',
         text: 'Synthetic note: the referenced community claim remains unverified in this preview; no analyst review has occurred.',
       },
@@ -561,7 +561,7 @@ export const demoInvestigationDetailRecords: DemoInvestigationDetailRecord[] = [
     notes: [
       {
         id: '0415-note-1',
-        author: 'Ananya Kulkarni (Demo)',
+        author: 'Demo User (Demo)',
         timestamp: 'Dec 19, 2026 · 12:10 UTC (Demo)',
         text: 'Synthetic note: email fixture used for layout preview. No headers, links, or external sources were checked.',
       },
@@ -634,7 +634,7 @@ export const demoInvestigationDetailRecords: DemoInvestigationDetailRecord[] = [
     notes: [
       {
         id: '0412-note-1',
-        author: 'Ananya Kulkarni (Demo)',
+        author: 'Demo User (Demo)',
         timestamp: 'Dec 22, 2026 · 09:05 UTC (Demo)',
         text: 'Synthetic note: limited-evidence layout preview only; Low Evidence of Risk is not a safety verdict.',
       },
@@ -723,7 +723,7 @@ export const demoInvestigationDetailRecords: DemoInvestigationDetailRecord[] = [
     notes: [
       {
         id: '0361-note-1',
-        author: 'Ananya Kulkarni (Demo)',
+        author: 'Demo User (Demo)',
         timestamp: 'Dec 13, 2026 · 09:15 UTC (Demo)',
         text: 'Synthetic note: earlier parcel-fee fixture linked to INV-2026-0394 in this demonstration dataset.',
       },
@@ -805,7 +805,7 @@ export const demoInvestigationDetailRecords: DemoInvestigationDetailRecord[] = [
     notes: [
       {
         id: '0318-note-1',
-        author: 'Ananya Kulkarni (Demo)',
+        author: 'Demo User (Demo)',
         timestamp: 'Dec 06, 2026 · 10:30 UTC (Demo)',
         text: 'Synthetic note: masked sender fixture linked to INV-2026-0394 in this demonstration dataset.',
       },
@@ -987,7 +987,7 @@ export const detailCopy = {
     addNoteLabel: 'Add Note',
     existingNotesLabel: 'Existing Notes',
     emptyNotes: 'No notes in this demonstration record.',
-    noteAuthor: 'Ananya Kulkarni (Demo)',
+    noteAuthor: 'Demo User (Demo)',
     noteTimestamp: 'Just now (Demo)',
     noteAddedToast:
       'Internal note added to this preview only — nothing is stored.',

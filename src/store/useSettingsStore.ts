@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import type { DemoIdentity } from '@/lib/demoSession';
 import {
   DEFAULT_ACCOUNT_PREFERENCES,
   DEFAULT_NOTIFICATION_PREFERENCES,
@@ -16,8 +17,10 @@ import {
 /**
  * Local demonstration state for the Settings & Profile screen (Phase 15).
  *
- * Everything lives in memory for the current page session only. There is no persistence,
- * no backend call, and no network request; a page reload restores the synthetic defaults.
+ * `profile` is the single UI identity source for Settings, the topbar, the profile menu, and
+ * avatar initials. It is seeded from the signed-in demo session and updated immediately by
+ * Profile Settings. Everything lives in memory for the current page session only; a reload
+ * re-seeds identity from the demo session and resets other synthetic defaults.
  */
 export interface SettingsState {
   profile: SettingsProfile;
@@ -34,6 +37,7 @@ export interface SettingsState {
   otherSessionsCleared: boolean;
 
   updateProfile: (values: Pick<SettingsProfile, 'fullName' | 'displayName' | 'email'>) => void;
+  syncProfileFromSession: (identity: DemoIdentity | null) => void;
   setDraftAccountPreference: (key: AccountPreferenceKey, value: string) => void;
   setDraftPrivacyPreference: (key: PrivacyPreferenceKey, value: boolean) => void;
   savePreferenceDraft: () => void;
@@ -61,6 +65,18 @@ export const useSettingsStore = create<SettingsState>((set) => ({
   updateProfile: (values) =>
     set((state) => ({
       profile: { ...state.profile, ...values },
+    })),
+
+  syncProfileFromSession: (identity) =>
+    set((state) => ({
+      profile: identity
+        ? {
+            ...state.profile,
+            fullName: identity.name,
+            displayName: identity.name,
+            email: identity.email,
+          }
+        : { ...DEFAULT_SETTINGS_PROFILE },
     })),
 
   setDraftAccountPreference: (key, value) =>
