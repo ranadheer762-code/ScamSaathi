@@ -1,4 +1,4 @@
-import { ChevronDown, Info, Lock, ShieldAlert } from 'lucide-react';
+import { ChevronDown, Info, Lock, ShieldAlert, Sparkles } from 'lucide-react';
 import { aiResultsCopy } from '@/data/aiResultsCopy';
 import { mayuraLanguageLabel } from '@/data/translationCopy';
 import { redactPii } from '@/lib/redaction';
@@ -12,6 +12,16 @@ function safeAiText(value: string): string {
   // Model output is untrusted text. React escapes it as text; URLs, emails, phone-like numbers
   // and domains are masked best-effort for display only (not a guarantee of anonymisation).
   return redactPii(value);
+}
+
+/** High-contrast monochrome marker for any AI-generated analytical surface. */
+function AiGeneratedBadge() {
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-sm bg-primary px-2.5 py-0.5 font-label text-label-sm uppercase tracking-wide text-on-primary">
+      <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      {aiResultsCopy.aiGeneratedBadge}
+    </span>
+  );
 }
 
 /**
@@ -162,7 +172,7 @@ export function AiMessageAnalysisResults({ result }: AiMessageAnalysisResultsPro
         <section
           id="ai-summary-card"
           aria-label="AI analytical summary"
-          className="flex flex-col gap-4 rounded-md border border-outline bg-surface p-6"
+          className="flex flex-col gap-4 rounded-md border border-primary/30 bg-primary/[0.04] p-6"
         >
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div className="flex flex-wrap items-center gap-2.5">
@@ -170,6 +180,7 @@ export function AiMessageAnalysisResults({ result }: AiMessageAnalysisResultsPro
               <h2 className="font-title text-title-md font-semibold tracking-tight text-on-surface">
                 {copy.summaryHeading}
               </h2>
+              <AiGeneratedBadge />
               <span className="rounded-sm border border-outline bg-primary-container px-2.5 py-0.5 font-label text-label-sm text-on-primary-container">
                 {copy.headerChip}
               </span>
@@ -259,9 +270,12 @@ export function AiMessageAnalysisResults({ result }: AiMessageAnalysisResultsPro
           className="flex flex-col gap-3.5 border-t border-outline-subtle pt-8"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="font-title text-title-md font-semibold tracking-tight text-on-surface">
-              {copy.observationsHeading}
-            </h2>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="font-title text-title-md font-semibold tracking-tight text-on-surface">
+                {copy.observationsHeading}
+              </h2>
+              <AiGeneratedBadge />
+            </div>
             <span className="rounded-sm border border-outline bg-surface-elevated px-2.5 py-0.5 font-label text-label-sm text-on-surface-variant">
               {copy.observationsTag}
             </span>
@@ -319,7 +333,7 @@ export function AiMessageAnalysisResults({ result }: AiMessageAnalysisResultsPro
           ) : (
             <ul
               id="ai-observations-list"
-              className="divide-y divide-outline-subtle rounded-md border border-outline bg-surface"
+              className="divide-y divide-outline-subtle rounded-md border border-primary/30 bg-primary/[0.04]"
             >
               {analysis.observations.map((observation, index) => (
                 <li
@@ -352,9 +366,12 @@ export function AiMessageAnalysisResults({ result }: AiMessageAnalysisResultsPro
           aria-label={copy.indicatorsHeading}
           className="flex flex-col gap-3.5 border-t border-outline-subtle pt-8"
         >
-          <h2 className="font-title text-title-md font-semibold tracking-tight text-on-surface">
-            {copy.indicatorsHeading}
-          </h2>
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="font-title text-title-md font-semibold tracking-tight text-on-surface">
+              {copy.indicatorsHeading}
+            </h2>
+            <AiGeneratedBadge />
+          </div>
 
           {analysis.potential_indicators.length === 0 ? (
             <p
@@ -366,7 +383,7 @@ export function AiMessageAnalysisResults({ result }: AiMessageAnalysisResultsPro
           ) : (
             <ul
               id="ai-indicators-list"
-              className="divide-y divide-outline-subtle rounded-md border border-outline bg-surface"
+              className="divide-y divide-outline-subtle rounded-md border border-primary/30 bg-primary/[0.04]"
             >
               {analysis.potential_indicators.map((indicator, index) => (
                 <li

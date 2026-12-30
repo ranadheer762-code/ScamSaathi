@@ -18,6 +18,7 @@ export const aiResultsCopy = {
   maskingNote:
     'AI-generated text is displayed as plain text with best-effort masking of URLs, emails, phone numbers, and long digit runs. Masking is not a guarantee of complete anonymisation.',
   summaryHeading: 'AI Analytical Summary',
+  aiGeneratedBadge: 'AI GENERATED',
   noRiskAssigned: 'No final risk classification assigned',
   providerLabel: 'Provider',
   modelLabel: 'Model',

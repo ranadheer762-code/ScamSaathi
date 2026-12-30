@@ -3,13 +3,24 @@ import { useNavigate } from 'react-router-dom';
 import { DropdownMenu } from '@/components/ui';
 import { useAuthStore } from '@/store/useAuthStore';
 
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return '';
+  const first = parts[0]![0] ?? '';
+  const last = parts.length > 1 ? (parts[parts.length - 1]![0] ?? '') : '';
+  return `${first}${last}`.toUpperCase();
+}
+
 /**
- * Topbar profile menu with the synthetic demo profile.
+ * Topbar profile menu using the signed-in demo session's username.
  * Log out clears the frontend-only demonstration session and returns to the sign-in screen.
  */
 export function ProfileMenu() {
   const navigate = useNavigate();
   const signOutDemo = useAuthStore((state) => state.signOutDemo);
+  const session = useAuthStore((state) => state.session);
+  const username = session?.name?.trim() ?? '';
+  const initials = getInitials(username);
 
   return (
     <div className="shrink-0 border-l border-outline pl-gutter-sm max-lg:border-l-0 max-lg:pl-0">
@@ -23,25 +34,24 @@ export function ProfileMenu() {
             className="flex shrink-0 items-center justify-center gap-gutter-sm rounded-lg p-1 transition-colors duration-state-change hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary max-lg:min-h-11 max-lg:min-w-11"
           >
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary font-label text-label-md text-on-primary">
-              AK
+              {initials}
             </span>
-            <span className="hidden min-w-0 flex-col items-start text-left md:flex">
-              <span className="font-label text-label-md leading-tight text-on-surface">
-                Ananya Kulkarni
+            {username ? (
+              <span className="hidden min-w-0 items-center text-left md:flex">
+                <span className="truncate font-label text-label-md leading-tight text-on-surface">
+                  {username}
+                </span>
               </span>
-              <span className="font-label text-label-sm leading-tight text-on-surface-variant">
-                Personal Workspace
-              </span>
-            </span>
+            ) : null}
             <ChevronDown className="hidden h-4 w-4 shrink-0 text-on-surface-variant md:block" aria-hidden="true" />
           </button>
         }
         header={
-          <div className="flex flex-col gap-0.5">
-            <p className="font-label text-label-md text-on-surface">Ananya Kulkarni</p>
-            <p className="font-body text-body-sm text-on-surface-variant">Personal Workspace</p>
-            <p className="font-label text-label-sm text-on-surface-variant">Synthetic demo profile</p>
-          </div>
+          username ? (
+            <div className="flex min-w-0 flex-col">
+              <p className="truncate font-label text-label-md text-on-surface">{username}</p>
+            </div>
+          ) : undefined
         }
         items={[
           {
