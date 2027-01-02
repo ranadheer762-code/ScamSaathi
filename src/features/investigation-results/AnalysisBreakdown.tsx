@@ -11,7 +11,7 @@ export interface DetectedWarningIndicatorsProps {
 }
 
 const severityTone: Record<DemoIndicator['severity'], string> = {
-  Elevated: 'border-primary/20 bg-primary/10 text-primary',
+  Elevated: 'border-warning/30 bg-warning-container text-on-warning-container',
   Moderate: 'border-outline bg-primary-container text-on-surface',
 };
 

@@ -1189,7 +1189,7 @@ export default function NewInvestigationPage() {
         id="investigation-form"
         noValidate
         onSubmit={handleSubmit}
-        className="flex flex-col gap-gutter-lg"
+        className="grid items-start gap-gutter-xl xl:grid-cols-[minmax(0,1fr)_300px]"
       >
         <section
           aria-label="Investigation input workspace"

@@ -26,7 +26,7 @@ export function RiskAssessment({ profile }: RiskAssessmentProps) {
       aria-label={risk.ariaLabel}
       className="theme-inverse flex flex-col gap-4 rounded-md border border-outline bg-surface p-6"
     >
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+      <div className="flex flex-col gap-3">
         <div className="flex flex-wrap items-center gap-3">
           <span id="risk-badge" className="inline-flex">
             <Badge
@@ -61,6 +61,12 @@ export function RiskAssessment({ profile }: RiskAssessmentProps) {
       >
         {profile.explanation}
       </p>
+
+      {profile.risk === 'Low Evidence of Risk' ? (
+        <p className="font-body text-body-md font-semibold text-on-surface">
+          This does not mean it is safe. Verify through an official channel before you act.
+        </p>
+      ) : null}
 
       <p className="border-t border-outline-subtle pt-3.5 font-body text-body-sm leading-relaxed text-on-surface-variant">
         {risk.footer}

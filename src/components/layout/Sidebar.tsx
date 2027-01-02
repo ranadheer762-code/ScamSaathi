@@ -99,27 +99,20 @@ export function Sidebar({ mobileOpen, onClose, returnFocusRef }: SidebarProps) {
       aria-hidden={drawerHidden || undefined}
       inert={drawerHidden}
       className={cn(
-        'theme-inverse fixed inset-y-0 left-0 z-40 flex w-[280px] max-w-[calc(100vw-3rem)] flex-col justify-between overflow-y-auto border-r border-outline bg-surface-sidebar text-on-surface-sidebar transition-transform duration-surface-enter ease-surface-enter lg:sticky lg:bottom-auto lg:left-auto lg:top-0 lg:z-30 lg:h-screen lg:w-[72px] lg:max-w-none lg:shrink-0 lg:translate-x-0 lg:overflow-visible',
+        'theme-inverse fixed inset-y-0 left-0 z-40 flex w-[280px] max-w-[calc(100vw-3rem)] flex-col justify-between overflow-y-auto border-r border-outline bg-surface-sidebar text-on-surface-sidebar transition-transform duration-surface-enter ease-surface-enter lg:sticky lg:bottom-auto lg:left-auto lg:top-0 lg:z-30 lg:h-screen lg:w-[236px] lg:max-w-none lg:shrink-0 lg:translate-x-0',
         mobileOpen ? 'visible translate-x-0' : 'invisible -translate-x-full lg:visible',
       )}
     >
-      <div className="flex flex-col lg:items-center">
-        <div className="flex h-14 w-full items-center justify-between border-b border-outline px-gutter-lg lg:justify-center lg:px-0">
+      <div className="flex flex-col">
+        <div className="flex h-14 w-full items-center justify-between border-b border-outline px-gutter-lg">
           <Link
             to="/overview"
             onClick={onClose}
             aria-label="ScamSaathi Overview"
-            className="group relative flex min-h-11 items-center gap-gutter-sm rounded-lg px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:h-10 lg:w-10 lg:min-h-0 lg:justify-center lg:px-0"
+            className="group relative flex min-h-11 items-center gap-gutter-sm rounded-lg px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <BrandMark />
-            <span className="font-title text-title-sm text-on-surface lg:hidden">ScamSaathi</span>
-            <span
-              role="tooltip"
-              aria-hidden="true"
-              className="pointer-events-none invisible absolute left-full top-1/2 z-50 ml-3 hidden -translate-x-1 -translate-y-1/2 whitespace-nowrap rounded border border-outline bg-surface px-gutter-md py-1.5 font-label text-label-md text-on-surface opacity-0 shadow-md transition-[opacity,transform,visibility] duration-150 ease-out group-hover:visible group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:visible group-focus-visible:translate-x-0 group-focus-visible:opacity-100 lg:block"
-            >
-              ScamSaathi
-            </span>
+            <span className="font-title text-title-sm text-on-surface">ScamSaathi</span>
           </Link>
 
           <IconButton
@@ -135,7 +128,7 @@ export function Sidebar({ mobileOpen, onClose, returnFocusRef }: SidebarProps) {
 
         <nav
           aria-label="Main navigation"
-          className="flex w-full flex-col gap-gutter-sm px-gutter-md py-gutter-lg lg:items-center lg:px-0"
+          className="flex w-full flex-col gap-gutter-sm px-gutter-md py-gutter-lg"
         >
           {primaryNavItems.map((item) => (
             <SidebarItem
@@ -148,7 +141,7 @@ export function Sidebar({ mobileOpen, onClose, returnFocusRef }: SidebarProps) {
 
           <div
             aria-hidden="true"
-            className="my-gutter-xs w-full border-t border-outline-subtle lg:w-6"
+            className="my-gutter-xs w-full border-t border-outline-subtle"
           />
 
           {secondaryNavItems.map((item) => (
@@ -162,18 +155,11 @@ export function Sidebar({ mobileOpen, onClose, returnFocusRef }: SidebarProps) {
           type="button"
           aria-label="Anonymized sharing active"
           onClick={() => toast('Synthetic demo: anonymized sharing is active.')}
-          className="group relative flex min-h-11 w-full items-center gap-gutter-md rounded-lg border border-transparent px-gutter-md text-on-surface-variant transition-colors duration-state-change hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:h-10 lg:w-10 lg:min-h-0 lg:justify-center lg:gap-0 lg:px-0"
+          className="group relative flex min-h-11 w-full items-center gap-gutter-md rounded-lg border border-transparent px-gutter-md text-on-surface-variant transition-colors duration-state-change hover:bg-surface-elevated hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         >
           <Lock className="h-5 w-5 shrink-0 text-on-surface" aria-hidden="true" />
-          <span className="min-w-0 flex-1 truncate text-left font-label text-label-lg lg:hidden">
+          <span className="min-w-0 flex-1 truncate text-left font-label text-label-lg">
             Anonymized sharing
-          </span>
-          <span
-            role="tooltip"
-            aria-hidden="true"
-            className="pointer-events-none invisible absolute left-full top-1/2 z-50 ml-3 hidden -translate-x-1 -translate-y-1/2 whitespace-nowrap rounded border border-outline bg-surface px-gutter-md py-1.5 font-label text-label-md text-on-surface opacity-0 shadow-md transition-[opacity,transform,visibility] duration-150 ease-out group-hover:visible group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:visible group-focus-visible:translate-x-0 group-focus-visible:opacity-100 lg:block"
-          >
-            Anonymized Sharing Active
           </span>
         </button>
       </div>

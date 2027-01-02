@@ -19,7 +19,7 @@ interface RiskDistributionChartProps {
   records: AnalyticsRecord[];
 }
 
-const COLORS = ['#111111', '#666666', '#999999', '#EAEAEA'];
+const COLORS = ['rgb(var(--color-critical))', 'rgb(var(--color-warning))', 'rgb(var(--color-outline-strong))', 'rgb(var(--color-success))'];
 
 export function RiskDistributionChart({ records }: RiskDistributionChartProps) {
   const distribution = computeRiskDistribution(records);
@@ -74,9 +74,9 @@ export function RiskDistributionChart({ records }: RiskDistributionChartProps) {
                   ))}
                 </Pie>
                 <Tooltip
-                  contentStyle={{ border: '1px solid #EAEAEA', background: '#FFFFFF' }}
+                  contentStyle={{ border: '1px solid rgb(var(--color-outline-subtle))', background: 'rgb(var(--color-surface))' }}
                   labelStyle={{ fontWeight: 600, fontSize: 12 }}
-                  itemStyle={{ borderBottom: '1px solid #EAEAEA' }}
+                  itemStyle={{ borderBottom: '1px solid rgb(var(--color-outline-subtle))' }}
                 />
               </PieChart>
             </ResponsiveContainer>

@@ -140,7 +140,10 @@ export function createDocumentController(
         }
 
         // Do not send a document onward for a client that has already gone away.
-        if (res.destroyed) return;
+        if (res.destroyed) {
+          if (filePath) await unlink(filePath).catch(() => undefined);
+          return;
+        }
 
         const result = await documentService.submitDocument(
           { path: file.path, mimeType: mime, filename: neutralFilename('document', file.originalname) },
@@ -148,6 +151,9 @@ export function createDocumentController(
           language ?? null,
           req.requestId,
         );
+
+        // Remove the temporary upload before answering so cleanup is not racy.
+        if (filePath) await unlink(filePath).catch(() => undefined);
 
         res.status(201).json({
           success: true,
@@ -164,6 +170,7 @@ export function createDocumentController(
           },
         });
       } catch (error) {
+        if (filePath) await unlink(filePath).catch(() => undefined);
         next(error);
       } finally {
         // Always delete the temporary document file, on success, failure, or interruption.

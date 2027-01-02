@@ -15,6 +15,7 @@ export function EmptyState({ icon: Icon = Inbox, title, description, action, cla
     <div
       className={cn(
         'flex flex-col items-center gap-gutter-md rounded-lg border border-outline bg-surface-card px-6 py-16 text-center',
+        'rounded-lg border border-dashed border-outline-strong bg-surface-card',
         className,
       )}
     >

@@ -24,9 +24,9 @@ const SERIES: ReadonlyArray<{
   stroke: string;
   strokeDasharray?: string;
 }> = [
-  { key: 'total', label: 'Total', stroke: '#111111' },
-  { key: 'completed', label: 'Completed', stroke: '#666666', strokeDasharray: '5 3' },
-  { key: 'failed', label: 'Failed', stroke: '#999999', strokeDasharray: '2 3' },
+  { key: 'total', label: 'Total', stroke: 'rgb(var(--color-primary))' },
+  { key: 'completed', label: 'Completed', stroke: 'rgb(var(--color-on-surface-variant))', strokeDasharray: '5 3' },
+  { key: 'failed', label: 'Failed', stroke: 'rgb(var(--color-critical))', strokeDasharray: '2 3' },
 ];
 
 interface InvestigationTrendChartProps {
@@ -89,22 +89,22 @@ export function InvestigationTrendChart({ records }: InvestigationTrendChartProp
               margin={{ top: 20, right: 30, bottom: 40, left: 40 }}
               barCategoryGap="4px"
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#F0F0F0" />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--color-outline-subtle))" />
               <XAxis
                 dataKey="date"
-                tick={{ fontSize: 11, fill: '#666666' }}
+                tick={{ fontSize: 11, fill: 'rgb(var(--color-on-surface-variant))' }}
                 axisLine={false}
                 tickMargin={8}
               />
               <YAxis
-                tick={{ fontSize: 11, fill: '#666666' }}
+                tick={{ fontSize: 11, fill: 'rgb(var(--color-on-surface-variant))' }}
                 axisLine={false}
                 tickFormatter={(value) => String(Math.round(value as number))}
               />
               <Tooltip
                 cursor={{ strokeDasharray: '3 3' }}
-                contentStyle={{ border: '1px solid #EAEAEA', background: '#FFFFFF' }}
-                itemStyle={{ borderBottom: '1px solid #EAEAEA' }}
+                contentStyle={{ border: '1px solid rgb(var(--color-outline-subtle))', background: 'rgb(var(--color-surface))' }}
+                itemStyle={{ borderBottom: '1px solid rgb(var(--color-outline-subtle))' }}
                 labelStyle={{ fontWeight: 600, fontSize: 12 }}
               />
               {SERIES.map((s) => (
@@ -115,19 +115,19 @@ export function InvestigationTrendChart({ records }: InvestigationTrendChartProp
                   stroke={s.stroke}
                   strokeWidth={s.key === 'total' ? 2 : 1.75}
                   dot={false}
-                  activeDot={{ r: 3, stroke: '#FFFFFF', strokeWidth: 1 }}
+                  activeDot={{ r: 3, stroke: 'rgb(var(--color-surface))', strokeWidth: 1 }}
                   strokeDasharray={s.strokeDasharray}
                 />
               ))}
               <ReferenceLine
                 y={total / series.length}
-                stroke="#EAEAEA"
+                stroke="rgb(var(--color-outline-subtle))"
                 strokeDasharray="3 3"
                 label={{
                   value: 'Average',
                   position: 'insideLeft',
                   offset: 6,
-                  fill: '#666666',
+                  fill: 'rgb(var(--color-on-surface-variant))',
                   fontSize: 11,
                 }}
               />

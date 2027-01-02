@@ -44,7 +44,7 @@ export function AuthLayout({
     <div className="flex min-h-screen flex-col bg-surface text-on-surface lg:flex-row">
       <aside
         aria-label="ScamSaathi platform overview"
-        className="theme-inverse auth-grid flex w-full flex-col justify-between gap-8 border-b border-outline bg-surface p-8 lg:w-[44%] lg:border-b-0 lg:border-r lg:p-12"
+        className="theme-inverse auth-grid flex w-full flex-col justify-between gap-8 border-b border-outline bg-surface p-6 sm:p-8 lg:w-[44%] lg:border-b-0 lg:border-r lg:p-12"
       >
         <div className="flex items-center gap-3">
           <BrandMark />
@@ -63,7 +63,7 @@ export function AuthLayout({
           </div>
 
           {bullets && bullets.length > 0 ? (
-            <ul className="flex flex-col gap-2.5 border-t border-outline-subtle pt-2 font-body text-body-sm text-on-surface-variant">
+            <ul className="hidden lg:flex flex-col gap-2.5 border-t border-outline-subtle pt-2 font-body text-body-sm text-on-surface-variant">
               {bullets.map((bullet) => {
                 const Icon = bullet.icon;
                 return (
@@ -76,6 +76,17 @@ export function AuthLayout({
             </ul>
           ) : null}
         </div>
+
+        <figure className="hidden max-w-md rounded-lg border border-outline bg-surface-elevated p-5 lg:block">
+          <figcaption className="mb-2 font-label text-label-sm text-on-surface-variant">
+            Synthetic example, not a real message
+          </figcaption>
+          <p className="text-headline-lg leading-9 text-on-surface">
+            Your parcel is held. <mark className="rounded bg-warning-container px-1 text-on-warning-container">Pay today</mark>{' '}
+            or it will be returned.
+          </p>
+          <p className="mt-2 text-body-sm text-on-surface-variant">Why it stands out: pressure to act before you check.</p>
+        </figure>
 
         <p className="font-body text-body-sm text-on-surface-variant">{footerNote}</p>
       </aside>

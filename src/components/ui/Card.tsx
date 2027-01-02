@@ -12,7 +12,7 @@ export interface CardProps extends HTMLAttributes<HTMLElement> {
 }
 
 const variants: Record<CardVariant, string> = {
-  default: 'border border-outline bg-surface-card',
+  default: 'border border-outline bg-surface-card shadow-sm',
   elevated:
     'border border-outline bg-surface-card shadow-sm hover:shadow-md transition-shadow duration-state-change',
   interactive:

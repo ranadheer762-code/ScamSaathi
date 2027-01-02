@@ -169,7 +169,7 @@ export function AiMessageAnalysisResults({ result }: AiMessageAnalysisResultsPro
       </div>
 
       <div id="ai-results-report-body" className="flex flex-col gap-9">
-        <section
+        <section data-ai="true"
           id="ai-summary-card"
           aria-label="AI analytical summary"
           className="flex flex-col gap-4 rounded-md border border-primary/30 bg-primary/[0.04] p-6"
@@ -264,7 +264,7 @@ export function AiMessageAnalysisResults({ result }: AiMessageAnalysisResultsPro
           ) : null}
         </section>
 
-        <section
+        <section data-ai="true"
           id="ai-observations"
           aria-label={copy.observationsHeading}
           className="flex flex-col gap-3.5 border-t border-outline-subtle pt-8"
@@ -361,7 +361,7 @@ export function AiMessageAnalysisResults({ result }: AiMessageAnalysisResultsPro
           )}
         </section>
 
-        <section
+        <section data-ai="true"
           id="ai-indicators"
           aria-label={copy.indicatorsHeading}
           className="flex flex-col gap-3.5 border-t border-outline-subtle pt-8"
@@ -422,7 +422,7 @@ export function AiMessageAnalysisResults({ result }: AiMessageAnalysisResultsPro
         </section>
 
         <div className="grid grid-cols-1 gap-8 border-t border-outline-subtle pt-8 lg:grid-cols-12">
-          <section
+          <section data-ai="true"
             id="ai-precautions"
             aria-label={copy.precautionsHeading}
             className="flex flex-col gap-3.5 lg:col-span-6"
@@ -449,7 +449,7 @@ export function AiMessageAnalysisResults({ result }: AiMessageAnalysisResultsPro
             </ul>
           </section>
 
-          <section
+          <section data-ai="true"
             id="ai-limitations"
             aria-label={copy.limitationsHeading}
             className="flex flex-col gap-3.5 lg:col-span-6"

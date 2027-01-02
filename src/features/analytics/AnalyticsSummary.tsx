@@ -51,7 +51,7 @@ export function AnalyticsSummary({ records }: AnalyticsSummaryProps) {
           {statusDistribution.map((entry) => (
             <div key={entry.label} className="p-4 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <span className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ backgroundColor: '#111111' }} />
+                <span className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ backgroundColor: 'rgb(var(--color-primary))' }} />
                 <span className="font-body text-body-sm text-on-surface font-medium">{entry.label}</span>
               </div>
               <div className="flex items-center gap-3 font-body text-body-sm tabular-nums">

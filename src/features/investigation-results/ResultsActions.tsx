@@ -55,7 +55,7 @@ export function ResultsActions({ investigationId }: ResultsActionsProps) {
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-2 pt-2">
+      <div className="grid grid-cols-2 items-stretch gap-2 pt-2 max-sm:[&>button]:whitespace-normal sm:flex sm:flex-wrap sm:items-center">
         <Button
           id="download-report-btn"
           type="button"

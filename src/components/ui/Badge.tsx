@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import {
-  Check,
   CircleAlert,
   CircleCheck,
+  Info,
   ShieldAlert,
   ShieldCheck,
   TriangleAlert,
@@ -44,32 +44,32 @@ interface BadgeConfig {
 const badgeConfig: Record<BadgeVariant, BadgeConfig> = {
   'high-risk': {
     label: 'High Risk',
-    tone: 'border-primary/20 bg-primary/10 text-primary',
+    tone: 'border-critical/30 bg-critical-container text-on-critical-container',
     icon: ShieldAlert,
   },
   suspicious: {
     label: 'Suspicious',
-    tone: 'border-outline bg-primary-container text-on-surface',
+    tone: 'border-warning/30 bg-warning-container text-on-warning-container',
     icon: TriangleAlert,
   },
   inconclusive: {
     label: 'Inconclusive',
-    tone: 'border-dashed border-outline bg-surface text-on-surface-variant',
+    tone: 'border-dashed border-outline-strong bg-surface-elevated text-on-surface-variant',
     icon: CircleAlert,
   },
   'low-evidence': {
     label: 'Low Evidence of Risk',
-    tone: 'border-outline bg-surface-elevated text-on-surface',
-    icon: Check,
+    tone: 'border-success/40 bg-surface text-success',
+    icon: Info,
   },
   'verified-intel': {
     label: 'Verified Intel',
-    tone: 'border-outline bg-success-container text-on-success-container',
+    tone: 'border-primary/30 bg-primary-container text-on-primary-container',
     icon: ShieldCheck,
   },
   'community-report': {
     label: 'Community Report',
-    tone: 'border-outline bg-warning-container text-on-warning-container',
+    tone: 'border-outline-strong bg-surface text-on-surface',
     icon: Users,
   },
   unverified: {
@@ -122,8 +122,9 @@ export function Badge({ variant, children, size = 'md', icon, className }: Badge
 
   return (
     <span
+      title={variant === 'low-evidence' ? 'Not a guarantee of safety' : undefined}
       className={cn(
-        'inline-flex items-center whitespace-nowrap rounded border font-medium font-label',
+        'inline-flex items-center whitespace-nowrap rounded-full border font-medium font-label',
         sizeClasses[size],
         config.tone,
         className,
@@ -131,6 +132,7 @@ export function Badge({ variant, children, size = 'md', icon, className }: Badge
     >
       {Icon ? <Icon className={cn('shrink-0', iconSizeClasses[size])} aria-hidden="true" /> : null}
       <span>{children ?? config.label}</span>
+      {variant === 'low-evidence' ? <span className="sr-only">, not a guarantee of safety</span> : null}
     </span>
   );
 }

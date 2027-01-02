@@ -6,8 +6,8 @@ const base =
   'inline-flex items-center gap-1 whitespace-nowrap rounded-sm border px-2 py-0.5 font-label text-label-sm';
 
 const priorityTones: Record<ScamAlertPriority, string> = {
-  High: 'border-primary/40 bg-primary/10 text-on-surface',
-  Medium: 'border-outline bg-surface-elevated text-on-surface',
+  High: 'border-critical/30 bg-critical-container text-on-critical-container',
+  Medium: 'border-warning/30 bg-warning-container text-on-warning-container',
   Informational: 'border-outline bg-surface text-on-surface-variant',
 };
 

@@ -1,4 +1,4 @@
-import { ShieldAlert, AlertTriangle, ShieldCheck, CircleAlert } from 'lucide-react';
+import { ShieldAlert, AlertTriangle, Info, CircleAlert } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import type { InvestigationStatus, InvestigationType } from '@/data/demoInvestigationHistory';
 
@@ -19,20 +19,20 @@ export function InvestigationHistoryRiskBadge({
   className?: string;
 }) {
   const tones: Record<string, string> = {
-    'High Risk': 'border-primary/20 bg-primary/10 text-on-surface',
-    Suspicious: 'border-outline bg-primary-container text-on-surface',
-    Inconclusive: 'border-dashed border-outline bg-surface text-on-surface-variant',
-    'Low Evidence of Risk': 'border-outline bg-surface-elevated text-on-surface',
+    'High Risk': 'border-critical/30 bg-critical-container text-on-critical-container',
+    Suspicious: 'border-warning/30 bg-warning-container text-on-warning-container',
+    Inconclusive: 'border-dashed border-outline-strong bg-surface-elevated text-on-surface-variant',
+    'Low Evidence of Risk': 'border-success/40 bg-surface text-success',
   };
   const icons: Record<string, typeof ShieldAlert> = {
     'High Risk': ShieldAlert,
     Suspicious: AlertTriangle,
     Inconclusive: CircleAlert,
-    'Low Evidence of Risk': ShieldCheck,
+    'Low Evidence of Risk': Info,
   };
   const Icon = icons[risk];
   return (
-    <span className={cn(base, tones[risk], className)}>
+    <span className={cn(base, tones[risk], className)} title={risk === 'Low Evidence of Risk' ? 'Not a guarantee of safety' : undefined}>
       <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       <span>{risk}</span>
     </span>

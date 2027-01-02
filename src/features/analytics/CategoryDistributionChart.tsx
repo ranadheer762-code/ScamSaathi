@@ -53,27 +53,27 @@ export function CategoryDistributionChart({ records }: CategoryDistributionChart
               margin={{ top: 20, right: 20, bottom: 20, left: 110 }}
               barCategoryGap="16px"
             >
-              <CartesianGrid strokeDasharray="3 3" stroke="#F0F0F0" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgb(var(--color-outline-subtle))" vertical={false} />
               <XAxis
                 type="number"
-                tick={{ fontSize: 11, fill: '#666666' }}
+                tick={{ fontSize: 11, fill: 'rgb(var(--color-on-surface-variant))' }}
                 axisLine={false}
                 tickFormatter={(value) => String(Math.round(value as number))}
               />
               <YAxis
                 type="category"
                 dataKey="label"
-                tick={{ fontSize: 12, fill: '#111111', fontWeight: 600 }}
+                tick={{ fontSize: 12, fill: 'rgb(var(--color-primary))', fontWeight: 600 }}
                 axisLine={false}
                 tickMargin={10}
                 allowDecimals={false}
               />
               <Tooltip
-                contentStyle={{ border: '1px solid #EAEAEA', background: '#FFFFFF' }}
+                contentStyle={{ border: '1px solid rgb(var(--color-outline-subtle))', background: 'rgb(var(--color-surface))' }}
                 labelStyle={{ fontWeight: 600, fontSize: 12 }}
-                itemStyle={{ borderBottom: '1px solid #EAEAEA' }}
+                itemStyle={{ borderBottom: '1px solid rgb(var(--color-outline-subtle))' }}
               />
-              <Bar dataKey="value" fill="#111111" radius={[0, 4, 4, 0]} />
+              <Bar dataKey="value" fill="rgb(var(--color-primary))" radius={[0, 4, 4, 0]} />
             </BarChart>
           </ResponsiveContainer>
         )}
@@ -83,7 +83,7 @@ export function CategoryDistributionChart({ records }: CategoryDistributionChart
         {distribution.map((entry) => (
           <div key={entry.label} className="py-2 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ backgroundColor: '#111111' }} />
+              <span className="w-2.5 h-2.5 rounded-sm shrink-0" style={{ backgroundColor: 'rgb(var(--color-primary))' }} />
               <span className="font-body text-body-sm text-on-surface font-medium">
                 {entry.label}
               </span>

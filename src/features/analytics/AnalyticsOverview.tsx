@@ -35,7 +35,7 @@ export function AnalyticsOverview({ records }: { records: AnalyticsRecord[] }) {
 
   return (
     <section aria-label="Key analytics metrics">
-      <Card variant="default" padding="none" className="theme-inverse border border-outline rounded-md divide-y sm:divide-y-0 sm:divide-x divide-outline bg-surface">
+      <Card variant="default" padding="none" className="bg-surface-card shadow-sm border border-outline rounded-md divide-y sm:divide-y-0 sm:divide-x divide-outline bg-surface">
         <div className="grid grid-cols-2 lg:grid-cols-4">
           {METRICS.map((metric) => (
             <div

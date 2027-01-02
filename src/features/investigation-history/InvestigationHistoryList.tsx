@@ -98,7 +98,7 @@ export function InvestigationHistoryList({
                       data-action="view"
                       data-id={record.id}
                       onClick={() => onView(record.id)}
-                      className="text-left font-body text-body-md font-medium leading-snug text-on-surface hover:underline focus-visible:outline-none focus-visible:underline truncate min-h-[44px]"
+                      className="text-left font-body text-body-md font-medium leading-snug text-on-surface hover:underline focus-visible:outline-none focus-visible:underline line-clamp-2 min-h-[44px]"
                       aria-label={`${feed.viewAriaPrefix}${record.id}`}
                     >
                       {record.title}
@@ -282,7 +282,7 @@ function MobileRecordCard({
             data-action="view"
             data-id={record.id}
             onClick={onView}
-            className="text-left font-body text-body-md font-medium leading-snug text-on-surface hover:underline focus-visible:outline-none focus-visible:underline truncate min-h-[44px]"
+            className="text-left font-body text-body-md font-medium leading-snug text-on-surface hover:underline focus-visible:outline-none focus-visible:underline line-clamp-2 min-h-[44px]"
             aria-label={`${feed.viewAriaPrefix}${record.id}`}
           >
             {record.title}

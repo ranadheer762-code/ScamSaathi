@@ -5,8 +5,8 @@ const base =
   'inline-flex items-center whitespace-nowrap rounded-sm border px-2 py-0.5 font-label text-label-sm';
 
 const severityTones: Record<ThreatSeverity, string> = {
-  High: 'border-primary/20 bg-primary/10 text-primary',
-  Elevated: 'border-primary/20 bg-primary/10 text-primary',
+  High: 'border-critical/30 bg-critical-container text-on-critical-container',
+  Elevated: 'border-warning/30 bg-warning-container text-on-warning-container',
   Moderate: 'border-outline bg-primary-container text-on-surface',
   Low: 'border-outline bg-surface-elevated text-on-surface-variant',
 };

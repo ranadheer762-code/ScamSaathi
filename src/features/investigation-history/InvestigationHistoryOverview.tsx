@@ -82,7 +82,7 @@ export function InvestigationHistoryOverview({ records }: InvestigationHistoryOv
           data-alert-stat={stat.id}
           className={cn(
             'flex flex-col gap-gutter-xs rounded-md border border-outline bg-surface p-gutter-lg',
-            stat.id === 'total' && 'theme-inverse',
+            stat.id === 'total' && 'bg-surface-card shadow-sm',
           )}
         >
           <div className="flex items-center justify-between gap-gutter-sm">

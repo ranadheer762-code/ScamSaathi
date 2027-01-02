@@ -29,7 +29,7 @@ export function InvestigationOverview({ record, status }: InvestigationOverviewP
   return (
     <section
       aria-label={overview.ariaLabel}
-      className="theme-inverse flex flex-col gap-5 rounded-md border border-outline bg-surface p-6"
+      className="bg-surface-card shadow-sm flex flex-col gap-5 rounded-md border border-outline bg-surface p-6"
     >
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div className="flex flex-wrap items-center gap-2.5">

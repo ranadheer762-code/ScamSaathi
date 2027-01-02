@@ -10,7 +10,7 @@ export function InvestigationGuidance() {
   return (
     <section
       aria-label={guidelines.sectionLabel}
-      className="grid grid-cols-1 gap-gutter-xl border-t border-outline-subtle pt-gutter-sm md:grid-cols-3"
+      className="grid grid-cols-1 gap-gutter-xl border-t border-outline-subtle pt-gutter-sm"
     >
       <div className="flex flex-col gap-gutter-xs">
         <div className="flex items-center gap-gutter-sm">

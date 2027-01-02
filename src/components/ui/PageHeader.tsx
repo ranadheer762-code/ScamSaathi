@@ -27,7 +27,7 @@ export function PageHeader({
     <header
       className={cn(
         'flex flex-col gap-gutter-md',
-        bordered && 'border-b border-edge pb-gutter-lg',
+        bordered && 'border-b border-outline pb-gutter-lg',
         className,
       )}
     >
@@ -41,11 +41,11 @@ export function PageHeader({
             </span>
           ) : null}
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="font-display text-display-sm text-balance text-on-surface">{title}</h1>
+            <h1 className="font-display text-display-sm text-balance max-sm:text-[28px] max-sm:leading-8 text-on-surface">{title}</h1>
             {meta}
           </div>
           {description ? (
-            <p className="max-w-3xl text-pretty font-body text-body-md text-on-surface-variant">
+            <p className="max-w-3xl text-pretty font-body text-body-md text-on-surface-variant max-sm:text-body-sm">
               {description}
             </p>
           ) : null}

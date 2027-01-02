@@ -19,7 +19,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
             {item.href ? (
               <a
                 href={item.href}
-                className="transition-colors duration-state-change hover:text-on-surface focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                className="max-lg:inline-flex max-lg:min-h-11 max-lg:items-center transition-colors duration-state-change hover:text-on-surface focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
               >
                 {item.label}
               </a>

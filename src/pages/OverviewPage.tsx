@@ -47,7 +47,9 @@ export default function OverviewPage() {
         }
       />
 
-      <QuickActions />
+      <div className="theme-inverse rounded-lg bg-surface p-1 shadow-lg sm:p-3">
+        <QuickActions />
+      </div>
 
       <div className="grid grid-cols-1 gap-gutter-xl xl:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)] xl:items-start xl:gap-8">
         <RecentInvestigations />

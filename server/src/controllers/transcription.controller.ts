@@ -112,12 +112,18 @@ export function createTranscriptionController(
       }
 
       // Do not send audio onward for a client that has already gone away.
-      if (res.destroyed) return;
+      if (res.destroyed) {
+        if (filePath) await unlink(filePath).catch(() => undefined);
+        return;
+      }
 
       const result = await transcriptionService.transcribeAudio(
         { path: file.path, mimeType: PROVIDER_AUDIO_MIME[extension]!, filename: `audio${extension}` },
         req.requestId,
       );
+
+      // Remove the temporary upload before answering so cleanup is not racy.
+      if (filePath) await unlink(filePath).catch(() => undefined);
 
       res.status(200).json({
         success: true,
@@ -135,6 +141,7 @@ export function createTranscriptionController(
         },
       });
     } catch (error) {
+      if (filePath) await unlink(filePath).catch(() => undefined);
       next(error);
     } finally {
       // Always delete the temporary audio file, on success, failure, or interruption.

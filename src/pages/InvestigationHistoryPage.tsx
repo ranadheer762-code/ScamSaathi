@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useToast } from '@/components/ui';
 import { usePageTitle } from '@/hooks/usePageTitle';
@@ -89,6 +89,20 @@ export default function InvestigationHistoryPage() {
   const [detailRecord, setDetailRecord] = useState<InvestigationHistoryRecord | null>(null);
   const [pendingDelete, setPendingDelete] = useState<{ id: string; title: string } | null>(null);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
+
+  // Escape closes the open row menu and returns focus to its trigger.
+  useEffect(() => {
+    if (!openMenuId) return;
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      const triggers = document.querySelectorAll<HTMLElement>('[aria-haspopup="menu"][aria-expanded="true"]');
+      [...triggers].find((element) => element.offsetParent)?.focus();
+      setOpenMenuId(null);
+    }
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [openMenuId]);
 
   const filtered = useMemo(() => filterRecords(items, filters), [items, filters]);
   const total = filtered.length;

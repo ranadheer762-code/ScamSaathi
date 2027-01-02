@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { Sidebar } from '@/components/layout/Sidebar';
+import { BottomNav } from '@/components/layout/BottomNav';
 import { TopBar } from '@/components/layout/TopBar';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 
@@ -42,16 +43,18 @@ export function AppShell() {
         returnFocusRef={menuButtonRef}
       />
 
-      <div className="flex min-w-0 flex-1 flex-col bg-surface">
+      <div className="flex min-w-0 flex-1 flex-col bg-canvas">
         <TopBar
           mobileOpen={mobileOpen}
           onOpenSidebar={() => setMobileOpen(true)}
           menuButtonRef={menuButtonRef}
         />
 
-        <main className="animate-page-enter mx-auto flex w-full max-w-content flex-1 flex-col gap-gutter-xl px-gutter-xl py-gutter-xl lg:px-8">
+        <main className="animate-page-enter mx-auto flex w-full max-w-content flex-1 flex-col gap-gutter-xl px-gutter-xl py-gutter-xl max-lg:pb-24 lg:px-8">
           <Outlet />
         </main>
+
+        <BottomNav onMore={() => setMobileOpen(true)} />
       </div>
     </div>
   );

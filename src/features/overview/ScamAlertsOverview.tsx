@@ -20,7 +20,7 @@ interface AlertSummaryCardProps {
 }
 
 const verifiedCardClass =
-  'theme-inverse flex flex-col justify-between gap-gutter-md rounded-lg border border-outline bg-surface-card text-on-surface transition-all duration-state-change hover:border-primary hover:shadow-sm';
+  'bg-surface-card shadow-sm flex flex-col justify-between gap-gutter-md rounded-lg border border-outline bg-surface-card text-on-surface transition-all duration-state-change hover:border-primary hover:shadow-sm';
 
 const unverifiedCardClass =
   'flex flex-col justify-between gap-gutter-md rounded-lg border border-outline bg-surface-card text-on-surface-card transition-all duration-state-change hover:border-primary/30';

@@ -255,7 +255,7 @@ export function VoiceTranscriptionPanel({
           disabled={!file || !consent || analysisSubmitting}
           className="max-lg:min-h-11 max-sm:h-auto max-sm:max-w-full max-sm:whitespace-normal max-sm:py-2.5 max-sm:text-center"
         >
-          {copy.transcribingLabel}
+          {transcribing ? copy.transcribingLabel : copy.consentLabel}
         </Button>
       </div>
 
